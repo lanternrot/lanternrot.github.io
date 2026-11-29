@@ -1,21 +1,123 @@
 {
   "version": "5.5.0",
-  "release": "5a2c79c48",
+  "release": "216728fe9",
   "previous": "55ebe378f",
   "budget_kb": 6000,
   "_note": "Sources only. Art composed, never clean (Patrick, 2026-11-16): news_art.py checks these shipped, then the 5.5.0 compose script builds the post's pictures from them and removes the clean copies. Move release to the release commit at release time and run both again.",
   "art": [
-    { "name": "src_milcah_tale", "src": "src/assets/heroes/tales/ox_bearer.avif", "kind": "painted", "expect": [773, 1600], "max_width": 773 },
-    { "name": "src_jory_tale", "src": "src/assets/heroes/tales/orchard_singer.avif", "kind": "painted", "expect": [1034, 1600], "max_width": 1034 },
-    { "name": "src_ezra_tale", "src": "src/assets/heroes/tales/bowl_bearer.avif", "kind": "painted", "expect": [744, 1600], "max_width": 744 },
-    { "name": "src_milcah_attack", "src": "src/assets/heroes/tales/attack/ox_bearer.avif", "kind": "painted", "expect": [1200, 1200], "max_width": 1200 },
-    { "name": "src_jory_attack", "src": "src/assets/heroes/tales/attack/orchard_singer.avif", "kind": "painted", "expect": [1200, 1200], "max_width": 1200 },
-    { "name": "src_ezra_attack", "src": "src/assets/heroes/tales/attack/bowl_bearer.avif", "kind": "painted", "expect": [1200, 1200], "max_width": 1200 },
-    { "name": "src_milcah_idle", "src": "src/assets/heroes/sprites/ox_bearer_idle.png", "kind": "painted", "expect": [1024, 128] },
-    { "name": "src_jory_idle", "src": "src/assets/heroes/sprites/orchard_singer_idle.png", "kind": "painted", "expect": [1152, 128] },
-    { "name": "src_ezra_idle", "src": "src/assets/heroes/sprites/bowl_bearer_idle.png", "kind": "painted", "expect": [1152, 128] },
-    { "name": "src_milcah_attack_pose", "src": "src/assets/heroes/poses/ox_bearer_attack.png", "kind": "pixel", "expect": [160, 128] },
-    { "name": "src_jory_attack_pose", "src": "src/assets/heroes/poses/orchard_singer_attack.png", "kind": "pixel", "expect": [160, 128] },
-    { "name": "src_ezra_attack_pose", "src": "src/assets/heroes/poses/bowl_bearer_attack.png", "kind": "pixel", "expect": [160, 128] }
+    {
+      "name": "src_milcah_tale",
+      "src": "src/assets/heroes/tales/ox_bearer.avif",
+      "kind": "painted",
+      "expect": [
+        773,
+        1600
+      ],
+      "max_width": 773
+    },
+    {
+      "name": "src_jory_tale",
+      "src": "src/assets/heroes/tales/orchard_singer.avif",
+      "kind": "painted",
+      "expect": [
+        1034,
+        1600
+      ],
+      "max_width": 1034
+    },
+    {
+      "name": "src_ezra_tale",
+      "src": "src/assets/heroes/tales/bowl_bearer.avif",
+      "kind": "painted",
+      "expect": [
+        744,
+        1600
+      ],
+      "max_width": 744
+    },
+    {
+      "name": "src_milcah_attack",
+      "src": "src/assets/heroes/tales/attack/ox_bearer.avif",
+      "kind": "painted",
+      "expect": [
+        1200,
+        1200
+      ],
+      "max_width": 1200
+    },
+    {
+      "name": "src_jory_attack",
+      "src": "src/assets/heroes/tales/attack/orchard_singer.avif",
+      "kind": "painted",
+      "expect": [
+        1200,
+        1200
+      ],
+      "max_width": 1200
+    },
+    {
+      "name": "src_ezra_attack",
+      "src": "src/assets/heroes/tales/attack/bowl_bearer.avif",
+      "kind": "painted",
+      "expect": [
+        1200,
+        1200
+      ],
+      "max_width": 1200
+    },
+    {
+      "name": "src_milcah_idle",
+      "src": "src/assets/heroes/sprites/ox_bearer_idle.png",
+      "kind": "painted",
+      "expect": [
+        1024,
+        128
+      ]
+    },
+    {
+      "name": "src_jory_idle",
+      "src": "src/assets/heroes/sprites/orchard_singer_idle.png",
+      "kind": "painted",
+      "expect": [
+        1152,
+        128
+      ]
+    },
+    {
+      "name": "src_ezra_idle",
+      "src": "src/assets/heroes/sprites/bowl_bearer_idle.png",
+      "kind": "painted",
+      "expect": [
+        1152,
+        128
+      ]
+    },
+    {
+      "name": "src_milcah_attack_pose",
+      "src": "src/assets/heroes/poses/ox_bearer_attack.png",
+      "kind": "pixel",
+      "expect": [
+        160,
+        128
+      ]
+    },
+    {
+      "name": "src_jory_attack_pose",
+      "src": "src/assets/heroes/poses/orchard_singer_attack.png",
+      "kind": "pixel",
+      "expect": [
+        160,
+        128
+      ]
+    },
+    {
+      "name": "src_ezra_attack_pose",
+      "src": "src/assets/heroes/poses/bowl_bearer_attack.png",
+      "kind": "pixel",
+      "expect": [
+        160,
+        128
+      ]
+    }
   ]
 }
