@@ -34,7 +34,7 @@ A look changes more than the frame. Its small words change ("presents" and "star
 ## You stay in control
 
 - **Your voice.** Your opening line, your community's name and a few words about your personality shape every welcome.
-- **AutoMod first.** Anything written fresh for a friend is run past your channel's own AutoMod before it posts, the card's title too. If AutoMod would hold either, your backup line goes out instead. If Twitch doesn't answer the check, the line goes out as written, and your log says so.
+- **AutoMod first.** Anything written fresh for a friend is run past your channel's own AutoMod before it posts, the card's title too. If AutoMod would hold either, your backup line goes out instead.
 - **Your lists.** Friends who always get a premiere, and a block list for anyone who never should.
 - **One switch.** `!marquee off` goes dark and `!marquee on` brings it back, from you or your mods.
 
