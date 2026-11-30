@@ -31,3 +31,19 @@ example("D1.2 A release with no post (not yet, or never)", async s => {
   await s.aVisitorOpensTheHomePage();
   await s.expectTheDorfNoteReads("Android only · free · Now on 5.5.1");
 });
+
+// D1.3 The next release's post is up before the release
+//   Given a Dorf post "Dorf 5.5.0: Bowl Night" for version 5.5.0, published Nov 29
+//   And a Dorf post "Dorf 5.6.0: First Frost" for version 5.6.0, published Dec 1
+//   And Dorf's published version is 5.5.0
+//   When a visitor opens the home page
+//   Then the Dorf section's note reads "Android only · free · Now on 5.5.0 · What's new →"
+//   And "What's new" opens the Dorf 5.5.0 post
+example("D1.3 The next release's post is up before the release", async s => {
+  s.aDorfPost({ title: "Dorf 5.5.0: Bowl Night", version: "5.5.0", published: "Nov 29" });
+  s.aDorfPost({ title: "Dorf 5.6.0: First Frost", version: "5.6.0", published: "Dec 1" });
+  s.dorfsPublishedVersionIs("5.5.0");
+  await s.aVisitorOpensTheHomePage();
+  await s.expectTheDorfNoteReads("Android only · free · Now on 5.5.0 · What's new →");
+  await s.expectWhatsNewOpensThePost("Dorf 5.5.0: Bowl Night");
+});
