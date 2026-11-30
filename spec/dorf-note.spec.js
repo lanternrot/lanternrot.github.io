@@ -19,3 +19,15 @@ example("D1.1 Out and posted, with Studio news on top", async s => {
   await s.expectTheDorfNoteReads("Android only · free · Now on 5.5.0 · What's new →");
   await s.expectWhatsNewOpensThePost("Dorf 5.5.0: Bowl Night");
 });
+
+// D1.2 A release with no post (not yet, or never)
+//   Given a Dorf post "Dorf 5.5.0: Bowl Night" for version 5.5.0, published Nov 29
+//   And Dorf's published version is 5.5.1
+//   When a visitor opens the home page
+//   Then the Dorf section's note reads "Android only · free · Now on 5.5.1"
+example("D1.2 A release with no post (not yet, or never)", async s => {
+  s.aDorfPost({ title: "Dorf 5.5.0: Bowl Night", version: "5.5.0", published: "Nov 29" });
+  s.dorfsPublishedVersionIs("5.5.1");
+  await s.aVisitorOpensTheHomePage();
+  await s.expectTheDorfNoteReads("Android only · free · Now on 5.5.1");
+});

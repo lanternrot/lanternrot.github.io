@@ -53,7 +53,9 @@ dorf_description: "A dark-fantasy hero battler for Android. Summon heroes, build
           <div class="actions">
             <a class="pill" href="#beta">Request beta access</a>
             <span class="note">Android only · free
-              {%- if dorf_posts.first %} · <span id="dorf-now">Now on {{ dorf_posts.first.version }}</span><span id="dorf-news"> · <a href="{{ dorf_posts.first.url }}">What's new →</a></span>{% endif -%}
+              {%- if dorf_posts.first %} · <span id="dorf-now">Now on {{ dorf_posts.first.version }}</span><span id="dorf-news"> · <a href="{{ dorf_posts.first.url }}">What's new →</a></span>
+              <script type="application/json" id="dorf-posts">{ {% for post in dorf_posts %}{{ post.version | jsonify }}: {{ post.url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %} }</script>
+              {%- endif -%}
             </span>
           </div>
         </div>

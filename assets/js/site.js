@@ -1,7 +1,10 @@
 // Lantern Rot site scripts. Each feature looks for its own elements and quietly
 // skips itself on pages that don't have them (the news pages have no hero).
 // The testable logic lives in ./logic.js.
-import { submitBeta, submitChatGameRequest, errorMessage } from "./logic.js";
+import { submitBeta, submitChatGameRequest, parseVersion, errorMessage } from "./logic.js";
+
+const VERSION_URL = "https://raw.githubusercontent.com/Deltran/dorf/main/version.txt";
+const VERSION_TIMEOUT_MS = 6000;
 
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -132,6 +135,31 @@ function initChatGameForm() {
   });
 }
 
+// Dorf note. The page already says the version of the newest Dorf post, with a
+// link to it. The version comes from Dorf's public version.txt; with it the note
+// reads "Now on {version}", linking to that version's post, or with no link
+// when no post covers it.
+async function initDorfNote() {
+  const now = document.getElementById("dorf-now");
+  if (!now) return;
+  const posts = JSON.parse(document.getElementById("dorf-posts").textContent);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), VERSION_TIMEOUT_MS);
+  try {
+    const response = await fetch(VERSION_URL, { signal: controller.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const text = await response.text();
+    const version = parseVersion(text);
+    if (!version) throw new Error(`not a version: ${JSON.stringify(text.slice(0, 40))}`);
+    now.textContent = `Now on ${version}`;
+    const news = document.getElementById("dorf-news");
+    if (posts[version]) news.querySelector("a").href = posts[version];
+    else news.remove();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // Hero background: a faint pixel grid that rots in from the lower right.
 function initRotGrid() {
   const cv = document.getElementById("rot");
@@ -227,5 +255,6 @@ initLantern();
 initSpotlight();
 initBetaForm();
 initChatGameForm();
+initDorfNote();
 initRotGrid();
 initBattleClip();
