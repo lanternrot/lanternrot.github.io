@@ -138,7 +138,7 @@ function initChatGameForm() {
 // Dorf note. The page already says the version of the newest Dorf post, with a
 // link to it. The version comes from Dorf's public version.txt; with it the note
 // reads "Now on {version}", linking to that version's post, or with no link
-// when no post covers it.
+// when no post covers it. If the fetch fails or isn't a version, the note stays as built.
 async function initDorfNote() {
   const now = document.getElementById("dorf-now");
   if (!now) return;
@@ -155,6 +155,8 @@ async function initDorfNote() {
     const news = document.getElementById("dorf-news");
     if (posts[version]) news.querySelector("a").href = posts[version];
     else news.remove();
+  } catch (error) {
+    console.warn(`Dorf's version couldn't be read, so the note keeps the latest post's version: ${error.message}`);
   } finally {
     clearTimeout(timer);
   }

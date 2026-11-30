@@ -47,6 +47,7 @@ function scenario(browser) {
     aDorfPost: args => posts.push(aPost({ ...args, kind: "Dorf" })),
     aStudioPost: args => posts.push(aPost({ ...args, kind: "Studio" })),
     dorfsPublishedVersionIs: text => { world.answer = { kind: "version", text }; },
+    dorfsPublishedVersionCantBeReached: () => { world.answer = { kind: "unreachable" }; },
 
     async aVisitorOpensTheHomePage() {
       site = await serve(buildSite(posts));
@@ -69,6 +70,11 @@ function scenario(browser) {
     async expectWhatsNewOpensThePost(title) {
       await visit.page.locator("#dorf .note a").click();
       assert.equal(await visit.page.locator("h1").innerText(), title);
+    },
+
+    expectTheConsoleWarnsThatDorfsVersionCouldntBeRead() {
+      const warned = visit.warnings.some(warning => warning.includes("Dorf's version couldn't be read"));
+      assert.ok(warned, `console warnings: ${JSON.stringify(visit.warnings)}`);
     },
 
     async leave() {

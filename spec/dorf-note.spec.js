@@ -47,3 +47,23 @@ example("D1.3 The next release's post is up before the release", async s => {
   await s.expectTheDorfNoteReads("Android only · free · Now on 5.5.0 · What's new →");
   await s.expectWhatsNewOpensThePost("Dorf 5.5.0: Bowl Night");
 });
+
+// Rule D2: When Dorf's published version can't be read, or the visitor's browser runs no scripts, the note uses the version of the most recently published Dorf post. When scripts run, the console warns that this happened.
+
+// D2.1 The version can't be reached
+//   Given a Dorf post "Dorf 5.5.0: Bowl Night" for version 5.5.0, published Nov 29
+//   And a Studio post "Now Showing opens: every friend gets a premiere", published Nov 30
+//   And Dorf's published version can't be reached
+//   When a visitor opens the home page
+//   Then the Dorf section's note reads "Android only · free · Now on 5.5.0 · What's new →"
+//   And "What's new" opens the Dorf 5.5.0 post
+//   And the console warns that Dorf's version couldn't be read
+example("D2.1 The version can't be reached", async s => {
+  s.aDorfPost({ title: "Dorf 5.5.0: Bowl Night", version: "5.5.0", published: "Nov 29" });
+  s.aStudioPost({ title: "Now Showing opens: every friend gets a premiere", published: "Nov 30" });
+  s.dorfsPublishedVersionCantBeReached();
+  await s.aVisitorOpensTheHomePage();
+  await s.expectTheDorfNoteReads("Android only · free · Now on 5.5.0 · What's new →");
+  await s.expectWhatsNewOpensThePost("Dorf 5.5.0: Bowl Night");
+  await s.expectTheConsoleWarnsThatDorfsVersionCouldntBeRead();
+});
