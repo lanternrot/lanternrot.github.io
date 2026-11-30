@@ -1231,5 +1231,15 @@
     "width": 720,
     "height": 980,
     "kind": "painted"
+  },
+  "/assets/img/news/now-showing/banner.webp": {
+    "width": 1400,
+    "height": 700,
+    "kind": "painted"
+  },
+  "/assets/img/news/now-showing/looks.webp": {
+    "width": 1400,
+    "height": 580,
+    "kind": "painted"
   }
 }
