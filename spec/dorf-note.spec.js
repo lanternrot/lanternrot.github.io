@@ -67,3 +67,17 @@ example("D2.1 The version can't be reached", async s => {
   await s.expectWhatsNewOpensThePost("Dorf 5.5.0: Bowl Night");
   await s.expectTheConsoleWarnsThatDorfsVersionCouldntBeRead();
 });
+
+// D2.2 The visitor runs no scripts
+//   Given a Dorf post "Dorf 5.5.0: Bowl Night" for version 5.5.0, published Nov 29
+//   And the visitor's browser runs no scripts
+//   When a visitor opens the home page
+//   Then the Dorf section's note reads "Android only · free · Now on 5.5.0 · What's new →"
+//   And "What's new" opens the Dorf 5.5.0 post
+example("D2.2 The visitor runs no scripts", async s => {
+  s.aDorfPost({ title: "Dorf 5.5.0: Bowl Night", version: "5.5.0", published: "Nov 29" });
+  s.theVisitorRunsNoScripts();
+  await s.aVisitorOpensTheHomePage();
+  await s.expectTheDorfNoteReads("Android only · free · Now on 5.5.0 · What's new →");
+  await s.expectWhatsNewOpensThePost("Dorf 5.5.0: Bowl Night");
+});

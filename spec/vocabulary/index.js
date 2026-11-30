@@ -48,6 +48,7 @@ function scenario(browser) {
     aStudioPost: args => posts.push(aPost({ ...args, kind: "Studio" })),
     dorfsPublishedVersionIs: text => { world.answer = { kind: "version", text }; },
     dorfsPublishedVersionCantBeReached: () => { world.answer = { kind: "unreachable" }; },
+    theVisitorRunsNoScripts: () => { world.scripts = false; },
 
     async aVisitorOpensTheHomePage() {
       site = await serve(buildSite(posts));
