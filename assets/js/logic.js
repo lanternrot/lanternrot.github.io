@@ -107,25 +107,6 @@ export function parseVersion(text) {
   return match ? match[1] : null;
 }
 
-/**
- * What the hero chip says, as pieces so the version can be styled apart.
- *
- * - Version live and the latest post is that version's release
- *   ("Dorf 4.9.0: rivals…"): "Dorf 4.9.0 is out · Rivals…"
- * - Version live, latest post is about something else: "Dorf 4.9.0 · Latest: {title}"
- * - No version: "Latest: {title}"
- */
-export function chipSegments(version, title) {
-  if (!version) return [{ text: `Latest: ${title}` }];
-  const lead = { text: `Dorf ${version}`, version: true };
-  const prefix = `Dorf ${version}:`;
-  const headline = title.startsWith(prefix) ? title.slice(prefix.length).trim() : "";
-  if (headline) {
-    return [lead, { text: ` is out · ${headline[0].toUpperCase()}${headline.slice(1)}` }];
-  }
-  return [lead, { text: ` · Latest: ${title}` }];
-}
-
 const KEPT = "Your answers are still filled in";
 
 /** What the visitor reads when a request didn't go through. */

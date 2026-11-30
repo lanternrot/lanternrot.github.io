@@ -1,10 +1,7 @@
 // Lantern Rot site scripts. Each feature looks for its own elements and quietly
 // skips itself on pages that don't have them (the news pages have no hero).
 // The testable logic lives in ./logic.js.
-import { submitBeta, submitChatGameRequest, parseVersion, chipSegments, errorMessage } from "./logic.js";
-
-const VERSION_URL = "https://raw.githubusercontent.com/Deltran/dorf/main/version.txt";
-const VERSION_TIMEOUT_MS = 6000;
+import { submitBeta, submitChatGameRequest, errorMessage } from "./logic.js";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -135,35 +132,6 @@ function initChatGameForm() {
   });
 }
 
-// Hero chip. The page already says "Latest: {post}", which is all it claims
-// without JS. The version comes from Dorf's public version.txt; with it the chip
-// reads "Dorf 4.9.0 is out · …" or "Dorf 4.9.0 · Latest: …" (see chipSegments).
-// If the fetch fails or isn't a version, the chip stays as "Latest: {post}".
-async function initChip() {
-  const label = document.querySelector(".chip-text");
-  if (!label) return;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), VERSION_TIMEOUT_MS);
-  try {
-    const response = await fetch(VERSION_URL, { signal: controller.signal });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const text = await response.text();
-    const version = parseVersion(text);
-    if (!version) throw new Error(`not a version: ${JSON.stringify(text.slice(0, 40))}`);
-    label.replaceChildren(...chipSegments(version, label.dataset.title).map(segment => {
-      if (!segment.version) return document.createTextNode(segment.text);
-      const span = document.createElement("span");
-      span.className = "ver";
-      span.textContent = segment.text;
-      return span;
-    }));
-  } catch (error) {
-    console.warn(`Hiding the Dorf version in the hero chip: ${error.message}`);
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 // Hero background: a faint pixel grid that rots in from the lower right.
 function initRotGrid() {
   const cv = document.getElementById("rot");
@@ -259,6 +227,5 @@ initLantern();
 initSpotlight();
 initBetaForm();
 initChatGameForm();
-initChip();
 initRotGrid();
 initBattleClip();
