@@ -81,3 +81,19 @@ example("D2.2 The visitor runs no scripts", async s => {
   await s.expectTheDorfNoteReads("Android only · free · Now on 5.5.0 · What's new →");
   await s.expectWhatsNewOpensThePost("Dorf 5.5.0: Bowl Night");
 });
+
+// D2.3 Can't be read while the next release's post is already up
+//   Given a Dorf post "Dorf 5.5.0: Bowl Night" for version 5.5.0, published Nov 29
+//   And a Dorf post "Dorf 5.6.0: First Frost" for version 5.6.0, published Dec 1
+//   And Dorf's published version can't be reached
+//   When a visitor opens the home page
+//   Then the Dorf section's note reads "Android only · free · Now on 5.6.0 · What's new →"
+//   And "What's new" opens the 5.6.0 post
+example("D2.3 Can't be read while the next release's post is already up", async s => {
+  s.aDorfPost({ title: "Dorf 5.5.0: Bowl Night", version: "5.5.0", published: "Nov 29" });
+  s.aDorfPost({ title: "Dorf 5.6.0: First Frost", version: "5.6.0", published: "Dec 1" });
+  s.dorfsPublishedVersionCantBeReached();
+  await s.aVisitorOpensTheHomePage();
+  await s.expectTheDorfNoteReads("Android only · free · Now on 5.6.0 · What's new →");
+  await s.expectWhatsNewOpensThePost("Dorf 5.6.0: First Frost");
+});
