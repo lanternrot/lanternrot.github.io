@@ -467,8 +467,11 @@ footer nav a:hover { color: var(--mint); }
   .log time { grid-column: 1; } .log .k { grid-column: 2; justify-self: end; }
   .log .body { grid-column: 1 / -1; } .log .go { display: none; }
 }
+@media (max-width: 760px) {
+  .nav .home span { display: none; }
+}
 @media (max-width: 620px) {
-  .nav .home span, .nav .links a.hide-sm { display: none; }
+  .nav .links a.hide-sm { display: none; }
   .nav .wrap { gap: 16px; }
   .nav .links { gap: 16px; }
   .bento { grid-template-columns: 1fr; }
