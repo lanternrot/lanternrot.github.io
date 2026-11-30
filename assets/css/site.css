@@ -220,6 +220,45 @@ input:user-invalid { border-color: var(--danger); }
 .steps span { color: var(--muted); font-size: .94rem; }
 .steps em { font-style: normal; font-family: var(--mono); font-size: .82em; color: var(--text); background: var(--surface-2); padding: 1px 5px; }
 
+/* ---------- Now Showing ---------- */
+/* Its own brand (cinema velvet and brass) stays inside its tile; the chat line wears Twitch's dark chat. */
+.ns-tile, .ns-chat { --brass: #D4AE55; --brass-lit: #F0D07C; --brass-ink: #1D1206; }
+.ns-tile {
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center;
+  padding: 48px; overflow: visible;
+  background:
+    radial-gradient(640px 420px at 12% 0%, rgba(120,22,36,.38), transparent 70%),
+    var(--surface);
+}
+.ns-still { margin: 0; min-width: 0; }
+.ns-still > img { width: 100%; filter: drop-shadow(0 12px 26px rgba(0,0,0,.55)); }
+.ns-chat {
+  margin: 14px auto 0; width: 94%; padding: 11px 14px;
+  border: 1px solid #3B2629; background: #18181B; color: #EFEFF1;
+  font: 400 .88rem/1.6 var(--body);
+}
+.ns-chat b { font-weight: 600; color: var(--brass-lit); }
+.ns-chat .emote { display: inline-block; width: 28px; height: 28px; margin: -6px 1px; vertical-align: middle; }
+.ns-chat .ns-link { color: #BF94FF; text-decoration: underline; text-underline-offset: 2px; }
+.ns-copy { min-width: 0; }
+.ns-brand { display: flex; align-items: center; gap: 14px; margin: 0; }
+.ns-brand img:first-child { width: 56px; height: 56px; flex: none; border-radius: 50%; }
+.ns-brand .ns-word { width: min(290px, 100% - 70px); height: auto; }
+.ns-tile .tagline { color: var(--brass-lit); }
+.ns-lede { margin: 0; color: var(--muted); }
+.ns-tile .facts li::before { background: var(--brass); }
+.ns-ai { margin: 18px 0 0; color: var(--muted); font-size: .86rem; max-width: 34em; }
+.ns-tile .pill, .ns-tile .pill:hover { color: var(--brass-ink); }
+.ns-tile .pill { background: var(--brass); }
+.ns-tile .pill:hover { background: var(--brass-lit); }
+.ns-looks { margin-top: 44px; }
+.ns-looks ul {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; align-items: end;
+  margin: 0; padding: 18px 0 0; list-style: none; border-top: 1px solid var(--line);
+}
+.ns-looks li { display: grid; justify-items: center; gap: 8px; }
+.ns-looks img { width: 100%; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+
 /* ---------- chat games bento ---------- */
 .sec-head { display: grid; gap: 4px; margin-bottom: 36px; }
 .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
@@ -416,6 +455,8 @@ footer nav a:hover { color: var(--mint); }
   .hero .wrap { grid-template-columns: 1fr; gap: 28px; padding-block: 48px 56px; }
   .lamp { order: -1; width: 150px; justify-self: start; }
   .dorf-tile { grid-template-columns: 1fr; padding: 24px; gap: 32px; }
+  .ns-tile { grid-template-columns: 1fr; padding: 24px; gap: 28px; }
+  .ns-looks ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; }
   .beta { grid-template-columns: 1fr; }
   .form-tile, .how { padding: 24px; }
   .bento { grid-template-columns: 1fr 1fr; }
