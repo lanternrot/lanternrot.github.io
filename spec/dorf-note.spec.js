@@ -1,0 +1,21 @@
+import { example } from "./vocabulary/index.js";
+
+// Story D: Dorf's version in the Dorf section
+//
+// Rule D1: The note beside the beta button says which Dorf version is out. "What's new" opens that version's post when it has one.
+
+// D1.1 Out and posted, with Studio news on top
+//   Given a Dorf post "Dorf 5.5.0: Bowl Night" for version 5.5.0, published Nov 29
+//   And a Studio post "Now Showing opens: every friend gets a premiere", published Nov 30
+//   And Dorf's published version is 5.5.0
+//   When a visitor opens the home page
+//   Then the Dorf section's note reads "Android only · free · Now on 5.5.0 · What's new →"
+//   And "What's new" opens the Dorf 5.5.0 post
+example("D1.1 Out and posted, with Studio news on top", async s => {
+  s.aDorfPost({ title: "Dorf 5.5.0: Bowl Night", version: "5.5.0", published: "Nov 29" });
+  s.aStudioPost({ title: "Now Showing opens: every friend gets a premiere", published: "Nov 30" });
+  s.dorfsPublishedVersionIs("5.5.0");
+  await s.aVisitorOpensTheHomePage();
+  await s.expectTheDorfNoteReads("Android only · free · Now on 5.5.0 · What's new →");
+  await s.expectWhatsNewOpensThePost("Dorf 5.5.0: Bowl Night");
+});

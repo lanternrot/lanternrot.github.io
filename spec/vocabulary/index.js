@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { openPage } from "../drivers/browser.js";
+import test, { after, before } from "node:test";
+import { launchBrowser, openPage } from "../drivers/browser.js";
 import { buildSite, serve } from "../drivers/site.js";
 
 const MONTHS = { Nov: "11", Dec: "12" };
@@ -17,8 +18,24 @@ function aPost({ title, kind, version, published }) {
   return { title, file: `${date}-${slugOf(title)}.md`, text: `---\n${lines.join("\n")}\n---\n${title}\n` };
 }
 
+let browser;
+before(async () => { browser = await launchBrowser(); });
+after(() => browser.close());
+
+/** One example: a fresh scenario, left again whatever happens. */
+export function example(name, body) {
+  test(name, async () => {
+    const visitor = scenario(browser);
+    try {
+      await body(visitor);
+    } finally {
+      await visitor.leave();
+    }
+  });
+}
+
 /** One visitor's world: the posts that exist, what Dorf publishes, and the page they open. */
-export function scenario(browser) {
+function scenario(browser) {
   const posts = [];
   const world = { answer: undefined, scripts: true };
   let site;
@@ -42,6 +59,15 @@ export function scenario(browser) {
 
     async expectTheHeroBoxOpensThePost(title) {
       await heroBox().click();
+      assert.equal(await visit.page.locator("h1").innerText(), title);
+    },
+
+    async expectTheDorfNoteReads(text) {
+      assert.equal((await visit.page.locator("#dorf .note").innerText()).replace(/\s+/g, " ").trim(), text);
+    },
+
+    async expectWhatsNewOpensThePost(title) {
+      await visit.page.locator("#dorf .note a").click();
       assert.equal(await visit.page.locator("h1").innerText(), title);
     },
 
