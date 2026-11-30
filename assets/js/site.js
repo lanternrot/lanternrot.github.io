@@ -1,7 +1,7 @@
 // Lantern Rot site scripts. Each feature looks for its own elements and quietly
 // skips itself on pages that don't have them (the news pages have no hero).
 // The testable logic lives in ./logic.js.
-import { submitBeta, submitChatGameRequest, parseVersion, chipSegments, errorMessage } from "./logic.js";
+import { submitBeta, submitChatGameRequest, parseVersion, errorMessage } from "./logic.js";
 
 const VERSION_URL = "https://raw.githubusercontent.com/Deltran/dorf/main/version.txt";
 const VERSION_TIMEOUT_MS = 6000;
@@ -135,13 +135,14 @@ function initChatGameForm() {
   });
 }
 
-// Hero chip. The page already says "Latest: {post}", which is all it claims
-// without JS. The version comes from Dorf's public version.txt; with it the chip
-// reads "Dorf 4.9.0 is out · …" or "Dorf 4.9.0 · Latest: …" (see chipSegments).
-// If the fetch fails or isn't a version, the chip stays as "Latest: {post}".
-async function initChip() {
-  const label = document.querySelector(".chip-text");
-  if (!label) return;
+// Dorf note. The page already says the version of the newest Dorf post, with a
+// link to it. The version comes from Dorf's public version.txt; with it the note
+// reads "Now on {version}", linking to that version's post, or with no link
+// when no post covers it. If the fetch fails or isn't a version, the note stays as built.
+async function initDorfNote() {
+  const now = document.getElementById("dorf-now");
+  if (!now) return;
+  const posts = JSON.parse(document.getElementById("dorf-posts").textContent);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), VERSION_TIMEOUT_MS);
   try {
@@ -150,15 +151,12 @@ async function initChip() {
     const text = await response.text();
     const version = parseVersion(text);
     if (!version) throw new Error(`not a version: ${JSON.stringify(text.slice(0, 40))}`);
-    label.replaceChildren(...chipSegments(version, label.dataset.title).map(segment => {
-      if (!segment.version) return document.createTextNode(segment.text);
-      const span = document.createElement("span");
-      span.className = "ver";
-      span.textContent = segment.text;
-      return span;
-    }));
+    now.textContent = `Now on ${version}`;
+    const news = document.getElementById("dorf-news");
+    if (posts[version]) news.querySelector("a").href = posts[version];
+    else news.remove();
   } catch (error) {
-    console.warn(`Hiding the Dorf version in the hero chip: ${error.message}`);
+    console.warn(`Dorf's version couldn't be read, so the note keeps the latest post's version: ${error.message}`);
   } finally {
     clearTimeout(timer);
   }
@@ -259,6 +257,6 @@ initLantern();
 initSpotlight();
 initBetaForm();
 initChatGameForm();
-initChip();
+initDorfNote();
 initRotGrid();
 initBattleClip();

@@ -4,6 +4,7 @@ layout: default
 dorf_description: "A dark-fantasy hero battler for Android. Summon heroes, build a party of four, and fight your way through turn-based battles, rival parties and the things at the bottom of the Bell Pit."
 ---
 {%- assign latest = site.posts.first %}
+{%- assign dorf_posts = site.posts | where: "kind", "Dorf" | where_exp: "post", "post.version" %}
 <header class="hero">
   <canvas id="rot" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -16,7 +17,7 @@ dorf_description: "A dark-fantasy hero battler for Android. Summon heroes, build
       {%- if latest %}
       <a class="chip" href="{{ latest.url }}">
         <span class="dot" aria-hidden="true"></span>
-        <span class="chip-text" data-title="{{ latest.title | escape }}">Latest: {{ latest.title | escape }}</span>
+        <span class="chip-text">Latest: {{ latest.title | escape }}</span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
       {%- endif %}
@@ -51,7 +52,11 @@ dorf_description: "A dark-fantasy hero battler for Android. Summon heroes, build
           </ul>
           <div class="actions">
             <a class="pill" href="#beta">Request beta access</a>
-            <span class="note">Android only · free</span>
+            <span class="note">Android only · free
+              {%- if dorf_posts.first %} · <span id="dorf-now">Now on {{ dorf_posts.first.version }}</span><span id="dorf-news"> · <a href="{{ dorf_posts.first.url }}">What's new →</a></span>
+              <script type="application/json" id="dorf-posts">{ {% for post in dorf_posts %}{{ post.version | jsonify }}: {{ post.url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %} }</script>
+              {%- endif -%}
+            </span>
           </div>
         </div>
       </div>
