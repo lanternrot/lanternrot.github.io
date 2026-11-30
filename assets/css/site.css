@@ -138,6 +138,7 @@ section { padding-block: 88px; border-bottom: 1px solid var(--line); }
 .facts li::before { content: ""; position: absolute; left: 0; top: 18px; width: 8px; height: 8px; background: var(--amber); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 26px; }
 .actions .note { font: 400 0.74rem/1.4 var(--mono); color: var(--muted); }
+.actions .note a { white-space: nowrap; }
 
 .parade { margin-top: 56px; position: relative; }
 .parade-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 10px; }
