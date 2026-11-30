@@ -4,12 +4,12 @@ kind: Studio
 summary: "A free Twitch bot and on-stream card for streamers who are mid-fight when a friend walks into chat. Your friend gets a welcome in your voice and a premiere card with their latest clip."
 date: 2026-11-30 15:15:00 -0500
 image: /assets/img/news/now-showing/banner.webp
-image_alt: "A stream of Dorf mid-fight. In the corner, a Cinema premiere card reads Juniper presents Return of the Frog Queen, starring Mira, her clip playing in its window. In the chat beside it, Mira says hi Juniper, and nowshowingbot welcomes her in."
+image_alt: "A stream of Dorf mid-fight. In the corner, a Cinema premiere card reads Juniper presents The Frog Whisperer Goes Live, starring Mira, her clip playing in its window. In the chat beside it, Mira says hi Juniper, and nowshowingbot welcomes her in."
 image_caption: "A premiere mid-fight: Mira's card plays her clip while her welcome lands in chat"
 ---
 You're mid-fight. The boss is down to a sliver, both hands are busy, and a friend says hi in chat. You want to make a fuss of them, and you can't let go of the controls.
 
-Now Showing makes the fuss for you. It's a free Twitch bot and an on-stream card, and it opens today.
+Now Showing gives the welcome for you. It's a free Twitch bot and an on-stream card, and it opens today.
 
 ## A premiere
 
@@ -17,7 +17,7 @@ When a friend says their first hi of the stream, they get a premiere. Two things
 
 In chat, the bot welcomes them in your voice. It opens with your own opening line, says something about them, and ends with a link to their channel:
 
-<p class="ns-chat"><b>nowshowingbot</b>: Welcome in, @Mira! Tonight's feature: Return of the Frog Queen, a lily-pad epic with a twist nobody saw coming. Find your seats <img class="emote" src="/assets/img/now-showing/emotes/popcorn.png" alt="PopCorn" title="PopCorn" width="28" height="28"> <span class="ns-link">twitch.tv/mira</span></p>
+<p class="ns-chat"><b>nowshowingbot</b>: Welcome in, @Mira! Tonight's feature: The Frog Whisperer Goes Live, starring chat's biggest frog fan and their latest lily-pad run. Find your seats <img class="emote" src="/assets/img/now-showing/emotes/popcorn.png" alt="PopCorn" title="PopCorn" width="28" height="28"> <span class="ns-link">twitch.tv/mira</span></p>
 
 On stream, a card rolls in with a title made for them, their name, and their latest clip playing in its window. No clip? The card shows their picture instead.
 
