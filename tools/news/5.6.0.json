@@ -1,0 +1,123 @@
+{
+  "version": "5.6.0",
+  "release": "07280f46a",
+  "previous": "d804341d8",
+  "budget_kb": 6000,
+  "_note": "Sources only. Art composed, never clean (Patrick, 2026-11-16): news_art.py checks these shipped, then the 5.6.0 compose script builds the post's pictures from them and removes the clean copies. release is the tip of release/5.6.0 before the gated merge: move it to the release commit at release time and run both again.",
+  "art": [
+    {
+      "name": "src_clinker_tale",
+      "src": "src/assets/heroes/tales/coal_companion.avif",
+      "kind": "painted",
+      "expect": [
+        835,
+        1600
+      ],
+      "max_width": 835
+    },
+    {
+      "name": "src_absalom_tale",
+      "src": "src/assets/heroes/tales/parish_informer.avif",
+      "kind": "painted",
+      "expect": [
+        859,
+        1600
+      ],
+      "max_width": 859
+    },
+    {
+      "name": "src_barnaby_tale",
+      "src": "src/assets/heroes/tales/coal_merchant.avif",
+      "kind": "painted",
+      "expect": [
+        735,
+        1600
+      ],
+      "max_width": 735
+    },
+    {
+      "name": "src_clinker_attack",
+      "src": "src/assets/heroes/tales/attack/coal_companion.avif",
+      "kind": "painted",
+      "expect": [
+        1200,
+        1200
+      ],
+      "max_width": 1200
+    },
+    {
+      "name": "src_absalom_attack",
+      "src": "src/assets/heroes/tales/attack/parish_informer.avif",
+      "kind": "painted",
+      "expect": [
+        1200,
+        1200
+      ],
+      "max_width": 1200
+    },
+    {
+      "name": "src_barnaby_attack",
+      "src": "src/assets/heroes/tales/attack/coal_merchant.avif",
+      "kind": "painted",
+      "expect": [
+        1200,
+        1200
+      ],
+      "max_width": 1200
+    },
+    {
+      "name": "src_clinker_idle",
+      "src": "src/assets/heroes/sprites/coal_companion_idle.png",
+      "kind": "painted",
+      "expect": [
+        1152,
+        128
+      ]
+    },
+    {
+      "name": "src_absalom_idle",
+      "src": "src/assets/heroes/sprites/parish_informer_idle.png",
+      "kind": "painted",
+      "expect": [
+        1152,
+        128
+      ]
+    },
+    {
+      "name": "src_barnaby_idle",
+      "src": "src/assets/heroes/sprites/coal_merchant_idle.png",
+      "kind": "painted",
+      "expect": [
+        1152,
+        128
+      ]
+    },
+    {
+      "name": "src_clinker_attack_pose",
+      "src": "src/assets/heroes/poses/coal_companion_attack.png",
+      "kind": "pixel",
+      "expect": [
+        160,
+        128
+      ]
+    },
+    {
+      "name": "src_absalom_attack_pose",
+      "src": "src/assets/heroes/poses/parish_informer_attack.png",
+      "kind": "pixel",
+      "expect": [
+        160,
+        128
+      ]
+    },
+    {
+      "name": "src_barnaby_attack_pose",
+      "src": "src/assets/heroes/poses/coal_merchant_attack.png",
+      "kind": "pixel",
+      "expect": [
+        160,
+        128
+      ]
+    }
+  ]
+}
