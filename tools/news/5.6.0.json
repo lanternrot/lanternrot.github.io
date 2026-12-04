@@ -1,9 +1,9 @@
 {
   "version": "5.6.0",
-  "release": "07280f46a",
+  "release": "77db6753f",
   "previous": "d804341d8",
   "budget_kb": 6000,
-  "_note": "Sources only. Art composed, never clean (Patrick, 2026-11-16): news_art.py checks these shipped, then the 5.6.0 compose script builds the post's pictures from them and removes the clean copies. release is the tip of release/5.6.0 before the gated merge: move it to the release commit at release time and run both again.",
+  "_note": "Sources only. Art composed, never clean (Patrick, 2026-11-16): news_art.py checks these shipped, then the 5.6.0 compose script builds the post's pictures from them and removes the clean copies. release is the release commit (77db6753f, 2026-12-04).",
   "art": [
     {
       "name": "src_clinker_tale",
