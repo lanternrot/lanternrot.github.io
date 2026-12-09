@@ -1,0 +1,127 @@
+{
+  "version": "5.7.0",
+  "release": "5d8dc17c6",
+  "previous": "77db6753f",
+  "budget_kb": 12000,
+  "_note": "Sources only. Art composed, never clean (Patrick, 2026-11-16): news_art.py checks these shipped, then the 5.7.0 compose script builds the post's pictures from them and removes the clean copies. release is the release commit (5d8dc17c6, 2026-12-08); previous is 5.6.0's (77db6753f) so 5.6.1's Shasha art, never given a post, can ride along.",
+  "art": [
+    {
+      "name": "src_night_walker_tale",
+      "src": "src/assets/heroes/tales/night_walker.avif",
+      "kind": "painted",
+      "expect": [
+        842,
+        1600
+      ],
+      "max_width": 842
+    },
+    {
+      "name": "src_night_walker_attack",
+      "src": "src/assets/heroes/tales/attack/night_walker.avif",
+      "kind": "painted",
+      "expect": [
+        1200,
+        1200
+      ],
+      "max_width": 1200
+    },
+    {
+      "name": "src_gleed_keeper_tale",
+      "src": "src/assets/heroes/tales/gleed_keeper.avif",
+      "kind": "painted",
+      "expect": [
+        651,
+        1600
+      ],
+      "max_width": 651
+    },
+    {
+      "name": "src_gleed_keeper_attack",
+      "src": "src/assets/heroes/tales/attack/gleed_keeper.avif",
+      "kind": "painted",
+      "expect": [
+        1200,
+        1200
+      ],
+      "max_width": 1200
+    },
+    {
+      "name": "src_log_hauler_tale",
+      "src": "src/assets/heroes/tales/log_hauler.avif",
+      "kind": "painted",
+      "expect": [
+        819,
+        1600
+      ],
+      "max_width": 819
+    },
+    {
+      "name": "src_log_hauler_attack",
+      "src": "src/assets/heroes/tales/attack/log_hauler.avif",
+      "kind": "painted",
+      "expect": [
+        1200,
+        1200
+      ],
+      "max_width": 1200
+    },
+    {
+      "name": "src_ember_witch_tale",
+      "src": "src/assets/heroes/tales/ember_witch.avif",
+      "kind": "painted",
+      "expect": [
+        865,
+        1600
+      ],
+      "max_width": 865
+    },
+    {
+      "name": "src_ember_witch_attack",
+      "src": "src/assets/heroes/tales/attack/ember_witch.avif",
+      "kind": "painted",
+      "expect": [
+        1200,
+        1200
+      ],
+      "max_width": 1200
+    },
+    {
+      "name": "src_hall",
+      "src": "src/assets/seasons/fellgarth_hall.webp",
+      "kind": "painted",
+      "expect": [
+        2400,
+        1792
+      ],
+      "max_width": 2400
+    },
+    {
+      "name": "src_map",
+      "src": "src/assets/maps/fellgarth.webp",
+      "kind": "painted",
+      "expect": [
+        2752,
+        1536
+      ],
+      "max_width": 2752
+    },
+    {
+      "name": "src_shasha_idle",
+      "src": "src/assets/heroes/sprites/ember_witch_idle.png",
+      "kind": "painted",
+      "expect": [
+        1024,
+        128
+      ]
+    },
+    {
+      "name": "src_shasha_attack_pose",
+      "src": "src/assets/heroes/poses/ember_witch_attack.png",
+      "kind": "pixel",
+      "expect": [
+        128,
+        128
+      ]
+    }
+  ]
+}
