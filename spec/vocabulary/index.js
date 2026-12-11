@@ -39,6 +39,9 @@ export function example(name, body) {
   });
 }
 
+/** What a person reads, with lines and runs of spaces as one space. */
+const oneLine = text => text.replace(/\s+/g, " ").trim();
+
 /** The path and hash of a link to the site, which the specs name as lanternrot.com. */
 const pathOf = link => link.replace("lanternrot.com", "") || "/";
 
@@ -52,6 +55,7 @@ function scenario(browser) {
   const heroBox = () => visit.page.locator(".chip");
   const versionNote = () => visit.page.locator(".note:has(#dorf-now)");
   const dorfBox = () => visit.page.locator(".dorf-box");
+  const newsChoices = () => visit.page.locator('nav[aria-label="News by project"] a');
 
   const serveTheSite = async () => { site = await serve(buildSite(posts)); };
   async function open(path) {
@@ -132,6 +136,7 @@ function scenario(browser) {
     },
     theyGoBack: () => visit.page.goBack(),
     aVisitorOpensTheHomePage: () => open("/"),
+    aVisitorOpensTheNewsPage: () => open("/news/"),
     aVisitorOpensTheDorfPage: openTheDorfPage,
     aVisitorIsOnTheDorfPage: openTheDorfPage,
 
@@ -169,6 +174,10 @@ function scenario(browser) {
 
     async expectTheHeroBoxReads(text) {
       assert.equal((await heroBox().innerText()).replace(/\s+/g, " ").trim().replace(/ →$/, ""), text);
+    },
+
+    async expectTheNewsChoicesRead(choices) {
+      assert.deepEqual((await newsChoices().allInnerTexts()).map(oneLine), choices);
     },
 
     async expectTheLatestNewsLists(titles) {

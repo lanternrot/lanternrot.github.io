@@ -1,0 +1,15 @@
+{%- comment -%}
+The News page's choices: all posts, then each project that has posts, in _data/projects.yml's order, each with its count.
+The one for the page you're on is marked aria-current.
+{%- endcomment -%}
+<nav class="choices" aria-label="News by project">
+  <ul>
+    <li><a href="/news/"{% unless page.project %} aria-current="page"{% endunless %}>All <span class="n">{{ site.posts.size }}</span></a></li>
+    {%- for project in site.data.projects %}
+    {%- assign count = site.posts | where: "project", project.name | size %}
+    {%- if count > 0 %}
+    <li><a href="/news/{{ project.slug }}/"{% if page.project == project.name %} aria-current="page"{% endif %}>{{ project.name }} <span class="n">{{ count }}</span></a></li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</nav>

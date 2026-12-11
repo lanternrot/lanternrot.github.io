@@ -242,6 +242,11 @@ code { font: 400 .86em var(--mono); color: var(--amber); }
 .cg-note { margin: 18px 0 0; color: var(--muted); font-size: .9rem; }
 
 /* ---------- news ---------- */
+.choices ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+.choices a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; font: 500 .8rem/1 var(--mono); }
+.choices a:hover { color: var(--text); border-color: var(--mint); }
+.choices a[aria-current] { color: var(--text); border-color: var(--mint); box-shadow: inset 0 0 0 1px var(--mint); }
+.choices .n { color: var(--mint); font-variant-numeric: tabular-nums; }
 .log { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .log a {
   display: grid; grid-template-columns: 120px 90px 1fr 24px; gap: 20px; align-items: baseline;
