@@ -47,6 +47,7 @@ class BuiltSite(unittest.TestCase):
     def setUpClass(cls):
         cls.site = SITE["dir"]
         cls.home = (cls.site / "index.html").read_text()
+        cls.dorf_page = (cls.site / "dorf" / "index.html").read_text()
 
     def graph(self, html=None):
         blocks = LD_JSON.findall(html or self.home)
@@ -64,10 +65,10 @@ class BuiltSite(unittest.TestCase):
 
 
 class TestSitemap(BuiltSite):
-    def test_lists_home_news_made_with_ai_and_every_post_and_nothing_else(self):
+    def test_lists_home_dorf_news_made_with_ai_and_every_post_and_nothing_else(self):
         sitemap = (self.site / "sitemap.xml").read_text()
         urls = set(re.findall(r"<loc>([^<]+)</loc>", sitemap))
-        self.assertEqual(urls, {f"{SITE_URL}/", f"{SITE_URL}/news/", f"{SITE_URL}/made-with-ai/"} | post_urls())
+        self.assertEqual(urls, {f"{SITE_URL}/", f"{SITE_URL}/dorf/", f"{SITE_URL}/news/", f"{SITE_URL}/made-with-ai/"} | post_urls())
 
     def test_robots_points_at_the_sitemap_and_blocks_nothing(self):
         robots = (self.site / "robots.txt").read_text()
@@ -79,7 +80,7 @@ class TestJsonLd(BuiltSite):
     def test_organization_website_and_dorf_are_linked_by_id(self):
         org = self.entity("Organization")
         site = self.entity("WebSite")
-        dorf = self.entity("VideoGame")
+        dorf = self.entity("VideoGame", self.dorf_page)
         self.assertEqual(org["name"], "Lantern Rot Software")
         self.assertEqual(org["url"], SITE_URL)
         self.assertTrue(org["logo"].startswith(SITE_URL + "/assets/img/icon-512.png"))
@@ -87,7 +88,7 @@ class TestJsonLd(BuiltSite):
         self.assertEqual(dorf["author"], {"@id": org["@id"]})
         self.assertEqual(dorf["publisher"], {"@id": org["@id"]})
         self.assertEqual(dorf["alternateName"], "Domains of Relentless Fighting")
-        self.assertEqual(dorf["url"], f"{SITE_URL}/#dorf")
+        self.assertEqual(dorf["url"], f"{SITE_URL}/dorf/")
 
     def test_same_as_matches_the_footer_profiles(self):
         profiles = [url for url, name in self.footer_profiles() if name != "RSS"]
@@ -104,9 +105,11 @@ class TestJsonLd(BuiltSite):
             ],
         )
 
-    def test_dorf_is_only_described_on_the_homepage(self):
+    def test_dorf_is_only_described_on_the_dorf_page(self):
         news = (self.site / "news" / "index.html").read_text()
-        self.assertEqual([e["@type"] for e in self.graph(news)], ["Organization", "WebSite"])
+        for page in (self.home, news):
+            self.assertEqual([e["@type"] for e in self.graph(page)], ["Organization", "WebSite"])
+        self.assertEqual([e["@type"] for e in self.graph(self.dorf_page)], ["Organization", "WebSite", "VideoGame"])
 
 
 if __name__ == "__main__":

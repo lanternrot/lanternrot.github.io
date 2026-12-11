@@ -23,6 +23,9 @@ plugins:
 feed:
   path: feed.xml
 
+# Dorf in a few words: the home page's Dorf tile and the Dorf page's VideoGame JSON-LD.
+dorf_description: "A dark-fantasy hero battler for Android. Summon heroes, build a party of four, and fight your way through turn-based battles, rival parties and the things at the bottom of the Bell Pit."
+
 # The Web3Forms access key for the beta form (requests go to beta@lanternrot.com).
 # It is public by design: it ends up in the page source either way. If it is
 # ever blank or reset to a "PASTE-..." stand-in, the form refuses to send and
