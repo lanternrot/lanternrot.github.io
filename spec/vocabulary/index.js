@@ -56,6 +56,7 @@ function scenario(browser) {
     dorfsPublishedVersionIs: text => { world.answer = { kind: "version", text }; },
     dorfsPublishedVersionCantBeReached: () => { world.answer = { kind: "unreachable" }; },
     theFormServiceTakesRequests: () => { world.formService = "takes"; },
+    theFormServiceDoesntAnswer: () => { world.formService = "silent"; },
     theVisitorRunsNoScripts: () => { world.scripts = false; },
 
     aVisitorOpensTheHomePage: () => open("/"),
@@ -116,6 +117,18 @@ function scenario(browser) {
     async expectThePageSaysTheDownloadLinkAndInstallStepsGoTo(email) {
       const said = (await visit.page.locator("#b-ok").innerText()).replace(/\s+/g, " ");
       assert.ok(said.includes(`the download link and install steps go to ${email}`), said);
+    },
+
+    async expectThePageSaysTheRequestDidntSend() {
+      const said = visit.page.locator("#b-bad");
+      assert.ok(await said.isVisible(), "the page doesn't show that the request failed");
+      assert.match(await said.innerText(), /Request didn't send/i);
+    },
+
+    async expectTheFormStillHolds(email, phone) {
+      const form = visit.page.locator("#beta-form");
+      assert.equal(await form.getByLabel("Email").inputValue(), email);
+      assert.equal(await form.getByLabel("Android phone").inputValue(), phone);
     },
 
     async expectTheHomePageHasNoVersionNote() {

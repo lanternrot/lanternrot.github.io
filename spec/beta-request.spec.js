@@ -61,3 +61,19 @@ example("B1.5 No email, nothing sent", async s => {
   s.expectPatrickGetsNoBetaRequest();
   await s.expectTheFormAsksForThe("Email");
 });
+
+// B1.6 The form service doesn't answer
+//   Given a visitor is on the Dorf page
+//   And the form service doesn't answer
+//   When they request a spot with the email mira@example.com and the phone "Pixel 8"
+//   Then Patrick gets no beta request
+//   And the page says the request didn't send
+//   And the form still holds mira@example.com and "Pixel 8"
+example("B1.6 The form service doesn't answer", async s => {
+  await s.aVisitorIsOnTheDorfPage();
+  s.theFormServiceDoesntAnswer();
+  await s.theyRequestASpot({ email: "mira@example.com", phone: "Pixel 8" });
+  s.expectPatrickGetsNoBetaRequest();
+  await s.expectThePageSaysTheRequestDidntSend();
+  await s.expectTheFormStillHolds("mira@example.com", "Pixel 8");
+});
