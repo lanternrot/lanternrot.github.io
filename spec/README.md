@@ -2,7 +2,7 @@
 
 The examples in this folder are Patrick's. Each one is a Given / When / Then he
 approved, in the problem's own words, and together they are the contract for
-what the home page says.
+what the site says.
 
 ## Rules
 
@@ -31,7 +31,7 @@ what the home page says.
 ## Layout
 
 - `hero-box.spec.js`: the hero box points at the newest news (Story N).
-- `dorf-note.spec.js`: Dorf's version in the Dorf section (Story D).
+- `dorf-note.spec.js`: Dorf's version, now on the Dorf page (Story D).
 - `vocabulary/`: the domain actions the examples are written in.
 - `drivers/`: how the vocabulary reaches the system. `site.js` builds and
   serves the real site, `browser.js` drives it in Chromium and fakes GitHub.

@@ -72,6 +72,10 @@ function scenario(browser) {
       assert.equal((await versionNote().innerText()).replace(/\s+/g, " ").trim(), text);
     },
 
+    async expectTheHomePageHasNoVersionNote() {
+      assert.equal(await versionNote().count(), 0);
+    },
+
     async expectWhatsNewOpensThePost(title) {
       await versionNote().locator("a").click();
       assert.equal(await visit.page.locator("h1").innerText(), title);
