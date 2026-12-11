@@ -116,12 +116,7 @@ function initBetaForm() {
     prefix: "b",
     label: "Beta request",
     submit: submitBeta,
-    answers: fields => ({
-      phone: fields.phone.value,
-      where: fields.where.value,
-      news: fields.news.checked,
-      now: new Date()
-    })
+    answers: fields => ({ phone: fields.phone.value })
   });
 }
 

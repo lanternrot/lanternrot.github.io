@@ -55,6 +55,7 @@ function scenario(browser) {
     aStudioPost: args => posts.push(aPost({ ...args, kind: "Studio" })),
     dorfsPublishedVersionIs: text => { world.answer = { kind: "version", text }; },
     dorfsPublishedVersionCantBeReached: () => { world.answer = { kind: "unreachable" }; },
+    theFormServiceTakesRequests: () => { world.formService = "takes"; },
     theVisitorRunsNoScripts: () => { world.scripts = false; },
 
     aVisitorOpensTheHomePage: () => open("/"),
@@ -79,6 +80,28 @@ function scenario(browser) {
       const fields = visit.page.locator("#beta-form").locator("input:visible, textarea:visible, select:visible");
       const labels = await fields.evaluateAll(els => els.filter(el => el.labels.length).map(el => el.labels[0].firstChild.textContent.trim().toLowerCase()));
       assert.deepEqual(labels, asks.map(ask => ask.toLowerCase()));
+    },
+
+    async theyRequestASpot({ email, phone }) {
+      const form = visit.page.locator("#beta-form");
+      if (email) await form.getByLabel("Email").fill(email);
+      if (phone) await form.getByLabel("Android phone").fill(phone);
+      await form.getByRole("button", { name: "Send request" }).click();
+      // The button is disabled while a request is out, so enabled again means the form has settled.
+      await visit.page.waitForFunction(() => !document.getElementById("b-send").disabled);
+    },
+
+    expectPatrickGetsABetaRequest({ from, forPhone }) {
+      assert.equal(visit.requests.length, 1);
+      assert.equal(visit.requests[0].subject, "Dorf beta request");
+      assert.equal(visit.requests[0].email, from);
+      assert.equal(visit.requests[0].phone, forPhone);
+    },
+
+    expectTheRequestSaysNothingAboutHowTheyHeardOfDorfOrAboutNews() {
+      const bookkeeping = ["access_key", "subject", "from_name"];
+      const answers = Object.keys(visit.requests[0]).filter(key => !bookkeeping.includes(key));
+      assert.deepEqual(answers, ["email", "phone"]);
     },
 
     async expectTheHomePageHasNoVersionNote() {

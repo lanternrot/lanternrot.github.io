@@ -3,8 +3,7 @@ import assert from "node:assert/strict";
 import { submitBeta, SUBMIT_URL } from "../assets/js/logic.js";
 
 const realKey = "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0"; // gitleaks:allow (fake key for tests)
-const answers = { email: "ada@example.com", phone: "Pixel 8", where: "", news: false, botcheck: false };
-const now = new Date("2026-10-13T15:04:05.000Z");
+const answers = { email: "ada@example.com", phone: "Pixel 8", botcheck: false };
 
 // A fetch stand-in that records its calls and replies as told.
 function fakeFetch(reply) {
@@ -20,7 +19,7 @@ function fakeFetch(reply) {
 
 test("the placeholder key never reaches the network and says the form isn't connected", async () => {
   const fetchImpl = fakeFetch({ status: 200, body: '{"success":true}' });
-  const result = await submitBeta({ fetchImpl, accessKey: "PASTE-WEB3FORMS-ACCESS-KEY-HERE", ...answers, now });
+  const result = await submitBeta({ fetchImpl, accessKey: "PASTE-WEB3FORMS-ACCESS-KEY-HERE", ...answers });
   assert.equal(fetchImpl.calls.length, 0);
   assert.equal(result.ok, false);
   assert.equal(result.kind, "not-connected");
@@ -29,7 +28,7 @@ test("the placeholder key never reaches the network and says the form isn't conn
 
 test("posts the payload as JSON to Web3Forms", async () => {
   const fetchImpl = fakeFetch({ status: 200, body: '{"success":true}' });
-  await submitBeta({ fetchImpl, accessKey: realKey, ...answers, news: true, now });
+  await submitBeta({ fetchImpl, accessKey: realKey, ...answers });
   assert.equal(fetchImpl.calls.length, 1);
   const { url, init } = fetchImpl.calls[0];
   assert.equal(url, SUBMIT_URL);
@@ -38,18 +37,18 @@ test("posts the payload as JSON to Web3Forms", async () => {
   assert.match(init.headers["Content-Type"], /application\/json/);
   const sent = JSON.parse(init.body);
   assert.equal(sent.access_key, realKey);
-  assert.equal(sent.news_opt_in_at, "2026-10-13T15:04:05.000Z");
+  assert.equal(sent.email, "ada@example.com");
 });
 
 test("ok only on a success true reply", async () => {
-  const ok = await submitBeta({ fetchImpl: fakeFetch({ status: 200, body: '{"success":true}' }), accessKey: realKey, ...answers, now });
+  const ok = await submitBeta({ fetchImpl: fakeFetch({ status: 200, body: '{"success":true}' }), accessKey: realKey, ...answers });
   assert.deepEqual(ok, { ok: true });
-  const no = await submitBeta({ fetchImpl: fakeFetch({ status: 200, body: '{"success":false,"message":"Nope"}' }), accessKey: realKey, ...answers, now });
+  const no = await submitBeta({ fetchImpl: fakeFetch({ status: 200, body: '{"success":false,"message":"Nope"}' }), accessKey: realKey, ...answers });
   assert.equal(no.ok, false);
 });
 
 test("a thrown fetch (offline, DNS, blocked) is a network failure with the reason", async () => {
-  const result = await submitBeta({ fetchImpl: fakeFetch(new TypeError("Failed to fetch")), accessKey: realKey, ...answers, now });
+  const result = await submitBeta({ fetchImpl: fakeFetch(new TypeError("Failed to fetch")), accessKey: realKey, ...answers });
   assert.equal(result.ok, false);
   assert.equal(result.kind, "network");
   assert.match(result.reason, /Failed to fetch/);
@@ -57,7 +56,7 @@ test("a thrown fetch (offline, DNS, blocked) is a network failure with the reaso
 
 test("a body that cannot be read is a failure, not a crash", async () => {
   const fetchImpl = async () => ({ status: 200, text: async () => { throw new Error("stream died"); } });
-  const result = await submitBeta({ fetchImpl, accessKey: realKey, ...answers, now });
+  const result = await submitBeta({ fetchImpl, accessKey: realKey, ...answers });
   assert.equal(result.ok, false);
   assert.equal(result.kind, "network");
 });

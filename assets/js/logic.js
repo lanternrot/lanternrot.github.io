@@ -15,15 +15,11 @@ function basePayload({ accessKey, subject, email, botcheck }) {
 }
 
 /** The JSON body Web3Forms expects for a beta request. */
-export function buildPayload({ accessKey, email, phone, where, news, botcheck, now }) {
-  const payload = {
+export function buildPayload({ accessKey, email, phone, botcheck }) {
+  return {
     ...basePayload({ accessKey, subject: "Dorf beta request", email, botcheck }),
     phone: phone.trim(),
-    where: where.trim(),
-    news: news ? "yes" : "no",
   };
-  if (news) payload.news_opt_in_at = now.toISOString();
-  return payload;
 }
 
 /** The JSON body Web3Forms expects for a chat game request. */
