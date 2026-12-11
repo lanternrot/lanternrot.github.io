@@ -74,7 +74,7 @@ class TestSitemap(BuiltSite):
     def test_lists_every_page_and_every_post_and_nothing_else(self):
         sitemap = (self.site / "sitemap.xml").read_text()
         urls = set(re.findall(r"<loc>([^<]+)</loc>", sitemap))
-        pages = {f"{SITE_URL}{path}" for path in ["/", "/dorf/", "/chat-games/", "/now-showing/", "/news/", "/made-with-ai/"]}
+        pages = {f"{SITE_URL}{path}" for path in ["/", "/dorf/", "/bar-the-door/", "/chat-games/", "/now-showing/", "/news/", "/made-with-ai/"]}
         self.assertEqual(urls, pages | post_urls())
 
     def test_robots_points_at_the_sitemap_and_blocks_nothing(self):
