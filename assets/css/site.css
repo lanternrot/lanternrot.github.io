@@ -145,7 +145,7 @@ section { padding-block: 88px; border-bottom: 1px solid var(--line); }
 
 .parade { margin-top: 56px; position: relative; }
 .parade-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 10px; }
-.parade-head p { margin: 0; font: 400 0.74rem/1.4 var(--mono); color: var(--muted); }
+.parade-head p { margin: 0; flex: none; white-space: nowrap; font: 400 0.74rem/1.4 var(--mono); color: var(--muted); }
 .parade-head p b { color: var(--mint); font-weight: 500; }
 .belt {
   overflow: hidden; border-block: 1px solid var(--line);
@@ -523,6 +523,40 @@ footer .small { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(-
 .post-card:hover .t { color: var(--amber); }
 .dorf-page .log-foot a { display: inline-flex; align-items: center; min-height: 44px; }
 
+/* ---------- product pages (Bar the Door, Now Showing): the studio's frame, wearing the product's own ground, accent and line ---------- */
+.product-page { --p-ground: var(--bg); --p-accent: var(--amber); --p-line: var(--line); background: var(--p-ground); }
+.product-page section { padding-block: 64px; border-bottom: 1px solid var(--p-line); }
+.product-page section.p-hero { padding-block: 0; }
+.product-page h1 { margin: 0 0 16px; font: 700 clamp(1.6rem, 4vw, 2.2rem)/1.15 var(--display); letter-spacing: .01em; text-wrap: balance; }
+.product-page h2 { margin: 0 0 12px; }
+.product-page .lede { margin: 0; font-size: 1.1rem; color: #D9D3C8; }
+.product-page .hook { margin: 0 0 12px; font: 600 1.4rem/1.35 var(--body); text-wrap: balance; }
+.product-page .tile { background: color-mix(in srgb, var(--p-ground) 70%, #2a2a2a); border-color: var(--p-line); }
+.product-page .tile.rotting::after { background: var(--p-ground); box-shadow: -10px 0 0 var(--p-ground), 0 -10px 0 var(--p-ground), 12px 6px 0 var(--mint), 4px 18px 0 var(--mint), 22px -6px 0 var(--mint); }
+.product-page .facts li { border-top-color: var(--p-line); }
+.product-page .facts li::before { background: var(--p-accent); }
+.product-page .facts li b { color: var(--text); }
+.product-page .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.product-page .badges li { padding: 7px 9px; border: 1px solid var(--p-line); font: 400 .7rem/1 var(--mono); }
+.product-page .actions { margin-top: 22px; }
+.product-page .pill { min-height: 44px; padding-inline: 18px; }
+.product-page .pill.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--p-line); clip-path: none; }
+.product-page .pill.ghost:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--mint); }
+.product-page .pill.soon { cursor: default; }
+.product-page .more { display: inline-flex; align-items: center; min-height: 44px; font: 600 .9rem/1.2 var(--body); text-decoration: none; }
+.product-page .more::after { content: "\00a0\2192"; color: var(--amber); }
+.product-page .note { margin: 14px 0 0; font: 400 .74rem/1.5 var(--mono); color: var(--muted); }
+.product-page .actions .note { margin: 0; }
+.p-hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding-block: 52px; }
+.p-hero .shot { border: 1px solid var(--p-line); }
+.p-hero .lede { margin-top: 0; }
+.product-page .ns-looks { margin-top: 18px; }
+.ns-looks + .note { margin-top: 28px; }
+.split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; margin-top: 22px; }
+.before { padding: 28px; }
+.before h3 { font: 700 1.1rem/1.3 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+.ns-page { --p-ground: #170A10; --p-accent: #F0D9A6; --p-line: #4a2a1e; }
+
 /* ---------- small screens ---------- */
 @media (max-width: 880px) {
   .hero .wrap { grid-template-columns: 1fr; gap: 28px; padding-block: 48px 56px; }
@@ -535,7 +569,9 @@ footer .small { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(-
   .game, .game.mid { grid-column: span 1; grid-row: auto; }
   .game.big { grid-column: span 2; grid-row: auto; }
   .game.big img, .game.mid img { aspect-ratio: 16 / 10; height: auto; flex: none; }
-  .dorf-hero .wrap, .dorf-page .heroes, .free, .season, .dorf-page .beta-grid { grid-template-columns: 1fr; }
+  .dorf-hero .wrap, .dorf-page .heroes, .free, .season, .dorf-page .beta-grid, .p-hero .wrap, .split { grid-template-columns: 1fr; }
+  .p-hero .wrap { gap: 28px; padding-block: 32px; }
+  .before { padding: 24px; }
   .dorf-hero .wrap { gap: 28px; padding-block: 28px 12px; }
   .dorf-hero .backdrop::after { background: linear-gradient(180deg, rgba(20,19,15,.7), var(--p-ground) 85%); }
   .free { gap: 28px; }
