@@ -46,8 +46,9 @@ function scenario(browser) {
 
   async function open(path) {
     site = await serve(buildSite(posts));
-    visit = await openPage(browser, site.origin, { ...world, path });
+    visit = await openPage(browser, site.origin, world, path);
   }
+  const openTheDorfPage = () => open("/dorf/");
 
   return {
     aDorfPost: args => posts.push(aPost({ ...args, kind: "Dorf" })),
@@ -57,7 +58,8 @@ function scenario(browser) {
     theVisitorRunsNoScripts: () => { world.scripts = false; },
 
     aVisitorOpensTheHomePage: () => open("/"),
-    aVisitorOpensTheDorfPage: () => open("/dorf/"),
+    aVisitorOpensTheDorfPage: openTheDorfPage,
+    aVisitorIsOnTheDorfPage: openTheDorfPage,
 
     async expectTheHeroBoxReads(text) {
       assert.equal((await heroBox().innerText()).replace(/\s+/g, " ").trim().replace(/ →$/, ""), text);
@@ -70,6 +72,13 @@ function scenario(browser) {
 
     async expectTheDorfPagesVersionNoteReads(text) {
       assert.equal((await versionNote().innerText()).replace(/\s+/g, " ").trim(), text);
+    },
+
+    async expectTheBetaRequestAsksOnlyFor(asks) {
+      // The honeypot has no label: it's a trap for bots, not something people are asked.
+      const fields = visit.page.locator("#beta-form").locator("input:visible, textarea:visible, select:visible");
+      const labels = await fields.evaluateAll(els => els.filter(el => el.labels.length).map(el => el.labels[0].firstChild.textContent.trim().toLowerCase()));
+      assert.deepEqual(labels, asks.map(ask => ask.toLowerCase()));
     },
 
     async expectTheHomePageHasNoVersionNote() {

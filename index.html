@@ -65,45 +65,6 @@ dorf_description: "A dark-fantasy hero battler for Android. Summon heroes, build
         <ul class="track">{% include parade-items.html %}{% include parade-items.html hidden=true %}</ul>
       </div>
     </div>
-
-    <div class="wrap beta" id="beta">
-      <div class="tile form-tile rotting">
-        <h3>Request beta access</h3>
-        <p class="intro">Every request gets read. When a spot opens, the download link and install steps come to your inbox.</p>
-        <form id="beta-form" novalidate data-access-key="{{ site.web3forms_access_key }}">
-          <label for="b-email">Email
-            <input id="b-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-          </label>
-          <label for="b-phone">Android phone
-            <input id="b-phone" name="phone" type="text" required placeholder="e.g. Pixel 8, Galaxy S23">
-          </label>
-          <label for="b-where">How did you hear about Dorf? <span class="opt">optional</span>
-            <textarea id="b-where" name="where" placeholder="A stream, a friend, a post…"></textarea>
-          </label>
-          <label class="check" for="b-news">
-            <input id="b-news" name="news" type="checkbox" value="yes">
-            <span>Also send me Lantern Rot news</span>
-            <span class="opt">rarely</span>
-          </label>
-          {% include honeypot.html %}
-          <div class="form-foot">
-            <button class="pill" type="submit" id="b-send">Send request</button>
-            <small>Dorf is made with AI: code, art, music, sounds and words. <a href="/made-with-ai/">How it's made →</a> Android only. Your email gets beta messages, and news only if you ticked the box. The box doesn't affect your request.</small>
-          </div>
-        </form>
-        <div class="result ok" id="b-ok" hidden role="status"><b>Request received</b>When your spot opens, the download link and install steps go to <span id="b-addr"></span>.</div>
-        <div class="result bad" id="b-bad" hidden role="alert"><b>Request didn't send</b><span id="b-bad-msg"></span></div>
-      </div>
-      <div class="tile how">
-        <h3>How the beta works</h3>
-        <ol class="steps">
-          <li><div><b>You request a spot</b><span>One form, about a minute.</span></div></li>
-          <li><div><b>The link arrives by email</b><span>With the download and these same steps.</span></div></li>
-          <li><div><b>You install the APK</b><span>Your phone asks to allow installs from your browser. If Play Protect warns about an unknown developer, tap <em>More details</em> then <em>Install anyway</em>.</span></div></li>
-          <li><div><b>Updates come to you</b><span>New heroes and fixes download inside the game. No reinstalling.</span></div></li>
-        </ol>
-      </div>
-    </div>
   </section>
 
   <section id="now-showing">
