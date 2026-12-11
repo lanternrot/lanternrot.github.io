@@ -15,10 +15,13 @@ what the site says.
 - **The examples run against the real system:** the real Jekyll builds the real
   site from a temp copy of the source whose `_posts/` holds only that example's
   posts, the built output is served on localhost, and a real browser opens it.
-  Only what we don't own is faked: GitHub's `version.txt`, answered at the
-  browser's network boundary (a version, or no answer at all), and the
-  third-party fonts and analytics, which are blocked so the specs run offline.
-  "Runs no scripts" is a browser context with JavaScript off.
+  Only what we don't own is faked, all at the browser's network boundary:
+  GitHub's `version.txt` (a version, or no answer at all), the form service
+  (it takes requests and records what it got, or it doesn't answer), and the
+  other site a visitor follows a link from. Third-party fonts and analytics are
+  blocked so the specs run offline. "Runs no scripts" is a browser context with
+  JavaScript off. Every visitor has asked for reduced motion, so a link's
+  scroll is one jump.
 - **Examples speak the vocabulary, never the system.** An example calls domain
   actions (`aDorfPost(...)`, `dorfsPublishedVersionIs('5.5.1')`); it never
   names a selector, a route or a file. The vocabulary grows one example at a
@@ -32,8 +35,12 @@ what the site says.
 
 - `hero-box.spec.js`: the hero box points at the newest news (Story N).
 - `dorf-note.spec.js`: Dorf's version, now on the Dorf page (Story D).
+- `old-links.spec.js`: old links to Dorf and the beta land on the Dorf page (Story L).
+- `beta-request.spec.js`: the beta request asks for an email and an Android phone (Story B).
+- `dorf-box.spec.js`: the Dorf box on Dorf posts (Story W).
 - `vocabulary/`: the domain actions the examples are written in.
 - `drivers/`: how the vocabulary reaches the system. `site.js` builds and
-  serves the real site, `browser.js` drives it in Chromium and fakes GitHub.
+  serves the real site, `browser.js` drives it in Chromium and fakes what we
+  don't own.
 
 Run them with `npm run spec`.

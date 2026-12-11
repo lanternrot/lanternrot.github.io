@@ -71,3 +71,15 @@ example("L1.6 The home page on its own stays put", async s => {
   await s.theyOpenIt();
   await s.expectTheyAreOnTheHomePage();
 });
+
+// L1.7 Back goes back
+//   Given a visitor is on another site
+//   And they follow a link there to lanternrot.com/#dorf
+//   When they go back
+//   Then they're on the other site again
+example("L1.7 Back goes back", async s => {
+  await s.aVisitorIsOnAnotherSite();
+  await s.theyFollowALinkThereTo("lanternrot.com/#dorf");
+  await s.theyGoBack();
+  s.expectTheyAreOnTheOtherSiteAgain();
+});

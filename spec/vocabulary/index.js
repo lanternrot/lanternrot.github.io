@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test, { after, before } from "node:test";
-import { launchBrowser, openPage } from "../drivers/browser.js";
+import { OTHER_SITE, launchBrowser, openPage } from "../drivers/browser.js";
 import { buildSite, serve } from "../drivers/site.js";
 
 const MONTHS = { Nov: "11", Dec: "12" };
@@ -38,6 +38,9 @@ export function example(name, body) {
   });
 }
 
+/** The path and hash of a link to the site, which the specs name as lanternrot.com. */
+const pathOf = link => link.replace("lanternrot.com", "") || "/";
+
 /** One visitor's world: the posts that exist, what Dorf publishes, and the page they open. */
 function scenario(browser) {
   const posts = [];
@@ -49,9 +52,10 @@ function scenario(browser) {
   const versionNote = () => visit.page.locator(".note:has(#dorf-now)");
   const dorfBox = () => visit.page.locator(".dorf-box");
 
+  const serveTheSite = async () => { site = await serve(buildSite(posts)); };
   async function open(path) {
-    site = await serve(buildSite(posts));
-    visit = await openPage(browser, site.origin, world, path);
+    await serveTheSite();
+    visit = await openPage(browser, site.origin, world, site.origin + path);
   }
   const openTheDorfPage = () => open("/dorf/");
 
@@ -96,8 +100,18 @@ function scenario(browser) {
     theFormServiceDoesntAnswer: () => { world.formService = "silent"; },
     theVisitorRunsNoScripts: () => { world.scripts = false; },
 
-    aVisitorHasALinkTo: link => { world.link = link.replace("lanternrot.com", "") || "/"; },
+    aVisitorHasALinkTo: link => { world.link = pathOf(link); },
     theyOpenIt: () => open(world.link),
+    async aVisitorIsOnAnotherSite() {
+      await serveTheSite();
+      visit = await openPage(browser, site.origin, world, OTHER_SITE);
+    },
+    async theyFollowALinkThereTo(link) {
+      await visit.page.locator("a").evaluate((a, href) => { a.href = href; }, site.origin + pathOf(link));
+      await visit.page.locator("a").click();
+      await settled();
+    },
+    theyGoBack: () => visit.page.goBack(),
     aVisitorOpensTheHomePage: () => open("/"),
     aVisitorOpensTheDorfPage: openTheDorfPage,
     aVisitorIsOnTheDorfPage: openTheDorfPage,
@@ -115,6 +129,10 @@ function scenario(browser) {
       await settled();
       assert.equal(whereTheyAre().path, "/");
       assert.ok(await isAtTheTopOfTheWindow("#news"), "the news isn't what the window shows");
+    },
+
+    expectTheyAreOnTheOtherSiteAgain() {
+      assert.equal(visit.page.url(), OTHER_SITE);
     },
 
     async expectTheyAreOnTheHomePage() {

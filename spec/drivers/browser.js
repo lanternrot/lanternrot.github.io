@@ -2,17 +2,18 @@ import { chromium } from "playwright-core";
 
 const VERSION_URL = "https://raw.githubusercontent.com/Deltran/dorf/main/version.txt";
 const SUBMIT_URL = "https://api.web3forms.com/submit";
+export const OTHER_SITE = "https://other.example/";
 
 export function launchBrowser() {
   return chromium.launch();
 }
 
 /**
- * Opens a page of the served site the way a visitor's browser does. Two things we don't own are faked at
+ * Opens a page the way a visitor's browser does: one of the served site's, or the made-up other site that links to it. Two things we don't own are faked at
  * the network boundary, each read from `world` when the request is made: GitHub's version.txt (`world.answer`)
  * and the form service (`world.formService`: "takes" requests, recording them in `requests`, or "silent").
  */
-export async function openPage(browser, origin, world, path) {
+export async function openPage(browser, origin, world, url) {
   // Reduced motion: a visitor who asked for it gets a link's scroll in one jump, so there is no animation to wait out.
   const context = await browser.newContext({ javaScriptEnabled: world.scripts, reducedMotion: "reduce" });
   context.setDefaultTimeout(5000);
@@ -23,14 +24,15 @@ export async function openPage(browser, origin, world, path) {
     if (message.type() === "warning") warnings.push(message.text());
   });
   await page.route(url => !url.href.startsWith(origin), route => {
-    const url = route.request().url();
-    if (url === SUBMIT_URL) return answerFormService(route, world.formService, requests);
-    if (url !== VERSION_URL) return route.abort();
+    const requested = route.request().url();
+    if (requested === OTHER_SITE) return route.fulfill({ status: 200, contentType: "text/html", body: "<title>Another site</title><a>lanternrot.com</a>" });
+    if (requested === SUBMIT_URL) return answerFormService(route, world.formService, requests);
+    if (requested !== VERSION_URL) return route.abort();
     return world.answer.kind === "version"
       ? route.fulfill({ status: 200, contentType: "text/plain", body: world.answer.text })
       : route.abort("failed");
   });
-  await page.goto(origin + path, { waitUntil: "networkidle" });
+  await page.goto(url, { waitUntil: "networkidle" });
   return { page, context, warnings, requests };
 }
 
