@@ -422,21 +422,26 @@ code { font: 400 .86em var(--mono); color: var(--amber); }
   .rich > p:not(h2 ~ p) { font-size: 1.08rem; }
 }
 
-/* ---------- footer ---------- */
-footer { padding-block: 40px 56px; color: var(--muted); font-size: .9rem; }
-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-footer .brand { display: flex; align-items: center; gap: 12px; }
-footer .brand img { width: 26px; height: 26px; }
-@media (max-width: 600px) {
-  footer .brand { flex-wrap: wrap; }
-  footer .brand .sep { display: none; }
-  footer .brand span:last-child { flex-basis: 100%; }
-  footer .brand a { white-space: nowrap; }
+/* ---------- footer: the whole map, on every page ---------- */
+footer { padding-block: 44px 40px; background: var(--bg-deep); border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+footer .cols { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 32px; }
+footer .brand p { margin: 12px 0 0; max-width: 26em; }
+footer .brand a { white-space: nowrap; }
+footer h2 { margin: 0 0 8px; font: 500 .62rem/1 var(--mono); letter-spacing: .14em; color: var(--muted); }
+footer ul { margin: 0; padding: 0; list-style: none; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--mint); }
+footer .brand a { display: inline; min-height: 0; color: var(--mint); }
+footer nav { display: flex; flex-wrap: wrap; column-gap: 16px; }
+footer .small { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font: 400 .7rem/1.5 var(--mono); }
+@media (max-width: 880px) {
+  footer .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  footer .brand { grid-column: 1 / -1; }
 }
-footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
-footer nav a { color: var(--muted); text-decoration: none; }
-footer nav a:hover { color: var(--mint); }
-
+@media (max-width: 620px) {
+  footer .cols { grid-template-columns: 1fr 1fr; gap: 24px; }
+  footer .col:last-child { grid-column: 1 / -1; }
+}
 
 /* ---------- the Dorf page (/dorf/) ---------- */
 .dorf-page { --p-ground: #14130F; --p-accent: #FFD27A; --p-line: #3a3326; --p-display: "Cinzel", "Lexend Zetta", serif; background: var(--p-ground); }

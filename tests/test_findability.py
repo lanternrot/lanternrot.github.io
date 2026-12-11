@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://lanternrot.com"
 LD_JSON = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 FOOTER_LINK = re.compile(r'<a href="([^"]+)">([^<]+)</a>')
+FOOTER_COLUMN = re.compile(r"<h2>([^<]+)</h2>\s*<ul>(.*?)</ul>", re.S)
 
 
 def post_urls():
@@ -63,6 +64,11 @@ class BuiltSite(unittest.TestCase):
         footer = re.search(r"<nav aria-label=\"Elsewhere\">(.*?)</nav>", self.home, re.S).group(1)
         return FOOTER_LINK.findall(footer)
 
+    def footer_columns(self):
+        """{heading: [(href, text), ...]} for the footer's link columns."""
+        footer = re.search(r"<footer>(.*?)</footer>", self.home, re.S).group(1)
+        return {heading: FOOTER_LINK.findall(links) for heading, links in FOOTER_COLUMN.findall(footer)}
+
 
 class TestSitemap(BuiltSite):
     def test_lists_home_dorf_news_made_with_ai_and_every_post_and_nothing_else(self):
@@ -94,16 +100,36 @@ class TestJsonLd(BuiltSite):
         profiles = [url for url, name in self.footer_profiles() if name != "RSS"]
         self.assertEqual(self.entity("Organization")["sameAs"], profiles)
 
-    def test_footer_keeps_its_links_and_order(self):
+    def test_footer_has_the_three_columns_and_the_elsewhere_links(self):
+        self.assertEqual(
+            self.footer_columns(),
+            {
+                "Games": [("/bar-the-door/", "Bar the Door"), ("/dorf/", "Dorf")],
+                "For streamers": [
+                    ("/now-showing/", "Now Showing"),
+                    ("/chat-games/", "Chat games"),
+                    ("/#chat-game-request", "Ask for something"),
+                ],
+                "Studio": [
+                    ("/news/", "News"),
+                    ("/made-with-ai/", "How it's made"),
+                    ("https://discord.gg/NxhQHGUPWp", "Discord"),
+                ],
+            },
+        )
         self.assertEqual(
             self.footer_profiles(),
             [
+                ("https://www.twitch.tv/deltran", "Twitch"),
                 ("https://www.youtube.com/@lanternrotsoftware", "YouTube"),
                 ("https://bsky.app/profile/lanternrot.com", "Bluesky"),
                 ("https://lanternrot.itch.io", "itch.io"),
                 ("/feed.xml", "RSS"),
             ],
         )
+
+    def test_footer_keeps_its_made_with_ai_line(self):
+        self.assertRegex(self.home, r"Made by one person and a lot of AI\. <a href=\"/made-with-ai/\">How it's made →</a>")
 
     def test_dorf_is_only_described_on_the_dorf_page(self):
         news = (self.site / "news" / "index.html").read_text()
