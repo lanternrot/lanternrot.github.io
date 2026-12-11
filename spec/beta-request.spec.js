@@ -25,3 +25,15 @@ example("B1.2 A request carries the email and the phone, and nothing more", asyn
   s.expectPatrickGetsABetaRequest({ from: "mira@example.com", forPhone: "Pixel 8" });
   s.expectTheRequestSaysNothingAboutHowTheyHeardOfDorfOrAboutNews();
 });
+
+// B1.3 After sending, the visitor is told where the link goes
+//   Given a visitor is on the Dorf page
+//   And the form service takes requests
+//   When they request a spot with the email mira@example.com and the phone "Pixel 8"
+//   Then the page says the download link and install steps go to mira@example.com
+example("B1.3 After sending, the visitor is told where the link goes", async s => {
+  await s.aVisitorIsOnTheDorfPage();
+  s.theFormServiceTakesRequests();
+  await s.theyRequestASpot({ email: "mira@example.com", phone: "Pixel 8" });
+  await s.expectThePageSaysTheDownloadLinkAndInstallStepsGoTo("mira@example.com");
+});

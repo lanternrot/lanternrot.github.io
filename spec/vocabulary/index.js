@@ -104,6 +104,11 @@ function scenario(browser) {
       assert.deepEqual(answers, ["email", "phone"]);
     },
 
+    async expectThePageSaysTheDownloadLinkAndInstallStepsGoTo(email) {
+      const said = (await visit.page.locator("#b-ok").innerText()).replace(/\s+/g, " ");
+      assert.ok(said.includes(`the download link and install steps go to ${email}`), said);
+    },
+
     async expectTheHomePageHasNoVersionNote() {
       assert.equal(await versionNote().count(), 0);
     },
