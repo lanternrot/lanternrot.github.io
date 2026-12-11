@@ -37,3 +37,27 @@ example("B1.3 After sending, the visitor is told where the link goes", async s =
   await s.theyRequestASpot({ email: "mira@example.com", phone: "Pixel 8" });
   await s.expectThePageSaysTheDownloadLinkAndInstallStepsGoTo("mira@example.com");
 });
+
+// B1.4 No phone, nothing sent
+//   Given a visitor is on the Dorf page
+//   When they request a spot with the email mira@example.com and no phone
+//   Then Patrick gets no beta request
+//   And the form asks for the phone
+example("B1.4 No phone, nothing sent", async s => {
+  await s.aVisitorIsOnTheDorfPage();
+  await s.theyRequestASpot({ email: "mira@example.com" });
+  s.expectPatrickGetsNoBetaRequest();
+  await s.expectTheFormAsksForThe("Android phone");
+});
+
+// B1.5 No email, nothing sent
+//   Given a visitor is on the Dorf page
+//   When they request a spot with no email and the phone "Pixel 8"
+//   Then Patrick gets no beta request
+//   And the form asks for the email
+example("B1.5 No email, nothing sent", async s => {
+  await s.aVisitorIsOnTheDorfPage();
+  await s.theyRequestASpot({ phone: "Pixel 8" });
+  s.expectPatrickGetsNoBetaRequest();
+  await s.expectTheFormAsksForThe("Email");
+});

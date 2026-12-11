@@ -91,6 +91,15 @@ function scenario(browser) {
       await visit.page.waitForFunction(() => !document.getElementById("b-send").disabled);
     },
 
+    expectPatrickGetsNoBetaRequest() {
+      assert.equal(visit.requests.length, 0);
+    },
+
+    async expectTheFormAsksForThe(field) {
+      const asked = await visit.page.locator("#beta-form").getByLabel(field).evaluate(el => el === document.activeElement && !el.validity.valid);
+      assert.ok(asked, `the form didn't stop at its ${field} field`);
+    },
+
     expectPatrickGetsABetaRequest({ from, forPhone }) {
       assert.equal(visit.requests.length, 1);
       assert.equal(visit.requests[0].subject, "Dorf beta request");
