@@ -76,9 +76,10 @@ function scenario(browser) {
   const requestSaid = () => visit.page.locator(".result.ok");
   const requestFailed = () => visit.page.locator(".result.bad");
   const menu = () => visit.page.getByRole("navigation", { name: "Lantern Rot" });
-  const menuList = () => menu().locator(".menu-list");
+  /** The list a visitor can see: a computer's, or the phone's once the Menu is open. The other copy is hidden and doesn't count. */
+  const menuList = () => menu().locator(".menu-desktop:visible, .menu-phone .menu-list:visible");
   const menuButton = () => menu().locator("summary");
-  const markedInTheMenu = () => menu().locator('[aria-current="page"]').allInnerTexts().then(names => names.map(oneLine));
+  const markedInTheMenu = () => menuList().locator('[aria-current="page"]').allInnerTexts().then(names => names.map(oneLine));
   const newsChoices = () => visit.page.locator('nav[aria-label="News by project"] a');
 
   const serveTheSite = async () => { site = await serve(buildSite(posts)); };
@@ -188,7 +189,7 @@ function scenario(browser) {
     theVisitorIsOnAPhone: () => { world.viewport = WINDOWS.phone; },
     theVisitorUsesOnlyTheKeyboard: () => { world.keyboardOnly = true; },
     async theyChooseInTheMenu(item) {
-      await menu().getByRole("link", { name: item, exact: true }).click();
+      await menuList().getByRole("link", { name: item, exact: true }).click();
       await settled();
     },
     async expectTheyAreOn(page) {
@@ -212,7 +213,7 @@ function scenario(browser) {
       assert.deepEqual(lines, items);
     },
     async expectTheMenuListIsHidden() {
-      assert.equal(await menuList().isVisible(), false, "the menu's list is showing");
+      assert.equal(await menuList().count(), 0, "the menu's list is showing");
     },
     async expectTheyAreOnTheMenuButton() {
       assert.ok(await menuButton().evaluate(button => button === document.activeElement), "focus isn't on the Menu button");

@@ -18,7 +18,7 @@ function initNav() {
 // The phone menu is a <details>, which opens and closes without script. Escape closes it and
 // puts focus back on the Menu button.
 function initMenu() {
-  const menu = document.querySelector(".nav .menu");
+  const menu = document.querySelector(".nav .menu-phone");
   if (!menu) return;
   addEventListener("keydown", event => {
     if (event.key !== "Escape" || !menu.open) return;

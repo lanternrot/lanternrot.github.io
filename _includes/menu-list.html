@@ -1,0 +1,10 @@
+{%- comment -%} The menu's groups and links, from _data/menu.yml. A group with no label is just its links. {%- endcomment -%}
+{%- for group in site.data.menu %}
+{%- unless forloop.first %}<span class="sep" aria-hidden="true"></span>{% endunless %}
+<div class="grp">
+  {%- if group.label %}<span class="lbl">{{ group.label }}</span>{% endif %}
+  {%- for item in group.items %}
+  {% include nav-link.html href=item.href label=item.name %}
+  {%- endfor %}
+</div>
+{%- endfor %}

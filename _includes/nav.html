@@ -2,23 +2,18 @@
   <div class="wrap">
     <a class="home" href="{% if page.url == '/' %}#top{% else %}/{% endif %}"><img src="/assets/img/icon.svg" alt="" width="30" height="30"><span>LANTERN <b>ROT</b></span></a>
     <nav class="links" aria-label="Lantern Rot">
-      {%- comment -%} On a phone the list sits behind the Menu button. A <details> opens and closes without scripts; site.js adds Escape. {%- endcomment %}
-      <details class="menu">
+      {%- comment -%}
+      The same menu twice, one showing at a time. On a computer it is plain links. On a phone it sits behind the Menu button,
+      a <details> that opens and closes without scripts (site.js adds Escape). The list isn't inside a <details> on a computer,
+      so browsers that keep a closed <details> hidden still show it.
+      {%- endcomment %}
+      <div class="menu-list menu-desktop">
+        {% include menu-list.html %}
+      </div>
+      <details class="menu-phone">
         <summary>Menu</summary>
         <div class="menu-list">
-          <div class="grp">
-            <span class="lbl">Games</span>
-            {% include nav-link.html href="/bar-the-door/" label="Bar the Door" %}
-            {% include nav-link.html href="/dorf/" label="Dorf" %}
-          </div>
-          <span class="sep" aria-hidden="true"></span>
-          <div class="grp">
-            <span class="lbl">For streamers</span>
-            {% include nav-link.html href="/now-showing/" label="Now Showing" %}
-            {% include nav-link.html href="/chat-games/" label="Chat games" %}
-          </div>
-          <span class="sep" aria-hidden="true"></span>
-          {% include nav-link.html href="/news/" label="News" %}
+          {% include menu-list.html %}
         </div>
       </details>
     </nav>
