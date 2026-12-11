@@ -134,15 +134,18 @@ section { padding-block: 88px; border-bottom: 1px solid var(--line); }
 .feature h3, .row-card h3 { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; line-height: 1.25; }
 .new { padding: 5px 6px; background: var(--mint); color: #1A1306; font: 500 .6rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .what { margin: 0; color: var(--muted); font-size: .95rem; }
-.shelf .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
-.shelf .badges li { padding: 7px 9px; border: 1px solid var(--line); font: 400 .7rem/1 var(--mono); }
 .shelf .actions { margin-top: 10px; gap: 4px 16px; }
-.shelf .pill { min-height: 44px; padding-inline: 18px; }
-.shelf .more { display: inline-flex; align-items: center; min-height: 44px; font: 600 .9rem/1.2 var(--body); text-decoration: none; }
-.shelf .more::after { content: "\00a0\2192"; color: var(--amber); }
 .pill.soon { cursor: default; }
 .row-card { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px; }
 .row-card .thumb { width: 132px; height: 92px; object-fit: cover; object-position: center 30%; border: 1px solid var(--line); }
+
+/* Chips of facts, a "more" link, and 44px pills: shared by the shelves on the home page and the product pages. */
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.badges li { padding: 7px 9px; border: 1px solid var(--p-line, var(--line)); font: 400 .7rem/1 var(--mono); }
+.shelf .badges { margin-top: 8px; }
+.more { display: inline-flex; align-items: center; min-height: 44px; font: 600 .9rem/1.2 var(--body); text-decoration: none; }
+.more::after { content: "\00a0\2192"; color: var(--amber); }
+.shelf .pill, .product-page .pill, .form-foot .pill { min-height: 44px; padding-inline: 18px; }
 
 /* ---------- lists and actions ---------- */
 .facts { margin: 18px 0 0; padding: 0; list-style: none; }
@@ -182,7 +185,6 @@ input:user-invalid { border-color: var(--danger); }
 .cg-ask { margin-top: 20px; max-width: 720px; }
 .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .form-foot small { color: var(--muted); font-size: .8rem; max-width: 26em; }
-.form-foot .pill { min-height: 44px; }
 .pill[disabled] { opacity: .6; cursor: progress; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 .result { margin-top: 20px; padding: 16px 18px; border: 1px solid; font-size: .95rem; }
@@ -506,14 +508,9 @@ footer .small { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(-
 .product-page .facts li { border-top-color: var(--p-line); }
 .product-page .facts li::before { background: var(--p-accent); }
 .product-page .facts li b { color: var(--text); }
-.product-page .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
-.product-page .badges li { padding: 7px 9px; border: 1px solid var(--p-line); font: 400 .7rem/1 var(--mono); }
 .product-page .actions { margin-top: 22px; }
-.product-page .pill { min-height: 44px; padding-inline: 18px; }
 .product-page .pill.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--p-line); clip-path: none; }
 .product-page .pill.ghost:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--mint); }
-.product-page .more { display: inline-flex; align-items: center; min-height: 44px; font: 600 .9rem/1.2 var(--body); text-decoration: none; }
-.product-page .more::after { content: "\00a0\2192"; color: var(--amber); }
 .product-page .note { margin: 14px 0 0; font: 400 .74rem/1.5 var(--mono); color: var(--muted); }
 .product-page .actions .note { margin: 0; }
 .p-hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding-block: 52px; }
@@ -561,7 +558,8 @@ footer .small { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(-
   .dorf-hero .wrap, .dorf-page .heroes, .free, .season, .dorf-page .beta-grid, .p-hero .wrap, .split { grid-template-columns: 1fr; }
   .p-hero .wrap { gap: 28px; padding-block: 32px; }
   .before { padding: 24px; }
-  .btd-page .nights, .btd-page .facts.good { grid-template-columns: 1fr; columns: 1; }
+  .btd-page .nights { grid-template-columns: 1fr; }
+  .btd-page .facts.good { columns: 1; }
   .shot-row { grid-template-columns: 1fr; }
   .dorf-hero .wrap { gap: 28px; padding-block: 28px 12px; }
   .dorf-hero .backdrop::after { background: linear-gradient(180deg, rgba(20,19,15,.7), var(--p-ground) 85%); }
