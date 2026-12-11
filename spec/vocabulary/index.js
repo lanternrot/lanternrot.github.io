@@ -114,6 +114,10 @@ function scenario(browser) {
       assert.ok(await visit.page.locator('#dorf a[href="/dorf/"]').count(), "no link to the Dorf page");
     },
 
+    async expectTheHomePagesDorfPartLinksToTheDorfPagesBetaRequest() {
+      assert.ok(await visit.page.locator('#dorf a[href="/dorf/#beta"]').count(), "no link to the Dorf page's beta request");
+    },
+
     async expectTheHeroBoxReads(text) {
       assert.equal((await heroBox().innerText()).replace(/\s+/g, " ").trim().replace(/ →$/, ""), text);
     },
