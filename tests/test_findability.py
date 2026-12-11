@@ -71,10 +71,11 @@ class BuiltSite(unittest.TestCase):
 
 
 class TestSitemap(BuiltSite):
-    def test_lists_home_dorf_news_made_with_ai_and_every_post_and_nothing_else(self):
+    def test_lists_every_page_and_every_post_and_nothing_else(self):
         sitemap = (self.site / "sitemap.xml").read_text()
         urls = set(re.findall(r"<loc>([^<]+)</loc>", sitemap))
-        self.assertEqual(urls, {f"{SITE_URL}/", f"{SITE_URL}/dorf/", f"{SITE_URL}/news/", f"{SITE_URL}/made-with-ai/"} | post_urls())
+        pages = {f"{SITE_URL}{path}" for path in ["/", "/dorf/", "/chat-games/", "/news/", "/made-with-ai/"]}
+        self.assertEqual(urls, pages | post_urls())
 
     def test_robots_points_at_the_sitemap_and_blocks_nothing(self):
         robots = (self.site / "robots.txt").read_text()
