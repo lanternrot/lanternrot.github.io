@@ -9,6 +9,7 @@ export function launchBrowser() {
 /** Opens a page of the served site the way a visitor's browser does; `answer` is how GitHub replies about version.txt. */
 export async function openPage(browser, origin, { path = "/", scripts = true, answer }) {
   const context = await browser.newContext({ javaScriptEnabled: scripts });
+  context.setDefaultTimeout(5000);
   const page = await context.newPage();
   const warnings = [];
   page.on("console", message => {

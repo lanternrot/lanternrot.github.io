@@ -42,6 +42,12 @@ function scenario(browser) {
   let visit;
 
   const heroBox = () => visit.page.locator(".chip");
+  const versionNote = () => visit.page.locator(".note:has(#dorf-now)");
+
+  async function open(path) {
+    site = await serve(buildSite(posts));
+    visit = await openPage(browser, site.origin, { ...world, path });
+  }
 
   return {
     aDorfPost: args => posts.push(aPost({ ...args, kind: "Dorf" })),
@@ -50,10 +56,8 @@ function scenario(browser) {
     dorfsPublishedVersionCantBeReached: () => { world.answer = { kind: "unreachable" }; },
     theVisitorRunsNoScripts: () => { world.scripts = false; },
 
-    async aVisitorOpensTheHomePage() {
-      site = await serve(buildSite(posts));
-      visit = await openPage(browser, site.origin, world);
-    },
+    aVisitorOpensTheHomePage: () => open("/"),
+    aVisitorOpensTheDorfPage: () => open("/dorf/"),
 
     async expectTheHeroBoxReads(text) {
       assert.equal((await heroBox().innerText()).replace(/\s+/g, " ").trim().replace(/ →$/, ""), text);
@@ -64,12 +68,12 @@ function scenario(browser) {
       assert.equal(await visit.page.locator("h1").innerText(), title);
     },
 
-    async expectTheDorfNoteReads(text) {
-      assert.equal((await visit.page.locator("#dorf .note").innerText()).replace(/\s+/g, " ").trim(), text);
+    async expectTheDorfPagesVersionNoteReads(text) {
+      assert.equal((await versionNote().innerText()).replace(/\s+/g, " ").trim(), text);
     },
 
     async expectWhatsNewOpensThePost(title) {
-      await visit.page.locator("#dorf .note a").click();
+      await versionNote().locator("a").click();
       assert.equal(await visit.page.locator("h1").innerText(), title);
     },
 
