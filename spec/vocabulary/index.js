@@ -102,6 +102,7 @@ function scenario(browser) {
     aVisitorIsOnTheDorfPage: openTheDorfPage,
 
     expectTheyAreOnTheDorfPageAtItsTop: checkTheyAreOnTheDorfPageAtItsTop,
+    expectTheyAreOnTheDorfPageAtItsBetaRequest: checkTheyAreOnTheDorfPageAtItsBetaRequest,
 
     async expectTheHeroBoxReads(text) {
       assert.equal((await heroBox().innerText()).replace(/\s+/g, " ").trim().replace(/ →$/, ""), text);

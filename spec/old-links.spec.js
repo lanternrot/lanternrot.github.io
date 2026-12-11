@@ -13,3 +13,13 @@ example("L1.1 An old link to Dorf", async s => {
   await s.theyOpenIt();
   await s.expectTheyAreOnTheDorfPageAtItsTop();
 });
+
+// L1.2 An old link to the beta
+//   Given a visitor has a link to lanternrot.com/#beta
+//   When they open it
+//   Then they're on the Dorf page, at its beta request
+example("L1.2 An old link to the beta", async s => {
+  s.aVisitorHasALinkTo("lanternrot.com/#beta");
+  await s.theyOpenIt();
+  await s.expectTheyAreOnTheDorfPageAtItsBetaRequest();
+});
