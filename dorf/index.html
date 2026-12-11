@@ -154,7 +154,7 @@ display_weight: 700
         </a>
         {%- endfor %}
       </div>
-      <div class="log-foot"><a href="/news/">All {{ dorf_all.size }} Dorf posts →</a><a href="/feed.xml">RSS feed</a></div>
+      <div class="log-foot">{% include all-posts-link.html project="Dorf" %}<a href="/feed.xml">RSS feed</a></div>
     </div>
   </section>
 </main>

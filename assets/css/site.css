@@ -264,6 +264,7 @@ code { font: 400 .86em var(--mono); color: var(--amber); }
 .log .banner { grid-column: 4; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); }
 .log.with-art .go { display: none; }
 .log-foot { display: flex; gap: 0 22px; margin-top: 20px; font: 400 .8rem/1 var(--mono); }
+.log-foot:empty { display: none; }
 .log-foot a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* ---------- news page and single posts ---------- */

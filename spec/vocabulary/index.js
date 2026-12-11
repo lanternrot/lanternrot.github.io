@@ -20,7 +20,7 @@ function aPost({ title, project, version, published = "Dec 1", at = "12:00", sum
   if (summary) lines.push(`summary: ${JSON.stringify(summary)}`);
   lines.push(`date: ${date} ${at.padStart(5, "0")}:00 -0500`);
   const slug = slugOf(title);
-  return { title, url: `/news/${year}/${monthNumber}/${dayNumber}/${slug}/`, file: `${date}-${slug}.md`, text: `---\n${lines.join("\n")}\n---\n${title}\n` };
+  return { title, project, url: `/news/${year}/${monthNumber}/${dayNumber}/${slug}/`, file: `${date}-${slug}.md`, text: `---\n${lines.join("\n")}\n---\n${title}\n` };
 }
 
 let browser;
@@ -41,6 +41,9 @@ export function example(name, body) {
 
 /** What a person reads, with lines and runs of spaces as one space. */
 const oneLine = text => text.replace(/\s+/g, " ").trim();
+
+/** Where a project's posts are listed. */
+const newsOf = project => `/news/${slugOf(project)}/`;
 
 /** The path and hash of a link to the site, which the specs name as lanternrot.com. */
 const pathOf = link => link.replace("lanternrot.com", "") || "/";
@@ -63,6 +66,7 @@ function scenario(browser) {
     visit = await openPage(browser, site.origin, world, site.origin + path);
   }
   const openTheDorfPage = () => open("/dorf/");
+  const openTheNewsPage = () => open("/news/");
 
   /** The page has stopped moving: loaded, and any redirect that was coming has come. */
   const settled = () => visit.page.waitForLoadState("networkidle");
@@ -136,7 +140,18 @@ function scenario(browser) {
     },
     theyGoBack: () => visit.page.goBack(),
     aVisitorOpensTheHomePage: () => open("/"),
-    aVisitorOpensTheNewsPage: () => open("/news/"),
+    aVisitorOpensTheNewsPage: openTheNewsPage,
+    aVisitorIsOnTheNewsPage: openTheNewsPage,
+    aVisitorOpensTheBarTheDoorPage: () => open("/bar-the-door/"),
+    noBarTheDoorPosts: () => assert.ok(!posts.some(post => post.project === "Bar the Door")),
+    async theyChoose(choice) {
+      await visit.page.getByRole("navigation", { name: "News by project" }).getByRole("link", { name: choice, exact: true }).click();
+      await settled();
+    },
+    async theyFollowTheLinkToAllPostsOf(project) {
+      await visit.page.locator(`main a[href="${newsOf(project)}"]`).click();
+      await settled();
+    },
     aVisitorOpensTheDorfPage: openTheDorfPage,
     aVisitorIsOnTheDorfPage: openTheDorfPage,
 
@@ -178,6 +193,24 @@ function scenario(browser) {
 
     async expectTheNewsChoicesRead(choices) {
       assert.deepEqual((await newsChoices().allInnerTexts()).map(oneLine), choices);
+    },
+
+    async expectTheNewsPageLists(titles) {
+      assert.deepEqual(await visit.page.locator("main .log .t").allInnerTexts(), titles);
+    },
+
+    async expectIsMarkedAsChosen(choice) {
+      const chosen = await newsChoices().evaluateAll(links => links.filter(link => link.hasAttribute("aria-current")).map(link => link.innerText));
+      assert.deepEqual(chosen.map(oneLine), [choice]);
+    },
+
+    async expectItHasNoLinkToPostsOf(project) {
+      assert.equal(await visit.page.locator(`main a[href="${newsOf(project)}"]`).count(), 0);
+    },
+
+    async expectTheNewsPageHasNoChoiceFor(project) {
+      await visit.page.goto(site.origin + "/news/");
+      assert.equal(await newsChoices().filter({ hasText: project }).count(), 0);
     },
 
     async expectTheLatestNewsLists(titles) {
