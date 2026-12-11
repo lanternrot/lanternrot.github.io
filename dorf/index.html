@@ -2,11 +2,12 @@
 layout: default
 title: Dorf
 summary: "Dorf is a free dark-fantasy hero battler for Android. Nothing to buy, ever. Request a spot in the beta."
+display_font: Cinzel
+display_weight: 700
 ---
 {%- assign dorf_all = site.posts | where: "kind", "Dorf" %}
 {%- assign dorf_posts = dorf_all | where_exp: "post", "post.version" %}
 {%- assign season_post = dorf_posts | where: "version", "5.7.0" | first %}
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap">
 <main class="dorf-page">
   <section class="dorf-hero">
     <div class="backdrop" aria-hidden="true"><img src="/assets/img/news/5.7.0/banner.webp" alt="" width="1400" height="760"></div>
