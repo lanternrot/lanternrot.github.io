@@ -34,9 +34,27 @@ summary: "Twitch chat games built around one channel's regulars and their inside
           <div class="body"><span class="kind">channel-point redeem</span><h2>Wizard's Grimoire</h2><p>A redeem opens a book on stream with a real entry from history, science or words.</p></div>
         </article>
       </div>
-      <div class="tile form-tile rotting cg-ask" id="ask">
-        <p class="placeholder">[FORM MOVES HERE]</p>
-        <p class="intro">For now the request form is on <a href="/#chat-game-request">the home page</a>.</p>
+      <div class="tile form-tile rotting cg-ask" id="chat-game-request">
+        <h3>Want something for your channel?</h3>
+        <p class="intro">I build chat games, shoutout tools, overlays, redeems and Discord bots, one channel at a time, around the people who watch it. Tell me about your channel and what you have in mind.</p>
+        <form id="cg-form" novalidate data-access-key="{{ site.web3forms_access_key }}">
+          <label for="cg-email">Email
+            <input id="cg-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          </label>
+          <label for="cg-channel">Twitch channel
+            <input id="cg-channel" name="channel" type="text" required placeholder="Your channel name or twitch.tv link">
+          </label>
+          <label for="cg-idea">What do you have in mind? <span class="opt">optional</span>
+            <textarea id="cg-idea" name="idea" placeholder="Not sure yet is fine."></textarea>
+          </label>
+          {% include honeypot.html %}
+          <div class="form-foot">
+            <button class="pill" type="submit" id="cg-send">Send request</button>
+            <small>Your email is only used to answer this request.</small>
+          </div>
+        </form>
+        <div class="result ok" id="cg-ok" hidden role="status"><b>Request received</b>Patrick will write back to <span id="cg-addr"></span>.</div>
+        <div class="result bad" id="cg-bad" hidden role="alert"><b>Request didn't send</b><span id="cg-bad-msg"></span></div>
       </div>
       <p class="cg-note">Looking for welcomes for your friends instead? <a href="/now-showing/">Now Showing</a> does that, free.</p>
     </div>

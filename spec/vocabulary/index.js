@@ -58,6 +58,10 @@ function scenario(browser) {
   const heroBox = () => visit.page.locator(".chip");
   const versionNote = () => visit.page.locator(".note:has(#dorf-now)");
   const dorfBox = () => visit.page.locator(".dorf-box");
+  /** The page's request form: the beta request on the Dorf page, the chat game request on the Chat games page. */
+  const requestForm = () => visit.page.locator("#beta-form, #cg-form");
+  const requestSaid = () => visit.page.locator(".result.ok");
+  const requestFailed = () => visit.page.locator(".result.bad");
   const newsChoices = () => visit.page.locator('nav[aria-label="News by project"] a');
 
   const serveTheSite = async () => { site = await serve(buildSite(posts)); };
@@ -80,6 +84,19 @@ function scenario(browser) {
     const atTheEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     return (top <= 100 && bottom > 100) || (atTheEnd && top >= 0 && top < innerHeight);
   });
+
+  /** Fills the form's fields by their labels, leaving out the ones not given, and sends it. */
+  async function fillAndSend(answers, sendLabel) {
+    const form = requestForm();
+    for (const [label, answer] of Object.entries(answers)) {
+      if (answer) await form.getByLabel(label).fill(answer);
+    }
+    await form.getByRole("button", { name: sendLabel }).click();
+    // The button is disabled while a request is out, so enabled again means the form has settled.
+    await visit.page.waitForFunction(() => ![...document.querySelectorAll("form button[type=submit]")].some(button => button.disabled));
+  }
+
+  const checkNothingWasSent = () => assert.equal(visit.requests.length, 0);
 
   async function checkTheyAreOnTheDorfPageAtItsTop() {
     await settled();
@@ -142,6 +159,7 @@ function scenario(browser) {
     aVisitorOpensTheHomePage: () => open("/"),
     aVisitorOpensTheNewsPage: openTheNewsPage,
     aVisitorIsOnTheNewsPage: openTheNewsPage,
+    aVisitorIsOnTheChatGamesPage: () => open("/chat-games/"),
     aVisitorOpensTheBarTheDoorPage: () => open("/bar-the-door/"),
     noBarTheDoorPosts: () => assert.ok(!posts.some(post => post.project === "Bar the Door")),
     async theyChoose(choice) {
@@ -264,28 +282,47 @@ function scenario(browser) {
       await followFromTheDorfBox("Request a spot", checkTheyAreOnTheDorfPageAtItsBetaRequest);
     },
 
-    async expectTheBetaRequestAsksOnlyFor(asks) {
+    expectTheBetaRequestAsksOnlyFor(asks) {
+      return this.expectTheRequestAsksOnlyFor(asks);
+    },
+
+    async expectTheRequestAsksOnlyFor(asks) {
       // The honeypot has no label: it's a trap for bots, not something people are asked.
-      const fields = visit.page.locator("#beta-form").locator("input:visible, textarea:visible, select:visible");
+      const fields = requestForm().locator("input:visible, textarea:visible, select:visible");
       const labels = await fields.evaluateAll(els => els.filter(el => el.labels.length).map(el => el.labels[0].firstChild.textContent.trim().toLowerCase()));
       assert.deepEqual(labels, asks.map(ask => ask.toLowerCase()));
     },
 
-    async theyRequestASpot({ email, phone }) {
-      const form = visit.page.locator("#beta-form");
-      if (email) await form.getByLabel("Email").fill(email);
-      if (phone) await form.getByLabel("Android phone").fill(phone);
-      await form.getByRole("button", { name: "Send my beta request" }).click();
-      // The button is disabled while a request is out, so enabled again means the form has settled.
-      await visit.page.waitForFunction(() => !document.getElementById("b-send").disabled);
+    async theyAskForAChatGame({ email, channel, idea }) {
+      await fillAndSend({ Email: email, "Twitch channel": channel, "What do you have in mind?": idea }, "Send request");
     },
 
-    expectPatrickGetsNoBetaRequest() {
-      assert.equal(visit.requests.length, 0);
+    async expectTheChatGameRequestAsksOnlyFor(asks) {
+      const labelOf = { "what they have in mind": "what do you have in mind?" };
+      await this.expectTheRequestAsksOnlyFor(asks.map(ask => labelOf[ask.toLowerCase()] ?? ask));
     },
+
+    expectPatrickGetsAChatGameRequest({ from, forChannel, saying }) {
+      assert.equal(visit.requests.length, 1);
+      assert.equal(visit.requests[0].subject, "Chat game request");
+      assert.equal(visit.requests[0].email, from);
+      assert.equal(visit.requests[0].channel, forChannel);
+      if (saying !== undefined) assert.equal(visit.requests[0].idea, saying);
+    },
+
+    async expectThePageSaysPatrickWillWriteBackTo(email) {
+      assert.ok(oneLine(await requestSaid().innerText()).includes(`Patrick will write back to ${email}`));
+    },
+
+    async theyRequestASpot({ email, phone }) {
+      await fillAndSend({ Email: email, "Android phone": phone }, "Send my beta request");
+    },
+
+    expectPatrickGetsNoBetaRequest: checkNothingWasSent,
+    expectPatrickGetsNoChatGameRequest: checkNothingWasSent,
 
     async expectTheFormAsksForThe(field) {
-      const asked = await visit.page.locator("#beta-form").getByLabel(field).evaluate(el => el === document.activeElement && !el.validity.valid);
+      const asked = await requestForm().getByLabel(field).evaluate(el => el === document.activeElement && !el.validity.valid);
       assert.ok(asked, `the form didn't stop at its ${field} field`);
     },
 
@@ -303,20 +340,19 @@ function scenario(browser) {
     },
 
     async expectThePageSaysTheDownloadLinkAndInstallStepsGoTo(email) {
-      const said = (await visit.page.locator("#b-ok").innerText()).replace(/\s+/g, " ");
+      const said = oneLine(await requestSaid().innerText());
       assert.ok(said.includes(`the download link and install steps go to ${email}`), said);
     },
 
     async expectThePageSaysTheRequestDidntSend() {
-      const said = visit.page.locator("#b-bad");
+      const said = requestFailed();
       assert.ok(await said.isVisible(), "the page doesn't show that the request failed");
       assert.match(await said.innerText(), /Request didn't send/i);
     },
 
-    async expectTheFormStillHolds(email, phone) {
-      const form = visit.page.locator("#beta-form");
-      assert.equal(await form.getByLabel("Email").inputValue(), email);
-      assert.equal(await form.getByLabel("Android phone").inputValue(), phone);
+    async expectTheFormStillHolds(...answers) {
+      const held = await requestForm().locator("input:visible:not([type=checkbox]), textarea:visible").evaluateAll(fields => fields.map(field => field.value));
+      assert.deepEqual(held, answers);
     },
 
     async expectTheHomePageHasNoVersionNote() {

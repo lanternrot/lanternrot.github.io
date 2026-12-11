@@ -9,7 +9,7 @@ layout: default
       <h1 style="margin:0">{% include wordmark.html %}</h1>
       <div class="doors">
         <p class="door"><span>Looking for a game to sink your evenings into? <strong>Dorf</strong> is a dark-fantasy hero battler, free in beta on Android.</span> <a href="/dorf/#beta">Join the Dorf beta <span class="arrow" aria-hidden="true">→</span></a></p>
-        <p class="door stream"><span>Want your chat to have a game nobody else has? I build them one channel at a time.</span> <a href="#chat-game-request">Tell me about your channel <span class="arrow" aria-hidden="true">→</span></a></p>
+        <p class="door stream"><span>Want your chat to have a game nobody else has? I build them one channel at a time.</span> <a href="/chat-games/#chat-game-request">Tell me about your channel <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
       {%- if latest %}
       <a class="chip" href="{{ latest.url }}">
@@ -69,28 +69,6 @@ layout: default
             <div class="actions"><a class="more" href="/chat-games/">See the games</a></div>
           </div>
         </article>
-      </div>
-      <div class="tile form-tile rotting cg-ask" id="chat-game-request">
-        <h3>Want something for your channel?</h3>
-        <p class="intro">I build chat games, shoutout tools, overlays, redeems and Discord bots, one channel at a time, around the people who watch it. Tell me about your channel and what you have in mind.</p>
-        <form id="cg-form" novalidate data-access-key="{{ site.web3forms_access_key }}">
-          <label for="cg-email">Email
-            <input id="cg-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-          </label>
-          <label for="cg-channel">Twitch channel
-            <input id="cg-channel" name="channel" type="text" required placeholder="Your channel name or twitch.tv link">
-          </label>
-          <label for="cg-idea">What do you have in mind? <span class="opt">optional</span>
-            <textarea id="cg-idea" name="idea" placeholder="Not sure yet is fine."></textarea>
-          </label>
-          {% include honeypot.html %}
-          <div class="form-foot">
-            <button class="pill" type="submit" id="cg-send">Send request</button>
-            <small>These games' code and most of their art are made with AI. <a href="/made-with-ai/">How it's made →</a> Your email is only used to answer this request.</small>
-          </div>
-        </form>
-        <div class="result ok" id="cg-ok" hidden role="status"><b>Request received</b>I'll write back to <span id="cg-addr"></span>.</div>
-        <div class="result bad" id="cg-bad" hidden role="alert"><b>Request didn't send</b><span id="cg-bad-msg"></span></div>
       </div>
     </div>
   </section>
