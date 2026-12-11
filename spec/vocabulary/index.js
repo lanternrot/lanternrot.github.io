@@ -196,6 +196,10 @@ function scenario(browser) {
       assert.ok(await visit.page.locator('#streamers a[href="/chat-games/"]').count(), "the For streamers door has no link to the Chat games page");
     },
 
+    async expectThatDoorLinksToTheChatGamesPagesRequest() {
+      assert.ok(await visit.page.locator('#streamers a[href="/chat-games/#chat-game-request"]').count(), "the For streamers door has no link to the Chat games page's request");
+    },
+
     async expectTheyAreOnTheHomePageAtTheNews() {
       await settled();
       assert.equal(whereTheyAre().path, "/");

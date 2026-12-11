@@ -109,3 +109,16 @@ example("L1.9 An old link to the chat games stays on the home page", async s => 
   await s.expectTheyAreOnTheHomePageAtItsForStreamersDoor();
   await s.expectThatDoorLinksToTheChatGamesPage();
 });
+
+// L1.10 An old link to the chat game request stays on the home page
+//   Given a visitor has a link to lanternrot.com/#chat-game-request
+//   When they open it
+//   Then they're on the home page, at its For streamers door
+//   And that door links to the Chat games page's request
+// approved 2026-12-11
+example("L1.10 An old link to the chat game request stays on the home page", async s => {
+  s.aVisitorHasALinkTo("lanternrot.com/#chat-game-request");
+  await s.theyOpenIt();
+  await s.expectTheyAreOnTheHomePageAtItsForStreamersDoor();
+  await s.expectThatDoorLinksToTheChatGamesPagesRequest();
+});
