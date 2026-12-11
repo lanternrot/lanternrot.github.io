@@ -109,7 +109,7 @@ class TestJsonLd(BuiltSite):
                 "For streamers": [
                     ("/now-showing/", "Now Showing"),
                     ("/chat-games/", "Chat games"),
-                    ("/#chat-game-request", "Ask for something"),
+                    ("/chat-games/#chat-game-request", "Ask for something"),
                 ],
                 "Studio": [
                     ("/news/", "News"),

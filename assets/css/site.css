@@ -239,7 +239,6 @@ code { font: 400 .86em var(--mono); color: var(--amber); }
 }
 
 /* A visible stand-in for something that isn't ready yet: [FORM MOVES HERE], [TO FILL]. */
-.placeholder { margin: 0 0 8px; font: 600 .95rem/1.4 var(--mono); color: var(--amber); }
 .cg-note { margin: 18px 0 0; color: var(--muted); font-size: .9rem; }
 
 /* ---------- news ---------- */
