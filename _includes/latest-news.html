@@ -1,0 +1,22 @@
+{%- comment -%}
+The home page's latest news: the newest post of each of the three projects that posted most recently, then, when
+fewer than three projects have posted, the next-newest posts to make three. Shown newest first.
+{%- endcomment -%}
+{%- assign picked = "" | split: "" -%}
+{%- assign projects_seen = "" | split: "" -%}
+{%- for post in site.posts -%}
+  {%- unless projects_seen contains post.project or picked.size == 3 -%}
+    {%- assign projects_seen = projects_seen | push: post.project -%}
+    {%- assign picked = picked | push: post.url -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- for post in site.posts -%}
+  {%- unless picked contains post.url or picked.size == 3 -%}
+    {%- assign picked = picked | push: post.url -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign latest_posts = "" | split: "" -%}
+{%- for post in site.posts -%}
+  {%- if picked contains post.url -%}{%- assign latest_posts = latest_posts | push: post -%}{%- endif -%}
+{%- endfor -%}
+{% include news-log.html posts=latest_posts %}

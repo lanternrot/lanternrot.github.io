@@ -9,8 +9,8 @@ function slugOf(title) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-/** A post as Jekyll will find it. Without a `summary` it has none; `published` defaults to a day of its own. */
-function aPost({ title, project, version, published = "Dec 1", summary }) {
+/** A post as Jekyll will find it. Without a `summary` it has none; `published` defaults to a day of its own, and `at` to noon. */
+function aPost({ title, project, version, published = "Dec 1", at = "12:00", summary }) {
   const [month, day] = published.split(" ");
   const [year, monthNumber, dayNumber] = ["2025", MONTHS[month], day.padStart(2, "0")];
   const date = [year, monthNumber, dayNumber].join("-");
@@ -18,7 +18,7 @@ function aPost({ title, project, version, published = "Dec 1", summary }) {
   if (project) lines.push(`project: ${project}`);
   if (version) lines.push(`version: ${version}`);
   if (summary) lines.push(`summary: ${JSON.stringify(summary)}`);
-  lines.push(`date: ${date} 12:00:00 -0500`);
+  lines.push(`date: ${date} ${at.padStart(5, "0")}:00 -0500`);
   const slug = slugOf(title);
   return { title, url: `/news/${year}/${monthNumber}/${dayNumber}/${slug}/`, file: `${date}-${slug}.md`, text: `---\n${lines.join("\n")}\n---\n${title}\n` };
 }
@@ -95,6 +95,9 @@ function scenario(browser) {
   return {
     aDorfPost: args => posts.push(aPost({ ...args, project: "Dorf" })),
     aStudioPost: args => posts.push(aPost({ ...args, project: "Studio" })),
+    aBarTheDoorPost: args => posts.push(aPost({ ...args, project: "Bar the Door" })),
+    aNowShowingPost: args => posts.push(aPost({ ...args, project: "Now Showing" })),
+    aChatGamesPost: args => posts.push(aPost({ ...args, project: "Chat games" })),
     dorfsPublishedVersionIs: text => { world.answer = { kind: "version", text }; },
     dorfsPublishedVersionCantBeReached: () => { world.answer = { kind: "unreachable" }; },
     aPostThatNamesNoProject: title => posts.push(aPost({ title })),
@@ -166,6 +169,10 @@ function scenario(browser) {
 
     async expectTheHeroBoxReads(text) {
       assert.equal((await heroBox().innerText()).replace(/\s+/g, " ").trim().replace(/ →$/, ""), text);
+    },
+
+    async expectTheLatestNewsLists(titles) {
+      assert.deepEqual(await visit.page.locator("#news .log .t").allInnerTexts(), titles);
     },
 
     async expectTheHeroBoxOpensThePost(title) {
