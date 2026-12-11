@@ -468,7 +468,6 @@ footer nav a:hover { color: var(--mint); }
 .dorf-hero h1 { margin: 0 0 16px; font-size: 2.7rem; line-height: 1.12; text-wrap: balance; }
 .dorf-hero .money { margin: 14px 0 0; font: 600 1.05rem/1.5 var(--body); color: var(--p-accent); }
 .dorf-hero .actions { margin-top: 22px; }
-.dorf-hero .backnote { margin-block: 0; padding-bottom: 14px; font: 400 .66rem/1 var(--mono); color: var(--muted); text-align: right; }
 .phone-clip { margin: 0 auto; width: 290px; }
 .phone-clip video { width: 100%; aspect-ratio: 824 / 1440; object-fit: cover; object-position: top; border: 6px solid #050505; border-radius: 26px; box-shadow: 0 20px 50px rgba(0,0,0,.6); background: #000; }
 
@@ -525,11 +524,10 @@ footer nav a:hover { color: var(--mint); }
   .game.big img, .game.mid img { aspect-ratio: 16 / 10; height: auto; flex: none; }
   .dorf-hero .wrap, .dorf-page .heroes, .free, .season, .dorf-page .beta-grid { grid-template-columns: 1fr; }
   .dorf-hero .wrap { gap: 28px; padding-block: 28px 12px; }
-  .dorf-hero .backnote { text-align: left; }
   .dorf-hero .backdrop::after { background: linear-gradient(180deg, rgba(20,19,15,.7), var(--p-ground) 85%); }
   .free { gap: 28px; }
   .free .summon { max-width: 260px; margin-inline: auto; }
-  .tricks, .dorf-news { grid-template-columns: 1fr; }
+  .dorf-news { grid-template-columns: 1fr; }
   .dorf-page .form-tile, .dorf-page .how { padding: 20px; }
   .log a { grid-template-columns: 1fr auto; gap: 4px 12px; }
   .log time { grid-column: 1; } .log .k { grid-column: 2; justify-self: end; }
@@ -549,7 +547,13 @@ footer nav a:hover { color: var(--mint); }
   .post { padding-block: 40px 64px; }
   .dorf-page section { padding-block: 44px; }
   .dorf-hero h1 { font-size: 1.7rem; }
+  .tricks {   /* a sideways swipe: each card about 80% wide, so the next one peeks in */
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; -webkit-overflow-scrolling: touch;
+  }
+  .trick { flex: 0 0 80%; scroll-snap-align: start; }
   .phone-clip { width: 228px; }
+  .dorf-page .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
