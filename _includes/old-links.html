@@ -1,0 +1,11 @@
+{%- comment -%}
+Dorf and its beta used to be sections of the home page. An old link to either (/#dorf, /#beta) moves to the Dorf page.
+It replaces the address, so Back skips the old one. Every other # stays on the home page. Without scripts nothing moves:
+the home page's Dorf part carries both anchors and links on to the Dorf page.
+{%- endcomment -%}
+<script>
+  (function () {
+    var moved = { "#dorf": "/dorf/", "#beta": "/dorf/#beta" }[location.hash];
+    if (moved) location.replace(moved);
+  })();
+</script>

@@ -47,21 +47,44 @@ function scenario(browser) {
 
   const heroBox = () => visit.page.locator(".chip");
   const versionNote = () => visit.page.locator(".note:has(#dorf-now)");
+  const dorfBox = () => visit.page.locator(".dorf-box");
 
   async function open(path) {
     site = await serve(buildSite(posts));
     visit = await openPage(browser, site.origin, world, path);
   }
-  const dorfBox = () => visit.page.locator(".dorf-box");
+  const openTheDorfPage = () => open("/dorf/");
+
+  /** The page has stopped moving: loaded, and any redirect or scroll that was coming has come. */
+  const settled = () => visit.page.waitForLoadState("networkidle");
+  const whereTheyAre = () => {
+    const { pathname, hash } = new URL(visit.page.url());
+    return { path: pathname, hash };
+  };
+  /** True when the part of the page named by `selector` is what the top of the window shows. */
+  const isAtTheTopOfTheWindow = selector => visit.page.locator(selector).evaluate(part => {
+    const { top, bottom } = part.getBoundingClientRect();
+    return top <= 100 && bottom > 100;
+  });
+
+  async function checkTheyAreOnTheDorfPageAtItsTop() {
+    await settled();
+    assert.deepEqual(whereTheyAre(), { path: "/dorf/", hash: "" });
+    assert.equal(await visit.page.evaluate(() => scrollY), 0);
+  }
+
+  async function checkTheyAreOnTheDorfPageAtItsBetaRequest() {
+    await settled();
+    assert.deepEqual(whereTheyAre(), { path: "/dorf/", hash: "#beta" });
+    assert.ok(await isAtTheTopOfTheWindow("#beta"), "the beta request isn't what the window shows");
+  }
 
   /** Follows a link in the Dorf box, checks where it lands, and comes back for the next. */
-  async function followFromTheDorfBox(name, path, hash) {
+  async function followFromTheDorfBox(name, check) {
     await dorfBox().getByRole("link", { name }).click();
-    const landed = new URL(visit.page.url());
-    assert.deepEqual([landed.pathname, landed.hash], [path, hash]);
+    await check();
     await visit.page.goBack();
   }
-  const openTheDorfPage = () => open("/dorf/");
 
   return {
     aDorfPost: args => posts.push(aPost({ ...args, kind: "Dorf" })),
@@ -72,9 +95,13 @@ function scenario(browser) {
     theFormServiceDoesntAnswer: () => { world.formService = "silent"; },
     theVisitorRunsNoScripts: () => { world.scripts = false; },
 
+    aVisitorHasALinkTo: link => { world.link = link.replace("lanternrot.com", "") || "/"; },
+    theyOpenIt: () => open(world.link),
     aVisitorOpensTheHomePage: () => open("/"),
     aVisitorOpensTheDorfPage: openTheDorfPage,
     aVisitorIsOnTheDorfPage: openTheDorfPage,
+
+    expectTheyAreOnTheDorfPageAtItsTop: checkTheyAreOnTheDorfPageAtItsTop,
 
     async expectTheHeroBoxReads(text) {
       assert.equal((await heroBox().innerText()).replace(/\s+/g, " ").trim().replace(/ →$/, ""), text);
@@ -106,11 +133,11 @@ function scenario(browser) {
     },
 
     async expectWhatItIsOpensTheDorfPage() {
-      await followFromTheDorfBox("What it is", "/dorf/", "");
+      await followFromTheDorfBox("What it is", checkTheyAreOnTheDorfPageAtItsTop);
     },
 
     async expectRequestASpotOpensTheDorfPageAtItsBetaRequest() {
-      await followFromTheDorfBox("Request a spot", "/dorf/", "#beta");
+      await followFromTheDorfBox("Request a spot", checkTheyAreOnTheDorfPageAtItsBetaRequest);
     },
 
     async expectTheBetaRequestAsksOnlyFor(asks) {
