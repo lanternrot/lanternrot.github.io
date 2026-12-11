@@ -104,6 +104,16 @@ function scenario(browser) {
     expectTheyAreOnTheDorfPageAtItsTop: checkTheyAreOnTheDorfPageAtItsTop,
     expectTheyAreOnTheDorfPageAtItsBetaRequest: checkTheyAreOnTheDorfPageAtItsBetaRequest,
 
+    async expectTheyAreOnTheHomePageAtItsDorfPart() {
+      await settled();
+      assert.equal(whereTheyAre().path, "/");
+      assert.ok(await isAtTheTopOfTheWindow("#dorf"), "the home page's Dorf part isn't what the window shows");
+    },
+
+    async expectTheHomePagesDorfPartLinksToTheDorfPage() {
+      assert.ok(await visit.page.locator('#dorf a[href="/dorf/"]').count(), "no link to the Dorf page");
+    },
+
     async expectTheHeroBoxReads(text) {
       assert.equal((await heroBox().innerText()).replace(/\s+/g, " ").trim().replace(/ →$/, ""), text);
     },

@@ -23,3 +23,17 @@ example("L1.2 An old link to the beta", async s => {
   await s.theyOpenIt();
   await s.expectTheyAreOnTheDorfPageAtItsBetaRequest();
 });
+
+// L1.3 An old link to Dorf, with scripts off
+//   Given a visitor has a link to lanternrot.com/#dorf
+//   And their browser runs no scripts
+//   When they open it
+//   Then they're on the home page, at the home page's Dorf part
+//   And the home page's Dorf part links to the Dorf page
+example("L1.3 An old link to Dorf, with scripts off", async s => {
+  s.aVisitorHasALinkTo("lanternrot.com/#dorf");
+  s.theVisitorRunsNoScripts();
+  await s.theyOpenIt();
+  await s.expectTheyAreOnTheHomePageAtItsDorfPart();
+  await s.expectTheHomePagesDorfPartLinksToTheDorfPage();
+});
