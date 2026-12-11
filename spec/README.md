@@ -19,9 +19,9 @@ what the site says.
   GitHub's `version.txt` (a version, or no answer at all), the form service
   (it takes requests and records what it got, or it doesn't answer), and the
   other site a visitor follows a link from. Third-party fonts and analytics are
-  blocked so the specs run offline. "Runs no scripts" is a browser context with
-  JavaScript off. Every visitor has asked for reduced motion, so a link's
-  scroll is one jump.
+  blocked so the specs run offline, and so are the video clips, which no
+  example is about. "Runs no scripts" is a browser context with JavaScript off.
+  Every visitor has asked for reduced motion, so a link's scroll is one jump.
 - **Examples speak the vocabulary, never the system.** An example calls domain
   actions (`aDorfPost(...)`, `dorfsPublishedVersionIs('5.5.1')`); it never
   names a selector, a route or a file. The vocabulary grows one example at a

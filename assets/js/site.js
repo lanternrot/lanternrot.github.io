@@ -78,6 +78,7 @@ function wireRequestForm({ formId, prefix, label, submit, answers }) {
   const badMessage = document.getElementById(`${prefix}-bad-msg`);
   const send = document.getElementById(`${prefix}-send`);
   const fields = form.elements;
+  const sendLabel = send.textContent;
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
@@ -96,7 +97,7 @@ function wireRequestForm({ formId, prefix, label, submit, answers }) {
       });
     } finally {
       send.disabled = false;
-      send.textContent = "Send request";
+      send.textContent = sendLabel;
     }
     if (result.ok) {
       document.getElementById(`${prefix}-addr`).textContent = fields.email.value;

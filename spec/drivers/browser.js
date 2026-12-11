@@ -23,6 +23,8 @@ export async function openPage(browser, origin, world, url) {
   page.on("console", message => {
     if (message.type() === "warning") warnings.push(message.text());
   });
+  // The clips are big and play on a loop; no example is about them, and a page that is always loading never settles.
+  await page.route(url => url.pathname.endsWith(".mp4"), route => route.abort());
   await page.route(url => !url.href.startsWith(origin), route => {
     const requested = route.request().url();
     if (requested === OTHER_SITE) return route.fulfill({ status: 200, contentType: "text/html", body: "<title>Another site</title><a>lanternrot.com</a>" });

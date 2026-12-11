@@ -13,7 +13,7 @@ function slugOf(title) {
 function aPost({ title, kind, version, published = "Dec 1", summary }) {
   const [month, day] = published.split(" ");
   const [year, monthNumber, dayNumber] = ["2025", MONTHS[month], day.padStart(2, "0")];
-  const date = `${year}-${monthNumber}-${dayNumber}`;
+  const date = [year, monthNumber, dayNumber].join("-");
   const lines = [`title: ${JSON.stringify(title)}`, `kind: ${kind}`];
   if (version) lines.push(`version: ${version}`);
   if (summary) lines.push(`summary: ${JSON.stringify(summary)}`);
@@ -196,7 +196,7 @@ function scenario(browser) {
       const form = visit.page.locator("#beta-form");
       if (email) await form.getByLabel("Email").fill(email);
       if (phone) await form.getByLabel("Android phone").fill(phone);
-      await form.getByRole("button", { name: "Send request" }).click();
+      await form.getByRole("button", { name: "Send my beta request" }).click();
       // The button is disabled while a request is out, so enabled again means the form has settled.
       await visit.page.waitForFunction(() => !document.getElementById("b-send").disabled);
     },

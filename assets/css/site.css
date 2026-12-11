@@ -166,7 +166,6 @@ section { padding-block: 88px; border-bottom: 1px solid var(--line); }
 @media (hover: none) { .hover-only { display: none; } }
 
 /* ---------- beta ---------- */
-.beta { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; margin-top: 56px; }
 .form-tile { padding: 36px; }
 .form-tile h3 { font: 700 1.1rem/1.3 var(--display); text-transform: uppercase; letter-spacing: .03em; }
 .form-tile .intro { margin-top: 10px; font-size: .96rem; }
@@ -178,22 +177,6 @@ input, textarea {
   border: 1px solid var(--line); font: 400 1rem/1.4 var(--body); border-radius: 0;
 }
 textarea { min-height: 76px; resize: vertical; }
-.check {   /* reads as one more field: same box, border and height as the inputs */
-  display: grid; grid-template-columns: 20px 1fr auto; gap: 12px; align-items: center;
-  padding: 12px 14px; background: var(--bg-deep); border: 1px solid var(--line);
-  color: var(--text); font-size: 1rem; line-height: 1.4; cursor: pointer; transition: border-color .15s;
-}
-.check:hover { border-color: #3A3F47; }
-.check:has(input:checked) { border-color: var(--mint); }
-.check .opt { text-transform: uppercase; letter-spacing: .08em; }
-.check input {
-  appearance: none; width: 20px; height: 20px; margin: 0; padding: 0; display: grid; place-items: center;
-  background: var(--surface); border: 1px solid #3A3F47; cursor: pointer;
-}
-.check input::after { content: ""; width: 10px; height: 10px; background: var(--mint); transform: scale(0); transition: transform .12s steps(3); }
-.check input:checked { border-color: var(--mint); }
-.check input:checked::after { transform: scale(1); }
-.check input:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; box-shadow: none; }
 input:focus, textarea:focus { outline: none; border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint); }
 input:user-invalid { border-color: var(--danger); }
 /* the chat game request sits under the bento, so it gets the bento's gap */
@@ -455,6 +438,79 @@ footer nav a { color: var(--muted); text-decoration: none; }
 footer nav a:hover { color: var(--mint); }
 
 
+/* ---------- the Dorf page (/dorf/) ---------- */
+.dorf-page { --p-ground: #14130F; --p-accent: #FFD27A; --p-line: #3a3326; --p-display: "Cinzel", "Lexend Zetta", serif; background: var(--p-ground); }
+.dorf-page section { padding-block: 64px; border-bottom: 1px solid var(--p-line); }
+.dorf-page h1, .dorf-page h2 { font-family: var(--p-display); font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--text); }
+.dorf-page h2 { margin: 0 0 12px; font-size: 1.8rem; line-height: 1.15; }
+.dorf-page .lede { margin: 0; font-size: 1.1rem; color: #D9D3C8; }
+.dorf-page .lede.muted { max-width: 40em; color: var(--muted); }
+.dorf-page .tile { background: color-mix(in srgb, var(--p-ground) 70%, #2a2a2a); border-color: var(--p-line); }
+.dorf-page .tile.rotting::after { background: var(--p-ground); box-shadow: -10px 0 0 var(--p-ground), 0 -10px 0 var(--p-ground), 12px 6px 0 var(--mint), 4px 18px 0 var(--mint), 22px -6px 0 var(--mint); }
+.dorf-page img, .dorf-page video { display: block; max-width: 100%; height: auto; }
+.dorf-page .facts li { border-top-color: var(--p-line); }
+.dorf-page .facts li::before { background: var(--p-accent); }
+.dorf-page .facts li b { color: var(--text); }
+.dorf-page .more { display: inline-flex; align-items: center; min-height: 44px; font: 600 .9rem/1.2 var(--body); text-decoration: none; }
+.dorf-page .more::after { content: "\00a0\2192"; color: var(--amber); }
+.dorf-page figcaption { margin-top: 10px; font: 400 .74rem/1.45 var(--mono); color: var(--muted); text-align: center; }
+.dorf-page .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.dorf-page .badges li { padding: 6px 10px; border: 1px solid var(--p-line); background: var(--bg-deep); font: 400 .72rem/1.3 var(--mono); }
+.dorf-page .note { margin: 14px 0 0; font: 400 .74rem/1.5 var(--mono); color: var(--muted); }
+
+.dorf-hero { position: relative; overflow: hidden; }
+.dorf-page section.dorf-hero { padding-block: 0; }
+.dorf-hero .backdrop { position: absolute; inset: 0; }
+.dorf-hero .backdrop img { width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.dorf-hero .backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--p-ground) 30%, rgba(20,19,15,.55) 65%, rgba(20,19,15,.2)); }
+.dorf-hero .wrap { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; padding-block: 48px 12px; }
+.dorf-hero .dlogo { width: 170px; margin-bottom: 18px; }
+.dorf-hero h1 { margin: 0 0 16px; font-size: 2.7rem; line-height: 1.12; text-wrap: balance; }
+.dorf-hero .money { margin: 14px 0 0; font: 600 1.05rem/1.5 var(--body); color: var(--p-accent); }
+.dorf-hero .actions { margin-top: 22px; }
+.dorf-hero .backnote { margin-block: 0; padding-bottom: 14px; font: 400 .66rem/1 var(--mono); color: var(--muted); text-align: right; }
+.phone-clip { margin: 0 auto; width: 290px; }
+.phone-clip video { width: 100%; aspect-ratio: 824 / 1440; object-fit: cover; object-position: top; border: 6px solid #050505; border-radius: 26px; box-shadow: 0 20px 50px rgba(0,0,0,.6); background: #000; }
+
+.tricks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 26px; }
+.trick { margin: 0; padding: 14px; }
+.trick video { width: 100%; aspect-ratio: 9 / 13; object-fit: cover; object-position: top; background: #000; }
+
+.dorf-page .heroes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.dorf-page .roster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; text-align: center; font-size: .85rem; color: var(--muted); }
+.dorf-page .roster .sprite { width: 128px; height: 128px; max-width: none; margin: 0 auto 6px; }
+.portraits { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.portraits figure { margin: 0; }
+.portraits img { border: 1px solid var(--p-line); aspect-ratio: 720 / 980; object-fit: cover; }
+
+.free { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: center; }
+.summon { margin: 0; }
+.summon img { border: 1px solid var(--p-line); border-radius: 14px; }
+
+.season { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; padding: 18px; }
+.season img { border: 1px solid var(--p-line); }
+
+.dorf-page .beta-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; margin-top: 22px; }
+.dorf-page .form-tile { padding: 28px; }
+.dorf-page .form-tile form { display: grid; gap: 14px; }
+.dorf-page .form-tile .lede { font-size: .95rem; color: var(--muted); }
+.dorf-page .how { padding: 28px; }
+.dorf-page .steps { margin: 0; }
+.dorf-page .steps .asks { display: grid; gap: 8px; margin-top: 10px; }
+.dorf-page .steps .asks > span { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-deep); font-size: .9rem; color: var(--muted); }
+.dorf-page .steps .asks b { display: block; margin-bottom: 2px; color: var(--text); }
+.dorf-page .steps a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.dorf-news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.post-card { display: block; overflow: hidden; color: var(--text); text-decoration: none; }
+.post-card:hover { color: var(--text); border-color: var(--mint); }
+.post-card .pc-body { display: grid; gap: 4px; padding: 12px 14px 14px; }
+.post-card .meta { display: flex; gap: 10px; align-items: center; font: 400 .72rem/1.4 var(--mono); color: var(--muted); }
+.post-card .ptag { color: var(--amber); text-transform: uppercase; letter-spacing: .1em; }
+.post-card .t { font: 600 1.02rem/1.35 var(--body); }
+.post-card:hover .t { color: var(--amber); }
+.dorf-page .log-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+
 /* ---------- small screens ---------- */
 @media (max-width: 880px) {
   .hero .wrap { grid-template-columns: 1fr; gap: 28px; padding-block: 48px 56px; }
@@ -462,12 +518,19 @@ footer nav a:hover { color: var(--mint); }
   .dorf-tile { grid-template-columns: 1fr; padding: 24px; gap: 32px; }
   .ns-tile { grid-template-columns: 1fr; padding: 24px; gap: 28px; }
   .ns-looks ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; }
-  .beta { grid-template-columns: 1fr; }
   .form-tile, .how { padding: 24px; }
   .bento { grid-template-columns: 1fr 1fr; }
   .game, .game.mid { grid-column: span 1; grid-row: auto; }
   .game.big { grid-column: span 2; grid-row: auto; }
   .game.big img, .game.mid img { aspect-ratio: 16 / 10; height: auto; flex: none; }
+  .dorf-hero .wrap, .dorf-page .heroes, .free, .season, .dorf-page .beta-grid { grid-template-columns: 1fr; }
+  .dorf-hero .wrap { gap: 28px; padding-block: 28px 12px; }
+  .dorf-hero .backnote { text-align: left; }
+  .dorf-hero .backdrop::after { background: linear-gradient(180deg, rgba(20,19,15,.7), var(--p-ground) 85%); }
+  .free { gap: 28px; }
+  .free .summon { max-width: 260px; margin-inline: auto; }
+  .tricks, .dorf-news { grid-template-columns: 1fr; }
+  .dorf-page .form-tile, .dorf-page .how { padding: 20px; }
   .log a { grid-template-columns: 1fr auto; gap: 4px 12px; }
   .log time { grid-column: 1; } .log .k { grid-column: 2; justify-self: end; }
   .log .body { grid-column: 1 / -1; } .log .go { display: none; }
@@ -484,6 +547,9 @@ footer nav a:hover { color: var(--mint); }
   .track li { width: 120px; }
   section { padding-block: 64px; }
   .post { padding-block: 40px 64px; }
+  .dorf-page section { padding-block: 44px; }
+  .dorf-hero h1 { font-size: 1.7rem; }
+  .phone-clip { width: 228px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
