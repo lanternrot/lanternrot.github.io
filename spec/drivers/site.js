@@ -10,7 +10,7 @@ const LINKED = new Set(["vendor", ".bundle"]);
 const RUBY_BIN = join(process.env.HOME, ".local/ruby-3.4/bin");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webp": "image/webp", ".xml": "application/xml" };
 
-/** Builds the real site with the real Jekyll from a copy of the source whose _posts/ holds only `posts`. */
+/** Builds the real site with the real Jekyll from a copy of the source whose _posts/ holds only `posts`. A build that stops throws, with Jekyll's own words in `stdout` and `stderr`. */
 export function buildSite(posts) {
   const dir = mkdtempSync(join(tmpdir(), "lanternrot-spec-"));
   const source = join(dir, "source");
@@ -22,11 +22,16 @@ export function buildSite(posts) {
     else cpSync(join(ROOT, entry), join(source, entry), { recursive: true });
   }
   for (const post of posts) writeFileSync(join(source, "_posts", post.file), post.text);
-  execFileSync("bundle", ["exec", "jekyll", "build", "-d", built], {
-    cwd: source,
-    env: { ...process.env, PATH: `${RUBY_BIN}:${process.env.PATH}` },
-    stdio: "pipe",
-  });
+  try {
+    execFileSync("bundle", ["exec", "jekyll", "build", "-d", built], {
+      cwd: source,
+      env: { ...process.env, PATH: `${RUBY_BIN}:${process.env.PATH}` },
+      stdio: "pipe",
+    });
+  } catch (error) {
+    rmSync(dir, { recursive: true, force: true });
+    throw error;
+  }
   return { dir, built };
 }
 

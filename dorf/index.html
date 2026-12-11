@@ -5,7 +5,7 @@ summary: "Dorf is a free dark-fantasy hero battler for Android. Nothing to buy, 
 display_font: Cinzel
 display_weight: 700
 ---
-{%- assign dorf_all = site.posts | where: "kind", "Dorf" %}
+{%- assign dorf_all = site.posts | where: "project", "Dorf" %}
 {%- assign dorf_posts = dorf_all | where_exp: "post", "post.version" %}
 {%- assign season_post = dorf_posts | where: "version", "5.7.0" | first %}
 <main class="dorf-page">

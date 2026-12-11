@@ -1,6 +1,6 @@
 ---
 title: "Now Showing opens: every friend gets a premiere"
-kind: Studio
+project: Now Showing
 summary: "A free Twitch bot and on-stream card for streamers who are mid-fight when a friend walks into chat. Your friend gets a welcome in your voice and a premiere card with their latest clip."
 date: 2026-11-30 15:15:00 -0500
 image: /assets/img/news/now-showing/banner.webp

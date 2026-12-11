@@ -10,11 +10,12 @@ function slugOf(title) {
 }
 
 /** A post as Jekyll will find it. Without a `summary` it has none; `published` defaults to a day of its own. */
-function aPost({ title, kind, version, published = "Dec 1", summary }) {
+function aPost({ title, project, version, published = "Dec 1", summary }) {
   const [month, day] = published.split(" ");
   const [year, monthNumber, dayNumber] = ["2025", MONTHS[month], day.padStart(2, "0")];
   const date = [year, monthNumber, dayNumber].join("-");
-  const lines = [`title: ${JSON.stringify(title)}`, `kind: ${kind}`];
+  const lines = [`title: ${JSON.stringify(title)}`];
+  if (project) lines.push(`project: ${project}`);
   if (version) lines.push(`version: ${version}`);
   if (summary) lines.push(`summary: ${JSON.stringify(summary)}`);
   lines.push(`date: ${date} 12:00:00 -0500`);
@@ -92,10 +93,25 @@ function scenario(browser) {
   }
 
   return {
-    aDorfPost: args => posts.push(aPost({ ...args, kind: "Dorf" })),
-    aStudioPost: args => posts.push(aPost({ ...args, kind: "Studio" })),
+    aDorfPost: args => posts.push(aPost({ ...args, project: "Dorf" })),
+    aStudioPost: args => posts.push(aPost({ ...args, project: "Studio" })),
     dorfsPublishedVersionIs: text => { world.answer = { kind: "version", text }; },
     dorfsPublishedVersionCantBeReached: () => { world.answer = { kind: "unreachable" }; },
+    aPostThatNamesNoProject: title => posts.push(aPost({ title })),
+    aPostThatNamesTheProject: (title, project) => posts.push(aPost({ title, project })),
+    async theSiteIsBuilt() {
+      try {
+        site = await serve(buildSite(posts));
+      } catch (error) {
+        world.buildStopped = `${error.stdout}${error.stderr}`;
+      }
+    },
+    expectTheBuildStops() {
+      assert.ok(world.buildStopped !== undefined, "the site built");
+    },
+    expectTheBuildNames(title) {
+      assert.ok(world.buildStopped.includes(title), `the build stopped without naming ${title}:\n${world.buildStopped}`);
+    },
     theFormServiceTakesRequests: () => { world.formService = "takes"; },
     theFormServiceDoesntAnswer: () => { world.formService = "silent"; },
     theVisitorRunsNoScripts: () => { world.scripts = false; },
