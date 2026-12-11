@@ -83,3 +83,29 @@ example("L1.7 Back goes back", async s => {
   await s.theyGoBack();
   s.expectTheyAreOnTheOtherSiteAgain();
 });
+
+// L1.8 An old link to Now Showing stays on the home page
+//   Given a visitor has a link to lanternrot.com/#now-showing
+//   When they open it
+//   Then they're on the home page, at its For streamers door
+//   And that door links to the Now Showing page
+// approved 2026-12-11
+example("L1.8 An old link to Now Showing stays on the home page", async s => {
+  s.aVisitorHasALinkTo("lanternrot.com/#now-showing");
+  await s.theyOpenIt();
+  await s.expectTheyAreOnTheHomePageAtItsForStreamersDoor();
+  await s.expectThatDoorLinksToTheNowShowingPage();
+});
+
+// L1.9 An old link to the chat games stays on the home page
+//   Given a visitor has a link to lanternrot.com/#games
+//   When they open it
+//   Then they're on the home page, at its For streamers door
+//   And that door links to the Chat games page
+// approved 2026-12-11
+example("L1.9 An old link to the chat games stays on the home page", async s => {
+  s.aVisitorHasALinkTo("lanternrot.com/#games");
+  await s.theyOpenIt();
+  await s.expectTheyAreOnTheHomePageAtItsForStreamersDoor();
+  await s.expectThatDoorLinksToTheChatGamesPage();
+});

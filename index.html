@@ -48,9 +48,10 @@ layout: default
         </article>
       </div>
 
-      <div class="shelf" aria-labelledby="d-stream">
-        <div class="shelf-head"><p class="eyebrow">For streamers</p><h2 id="d-stream">For your Twitch stream</h2></div>
-        <article class="tile feature rotting" id="now-showing">
+      <div class="shelf" id="streamers" aria-labelledby="d-stream">
+        {%- comment -%} Now Showing and the chat games used to be sections of their own. Their old links (/#now-showing, /#games) land here, at this door's top. {%- endcomment %}
+        <div class="shelf-head"><span id="now-showing"></span><span id="games"></span><p class="eyebrow">For streamers</p><h2 id="d-stream">For your Twitch stream</h2></div>
+        <article class="tile feature rotting">
           <a class="f-art contain" href="/now-showing/"><img src="/assets/img/now-showing/premiere.webp" alt="A premiere card on stream, in the Cinema look: “The Frog Whisperer Goes Live”, starring Mira, a clip playing in its window and her picture in the corner" width="806" height="657"></a>
           <div class="body">
             <h3>Now Showing</h3>
@@ -59,7 +60,7 @@ layout: default
             <div class="actions"><a class="pill" href="/now-showing/#how">See how it works</a></div>
           </div>
         </article>
-        <article class="tile row-card rotting" id="games">
+        <article class="tile row-card rotting">
           <img class="thumb" src="/assets/img/cat-cafe.webp" alt="A cozy cat cafe full of cats and visitors" width="1200" height="750">
           <div>
             <h3>Chat games</h3>

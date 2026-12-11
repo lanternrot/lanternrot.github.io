@@ -164,6 +164,20 @@ function scenario(browser) {
       assert.ok(await isAtTheTopOfTheWindow("#dorf"), "the home page's Dorf part isn't what the window shows");
     },
 
+    async expectTheyAreOnTheHomePageAtItsForStreamersDoor() {
+      await settled();
+      assert.equal(whereTheyAre().path, "/");
+      assert.ok(await isAtTheTopOfTheWindow("#streamers"), "the home page's For streamers door isn't what the window shows");
+    },
+
+    async expectThatDoorLinksToTheNowShowingPage() {
+      assert.ok(await visit.page.locator('#streamers a[href="/now-showing/"]').count(), "the For streamers door has no link to the Now Showing page");
+    },
+
+    async expectThatDoorLinksToTheChatGamesPage() {
+      assert.ok(await visit.page.locator('#streamers a[href="/chat-games/"]').count(), "the For streamers door has no link to the Chat games page");
+    },
+
     async expectTheyAreOnTheHomePageAtTheNews() {
       await settled();
       assert.equal(whereTheyAre().path, "/");
