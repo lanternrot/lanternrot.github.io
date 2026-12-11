@@ -1,0 +1,160 @@
+---
+layout: default
+title: Dorf
+summary: "Dorf is a free dark-fantasy hero battler for Android. Nothing to buy, ever. Request a spot in the beta."
+display_font: Cinzel
+display_weight: 700
+---
+{%- assign dorf_all = site.posts | where: "project", "Dorf" %}
+{%- assign dorf_posts = dorf_all | where_exp: "post", "post.version" %}
+{%- assign season_post = dorf_posts | where: "version", "5.7.0" | first %}
+<main class="dorf-page">
+  <section class="dorf-hero">
+    <div class="backdrop" aria-hidden="true"><img src="/assets/img/news/5.7.0/banner.webp" alt="" width="1400" height="760"></div>
+    <div class="wrap">
+      <div>
+        <img class="dlogo" src="/assets/img/dorf-logo.webp" alt="Dorf" width="900" height="362">
+        <h1>Adventurers wanted. No pay. Frequent death.</h1>
+        <p class="lede">Eighty-odd heroes, from a hollow emperor to an off-key busker. Pick four, fight turn by turn, and learn the trick to every fight.</p>
+        <p class="money">Free on Android. Nothing to buy, ever. No energy. Hard pity at 90, and one copy is the whole hero.</p>
+        <div class="actions"><a class="pill" href="#beta">Request the free Android beta</a></div>
+        <ul class="badges"><li>Android 7.0 or newer</li><li>About 131 MB</li><li>Link usually within hours</li></ul>
+      </div>
+      <figure class="phone-clip">
+        <video muted autoplay loop playsinline preload="metadata" poster="/assets/img/dorf/dorf-shark-poster.webp" src="/assets/img/news/5.4.0/shark.mp4" width="824" height="1440" aria-label="At Patrol Crossing, Salia cuts an Aquarian Enforcer open, and both Patrol Sharks turn and bite him instead of the party"></video>
+        <figcaption>Salia opens an Enforcer up, and the sharks forget all about her.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="fights">
+    <div class="wrap">
+      <h2>Every fight has a trick</h2>
+      <p class="lede muted">A Kraken whose arms come off one at a time. A Lich King who keeps getting up. A titan who warns you before he strikes. Rival parties you can fight, trade with, and win over.</p>
+      <div class="tricks">
+        <figure class="trick tile">
+          <video muted autoplay loop playsinline preload="metadata" poster="/assets/img/dorf/dorf-shield-poster.webp" src="/assets/img/news/5.4.0/shield.mp4" width="824" height="1440" aria-label="At the Breach, Amyas Merestone fells the Corroded Sentinel, and the Wall Guard next in line takes up the shield on his turn"></video>
+          <figcaption>The shield passes down the line at the Breach.</figcaption>
+        </figure>
+        <figure class="trick tile">
+          <video muted autoplay loop playsinline preload="metadata" poster="/assets/img/dorf/dorf-swivel-poster.webp" src="/assets/img/news/5.4.0/swivel.mp4" width="824" height="1756" aria-label="At the Hull Graveyard, the Bramleigh Hog fells the Gunner, Cousin Simnel fires the empty swivel gun across the crew, and a Drowned Sailor takes up the Gunner's job"></video>
+          <figcaption>The Gunner falls, and Cousin Simnel gets to the gun first.</figcaption>
+        </figure>
+        <figure class="trick tile">
+          <video muted autoplay loop playsinline preload="metadata" poster="/assets/img/dorf/dorf-dragon-poster.webp" src="/assets/video/dorf-battle.mp4" width="824" height="1800" aria-label="Garrow, the Bramleigh Hog, Swift Arrow and Grandma Helga against the Shadow Dragon and his crowd"></video>
+          <figcaption>The Shadow Dragon and his crowd, in the Dragon's Lair.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="heroes">
+    <div class="wrap heroes">
+      <div>
+        <h2>80+ heroes, 9 classes</h2>
+        <p class="lede">From the street urchin Salia to the avatar of nature itself, Yggra. Grandmother Rot, Knuckle Bess, a goat in chains with a basket of ice. Every one has a voice, a story to unlock, and a kit that changes how a fight goes.</p>
+        <ul class="roster">
+          {%- assign roster = "grandmother_rot:Grandmother Rot,knuckle_bess:Knuckle Bess,copper_jack:Copper Jack,ember_witch:Shasha,inspector_grell:Inspector Grell,aurora_the_dawn:Aurora the Dawn" | split: "," %}
+          {%- for hero in roster %}
+          {%- assign hero_parts = hero | split: ":" %}
+          <li style="--d:{{ forloop.index0 | times: 0.37 | modulo: 1 | round: 2 }}s"><img class="sprite" src="/assets/img/heroes/{{ hero_parts[0] }}.webp" alt="" width="1024" height="128" loading="lazy" decoding="async">{{ hero_parts[1] }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="portraits">
+        <figure><img src="/assets/img/dorf/hero-art-clinker.webp" alt="Clinker, a horned goat-man in chains with a frosted wicker basket, throwing ice" width="720" height="980" loading="lazy"><figcaption>Clinker</figcaption></figure>
+        <figure><img src="/assets/img/dorf/hero-art-shasha.webp" alt="Shasha, Ember Witch, grinning with fire in her hand" width="720" height="980" loading="lazy"><figcaption>Shasha, Ember Witch</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="free">
+    <div class="wrap free">
+      <figure class="summon"><img src="/assets/img/dorf/dorf-summon-standard.webp" alt="The summon screen: the standard banner, always available, with Aurora the Dawn and the Hope counter at 0 of 90" width="824" height="1800" loading="lazy"><figcaption>The standard banner is always open. Each candle adds to Hope, and at 90 one of its three five-star heroes answers.</figcaption></figure>
+      <div>
+        <h2>What you don't pay for</h2>
+        <ul class="facts">
+          <li><b>Nothing is for sale.</b> Gems are earned in play, never bought.</li>
+          <li><b>Hard pity at 90,</b> softening from 50, and it carries over from one month's banner to the next.</li>
+          <li><b>One copy is the whole hero.</b> Extra copies help; they never lock anything.</li>
+          <li><b>No energy.</b> Play as long as you like. Skipped days pay a rest bonus.</li>
+          <li>Watch the Twitch streams and your channel points buy summon tickets.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} The season changes by hand each month: its dates, its painting, its words. {%- endcomment %}
+  <section id="season">
+    <div class="wrap">
+      <div class="season tile rotting">
+        <img src="/assets/img/dorf/dorf-downs.webp" alt="The downs under snow, one hall still lit at the bottom of a lane" width="1400" height="880" loading="lazy">
+        <div>
+          <p class="eyebrow">This season · December 19 to January 6</p>
+          <h2>Fellgarth</h2>
+          <p class="lede muted">Every fire on the downs has gone out but one, in a hall at the bottom of a lane, and the cold is coming down for it. Nine fights, three story stops and three heroes to bring home.</p>
+          {%- if season_post %}
+          <div class="actions"><a class="more" href="{{ season_post.url }}">Read about Fellgarth</a></div>
+          {%- endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="beta">
+    <div class="wrap">
+      <h2>Request the free Android beta</h2>
+      <ul class="badges"><li>Android 7.0 or newer</li><li>About 131 MB</li><li>Link usually within hours</li><li>Made by one person: Patrick Waddingham</li></ul>
+      <p class="note">Android only · free
+        {%- if dorf_posts.first %} · <span id="dorf-now">Now on {{ dorf_posts.first.version }}</span><span id="dorf-news"> · <a href="{{ dorf_posts.first.url }}">What's new →</a></span>
+        <script type="application/json" id="dorf-posts">{ {% for post in dorf_posts %}{{ post.version | jsonify }}: {{ post.url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %} }</script>
+        {%- endif -%}
+      </p>
+      <div class="beta-grid">
+        <div class="tile form-tile rotting">
+          <form id="beta-form" novalidate data-access-key="{{ site.web3forms_access_key }}">
+            <p class="lede">Every request gets read. When your spot opens, the download link and these steps come to your inbox, from beta@lanternrot.com.</p>
+            <label for="b-email">Email
+              <input id="b-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+            </label>
+            <label for="b-phone">Android phone
+              <input id="b-phone" name="phone" type="text" required placeholder="e.g. Pixel 8, Galaxy S23">
+            </label>
+            {% include honeypot.html %}
+            <div class="form-foot">
+              <button class="pill" type="submit" id="b-send">Send my beta request</button>
+              <small>Your email is only used for the beta.</small>
+            </div>
+          </form>
+          <div class="result ok" id="b-ok" hidden role="status"><b>Request received</b>When your spot opens, the download link and install steps go to <span id="b-addr"></span>.</div>
+          <div class="result bad" id="b-bad" hidden role="alert"><b>Request didn't send</b><span id="b-bad-msg"></span></div>
+        </div>
+        <div class="tile how">
+          <ol class="steps">
+            <li><div><b>You request a spot</b><span>One form, about a minute.</span></div></li>
+            <li><div><b>The link arrives by email</b><span>Usually within hours, from beta@lanternrot.com, with the download and these same steps.</span></div></li>
+            <li><div><b>You install it</b><span>Dorf isn't on the Play Store yet, so Android asks twice:</span>
+              <span class="asks"><span><b>"Allow from this source"</b>Your phone asks before it installs anything from your browser. Tap Settings, turn it on, then go back.</span><span><b>Play Protect: unknown developer</b>Google doesn't know Dorf yet. Tap More details, then Install anyway.</span></span></div></li>
+            <li><div><b>Updates come to you</b><span>New heroes and fixes download inside the game. Stuck anywhere? Ask on <a href="https://discord.gg/NxhQHGUPWp">Discord</a>.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <h2>News</h2>
+      <div class="dorf-news">
+        {%- for post in dorf_all limit: 3 %}
+        {%- assign banner = site.data.news_art[post.image] %}
+        <a class="tile post-card" href="{{ post.url }}">
+          {%- if banner %}<img src="{{ post.image }}" alt="" width="{{ banner.width }}" height="{{ banner.height }}" loading="lazy">{% endif %}
+          <span class="pc-body"><span class="meta"><span class="ptag">Dorf</span>{{ post.date | date: "%b %-d" }}</span><span class="t">{{ post.title | escape }}</span></span>
+        </a>
+        {%- endfor %}
+      </div>
+      <div class="log-foot">{% include all-posts-link.html project="Dorf" %}<a href="/feed.xml">RSS feed</a></div>
+    </div>
+  </section>
+</main>

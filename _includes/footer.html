@@ -1,11 +1,40 @@
 <footer>
   <div class="wrap">
-    <div class="brand"><img src="/assets/img/icon.svg" alt="" width="26" height="26"><span>© 2026 Lantern Rot Software™</span><span class="sep" aria-hidden="true">·</span><span>Made by one person and a lot of AI. <a href="/made-with-ai/">How it's made →</a></span></div>
-    <nav aria-label="Elsewhere">
-      {%- for profile in site.data.profiles %}
-      <a href="{{ profile.url }}">{{ profile.name }}</a>
-      {%- endfor %}
-      <a href="/feed.xml">RSS</a>
-    </nav>
+    <div class="cols">
+      <div class="brand">
+        <img src="/assets/img/logo-horizontal.svg" alt="Lantern Rot Software" width="190" height="50">
+        <p>Made by one person and a lot of AI. <a href="/made-with-ai/">How it's made →</a></p>
+      </div>
+      <div class="col">
+        <h2>Games</h2>
+        <ul>
+          <li><a href="/bar-the-door/">Bar the Door</a></li>
+          <li><a href="/dorf/">Dorf</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h2>For streamers</h2>
+        <ul>
+          <li><a href="/now-showing/">Now Showing</a></li>
+          <li><a href="/chat-games/">Chat games</a></li>
+          <li><a href="/chat-games/#chat-game-request">Ask for something</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h2>Studio</h2>
+        <ul>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/made-with-ai/">How it's made</a></li>
+          <li><a href="{{ site.discord_url }}">Discord</a></li>
+        </ul>
+        <nav aria-label="Elsewhere">
+          {%- for profile in site.data.profiles %}
+          <a href="{{ profile.url }}">{{ profile.name }}</a>
+          {%- endfor %}
+          <a href="/feed.xml">RSS</a>
+        </nav>
+      </div>
+    </div>
+    <p class="small">© 2026 Lantern Rot Software™</p>
   </div>
 </footer>

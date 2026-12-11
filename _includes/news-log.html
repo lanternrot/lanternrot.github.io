@@ -1,11 +1,11 @@
 {%- comment -%}
-The dated news log. Pass limit=N for the latest N posts; leave it off for all of them.
-Each post needs title, kind (Dorf | Studio) and summary in its front matter.
+The dated news log. Pass posts=<list of posts> for some of them; leave it off for all of them.
+Each post needs title, project (see _data/projects.yml) and summary in its front matter.
+Pass art=true to show each post's banner (its image front matter, sized from _data/news_art.json) beside it.
 {%- endcomment -%}
-{%- assign shown = site.posts -%}
-{%- if include.limit -%}{%- assign shown = site.posts | slice: 0, include.limit -%}{%- endif -%}
-<ol class="log">
+{%- assign shown = include.posts | default: site.posts -%}
+<ol class="log{% if include.art %} with-art{% endif %}">
   {%- for post in shown %}
-  <li><a href="{{ post.url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time><span class="k{% if post.kind == 'Studio' %} studio{% endif %}">{{ post.kind }}</span><span class="body"><span class="t">{{ post.title | escape }}</span><span class="s">{{ post.summary | escape }}</span></span><span class="go" aria-hidden="true">→</span></a></li>
+  <li><a href="{{ post.url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time><span class="k{% if post.project == 'Studio' %} studio{% endif %}">{{ post.project }}</span><span class="body"><span class="t">{{ post.title | escape }}</span><span class="s">{{ post.summary | escape }}</span></span>{%- if include.art and post.image %}{% assign banner = site.data.news_art[post.image] %}<img class="banner" src="{{ post.image }}" alt="" width="{{ banner.width }}" height="{{ banner.height }}" loading="lazy">{% endif %}<span class="go" aria-hidden="true">→</span></a></li>
   {%- endfor %}
 </ol>

@@ -1,0 +1,13 @@
+# The projects a post can be about, in the menu's order. A post names exactly one in its
+# front matter (project: Dorf); _layouts/post.html stops the build when it doesn't.
+# `slug` is the project's address under /news/.
+- name: Bar the Door
+  slug: bar-the-door
+- name: Dorf
+  slug: dorf
+- name: Now Showing
+  slug: now-showing
+- name: Chat games
+  slug: chat-games
+- name: Studio
+  slug: studio

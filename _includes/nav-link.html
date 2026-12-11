@@ -1,0 +1,8 @@
+{%- comment -%}
+One link in the menu. Pass href and label. It carries aria-current="page" on the page you're on; the posts and the
+pages that list them (under /news/) count as News.
+{%- endcomment -%}
+{%- assign here = false -%}
+{%- if page.url == include.href -%}{%- assign here = true -%}{%- endif -%}
+{%- if include.href == "/news/" and page.url contains "/news/" -%}{%- assign here = true -%}{%- endif -%}
+<a href="{{ include.href }}"{% if here %} aria-current="page"{% endif %}>{{ include.label }}</a>

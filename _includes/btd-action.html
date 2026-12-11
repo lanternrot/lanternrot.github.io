@@ -1,0 +1,24 @@
+{%- comment -%}
+Bar the Door's one action, read from the Bar the Door page's front matter.
+  itch_url set:  the pill "Get it on itch.io" and the price line.
+  itch_url unset: the plain line "Coming this Yule", then one pill: a Discord link, or, with about=true
+                  (places that aren't the Bar the Door page), "About the game".
+  With itch_url set, about=true adds an "About the game" link beside the pill.
+{%- endcomment -%}
+{%- assign btd = site.pages | where: "url", "/bar-the-door/" | first -%}
+<div class="actions">
+  {%- if btd.itch_url %}
+  <a class="pill" href="{{ btd.itch_url }}">Get it on itch.io</a>
+  <span class="note">Pay what you want, $6.99 suggested</span>
+  {%- if include.about %}
+  <a class="more" href="/bar-the-door/">About the game</a>
+  {%- endif %}
+  {%- else %}
+  <p class="soon">Coming this Yule</p>
+  {%- if include.about %}
+  <a class="pill" href="/bar-the-door/">About the game</a>
+  {%- else %}
+  <a class="pill" href="{{ site.discord_url }}">Hear about it first on Discord</a>
+  {%- endif %}
+  {%- endif %}
+</div>

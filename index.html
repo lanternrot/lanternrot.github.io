@@ -1,18 +1,15 @@
 ---
 layout: default
-# Shown in the Dorf tile and reused as the VideoGame description in the JSON-LD.
-dorf_description: "A dark-fantasy hero battler for Android. Summon heroes, build a party of four, and fight your way through turn-based battles, rival parties and the things at the bottom of the Bell Pit."
 ---
 {%- assign latest = site.posts.first %}
-{%- assign dorf_posts = site.posts | where: "kind", "Dorf" | where_exp: "post", "post.version" %}
 <header class="hero">
   <canvas id="rot" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="words">
       <h1 style="margin:0">{% include wordmark.html %}</h1>
       <div class="doors">
-        <p class="door"><span>Looking for a game to sink your evenings into? <strong>Dorf</strong> is a dark-fantasy hero battler, free in beta on Android.</span> <a href="#beta">Join the Dorf beta <span class="arrow" aria-hidden="true">→</span></a></p>
-        <p class="door stream"><span>Want your chat to have a game nobody else has? I build them one channel at a time.</span> <a href="#chat-game-request">Tell me about your channel <span class="arrow" aria-hidden="true">→</span></a></p>
+        <p class="door"><span>Looking for a game to sink your evenings into? <strong>Dorf</strong> is a dark-fantasy hero battler, free in beta on Android.</span> <a href="/dorf/#beta">Join the Dorf beta <span class="arrow" aria-hidden="true">→</span></a></p>
+        <p class="door stream"><span>Want your chat to have a game nobody else has? I build them one channel at a time.</span> <a href="/chat-games/#chat-game-request">Tell me about your channel <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
       {%- if latest %}
       <a class="chip" href="{{ latest.url }}">
@@ -27,187 +24,51 @@ dorf_description: "A dark-fantasy hero battler for Android. Summon heroes, build
 </header>
 
 <main>
-  <section id="dorf">
-    <div class="wrap">
-      <p class="eyebrow">Our game</p>
-      <div class="tile dorf-tile rotting">
-        <div class="phones">
-          <video class="battle-clip" muted loop playsinline preload="none" poster="/assets/img/dorf-battle-poster.webp" width="824" height="1800" aria-label="A Dorf battle in the Dragon's Lair: Garrow, the Bramleigh Hog, Swift Arrow and Grandma Helga against the Shadow Dragon and his crowd">
-            <source src="/assets/video/dorf-battle.webm" type="video/webm">
-            <source src="/assets/video/dorf-battle.mp4" type="video/mp4">
-          </video>
-          <img src="/assets/img/dorf-phone-2.webp" alt="The Dorf summon screen: Selwyn, Twice Seen, on The Hollow Tide banner" width="824" height="1800" loading="lazy">
-        </div>
-        <div class="dorf-copy">
-          <h2 style="margin:0"><img class="logo" src="/assets/img/dorf-logo.webp" alt="Dorf" width="900" height="362"></h2>
-          <img class="sub" src="/assets/img/dorf-subtitle.webp" alt="Domains of Relentless Fighting" width="1000" height="64">
-          <p class="tagline">Adventurers wanted. No pay. Frequent death.</p>
-          <p style="margin:0;color:var(--muted)">{{ page.dorf_description }}</p>
-          <ul class="facts">
-            <li>Summon from over 80 heroes across 9 classes and from all walks of life, from the humble street urchin Salia to the mighty avatar of nature itself, Yggra.</li>
-            <li>No microtransactions, monthly banners with continuing pity.</li>
-            <li>Build a party of four and fight turn-based battles in forests, volcanoes, under the sea, and in other realms incomprehensible.</li>
-            <li>New content and updates download inside the game, ready for your adventure.</li>
-            <li>Hang out on <a href="https://www.twitch.tv/deltran">our Twitch streams</a> and your Channel Points can buy Summon Tickets.</li>
-          </ul>
-          <div class="actions">
-            <a class="pill" href="#beta">Request beta access</a>
-            <span class="note">Android only · free
-              {%- if dorf_posts.first %} · <span id="dorf-now">Now on {{ dorf_posts.first.version }}</span><span id="dorf-news"> · <a href="{{ dorf_posts.first.url }}">What's new →</a></span>
-              <script type="application/json" id="dorf-posts">{ {% for post in dorf_posts %}{{ post.version | jsonify }}: {{ post.url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %} }</script>
-              {%- endif -%}
-            </span>
+  <section class="shelves">
+    <div class="wrap shelves-grid">
+      <div class="shelf" aria-labelledby="d-games">
+        <div class="shelf-head"><p class="eyebrow">Games</p><h2 id="d-games">To play, on your PC or your phone</h2></div>
+        <article class="tile feature rotting">
+          <a class="f-art" href="/bar-the-door/"><img src="/assets/img/bar-the-door/cat.webp" alt="In the game: the Yule Cat pushes its face into the straw where a player is hiding" width="480" height="270"><span class="tag">In the game: the Yule Cat searches the straw</span></a>
+          <div class="body">
+            <h3>Bar the Door <span class="new">New for Yule</span></h3>
+            <p class="what">Co-op Yule horror. Something is at your door wearing your neighbour's face. Look closely before you let it in.</p>
+            <ul class="badges"><li>Windows</li><li>1–4 players online</li><li>12 nights, ~15 min each</li></ul>
+            {% include btd-action.html about=true %}
           </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="parade">
-      <div class="wrap parade-head">
-        <p class="eyebrow" style="margin:0">The roster</p>
-        <p><b>{{ site.data.parade | size }}</b> of the 80+ heroes<span class="hover-only"> · hover to pause</span></p>
-      </div>
-      <div class="belt" aria-label="Some of Dorf's heroes">
-        <ul class="track">{% include parade-items.html %}{% include parade-items.html hidden=true %}</ul>
-      </div>
-    </div>
-
-    <div class="wrap beta" id="beta">
-      <div class="tile form-tile rotting">
-        <h3>Request beta access</h3>
-        <p class="intro">Every request gets read. When a spot opens, the download link and install steps come to your inbox.</p>
-        <form id="beta-form" novalidate data-access-key="{{ site.web3forms_access_key }}">
-          <label for="b-email">Email
-            <input id="b-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-          </label>
-          <label for="b-phone">Android phone
-            <input id="b-phone" name="phone" type="text" required placeholder="e.g. Pixel 8, Galaxy S23">
-          </label>
-          <label for="b-where">How did you hear about Dorf? <span class="opt">optional</span>
-            <textarea id="b-where" name="where" placeholder="A stream, a friend, a post…"></textarea>
-          </label>
-          <label class="check" for="b-news">
-            <input id="b-news" name="news" type="checkbox" value="yes">
-            <span>Also send me Lantern Rot news</span>
-            <span class="opt">rarely</span>
-          </label>
-          {% include honeypot.html %}
-          <div class="form-foot">
-            <button class="pill" type="submit" id="b-send">Send request</button>
-            <small>Dorf is made with AI: code, art, music, sounds and words. <a href="/made-with-ai/">How it's made →</a> Android only. Your email gets beta messages, and news only if you ticked the box. The box doesn't affect your request.</small>
+        </article>
+        <article class="tile row-card rotting" id="dorf">
+          <img class="thumb" src="/assets/img/dorf-battle-poster.webp" alt="A Dorf battle in the Dragon's Lair, on a phone" width="824" height="1800">
+          <div id="beta">
+            <h3>Dorf</h3>
+            <p class="what">A dark-fantasy hero battler. Summon from 80+ heroes and fight turn-based battles.</p>
+            <ul class="badges"><li>Android</li><li>Free beta</li><li>No microtransactions</li></ul>
+            <div class="actions"><a class="more" href="/dorf/#beta">Request beta access</a><a class="more" href="/dorf/">About Dorf</a></div>
           </div>
-        </form>
-        <div class="result ok" id="b-ok" hidden role="status"><b>Request received</b>When your spot opens, the download link and install steps go to <span id="b-addr"></span>.</div>
-        <div class="result bad" id="b-bad" hidden role="alert"><b>Request didn't send</b><span id="b-bad-msg"></span></div>
+        </article>
       </div>
-      <div class="tile how">
-        <h3>How the beta works</h3>
-        <ol class="steps">
-          <li><div><b>You request a spot</b><span>One form, about a minute.</span></div></li>
-          <li><div><b>The link arrives by email</b><span>With the download and these same steps.</span></div></li>
-          <li><div><b>You install the APK</b><span>Your phone asks to allow installs from your browser. If Play Protect warns about an unknown developer, tap <em>More details</em> then <em>Install anyway</em>.</span></div></li>
-          <li><div><b>Updates come to you</b><span>New heroes and fixes download inside the game. No reinstalling.</span></div></li>
-        </ol>
-      </div>
-    </div>
-  </section>
 
-  <section id="now-showing">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">For streamers</p>
-        <h2>Every friend gets a premiere.</h2>
-        <p class="intro">For streamers who are mid-fight when a friend walks into chat.</p>
-      </div>
-      <div class="tile ns-tile rotting">
-        <figure class="ns-still">
-          <img src="/assets/img/now-showing/premiere.webp" alt="A premiere card on stream, in the Cinema look: “The Frog Whisperer Goes Live”, starring Mira, a clip playing in its window and her picture in the corner" width="806" height="657" loading="lazy">
-          <figcaption class="ns-chat"><b>nowshowingbot</b>: Welcome in, @Mira! Tonight's feature: The Frog Whisperer Goes Live, starring chat's biggest frog fan and their latest lily-pad run. Find your seats <img class="emote" src="/assets/img/now-showing/emotes/popcorn.png" alt="PopCorn" title="PopCorn" width="28" height="28"> <span class="ns-link">twitch.tv/mira</span></figcaption>
-        </figure>
-        <div class="ns-copy">
-          <h3 class="ns-brand"><img src="/assets/img/now-showing/emblem.webp" alt="" width="56" height="56"><img class="ns-word" src="/assets/img/now-showing/wordmark.webp" alt="Now Showing" width="623" height="100"></h3>
-          <p class="tagline">You can't stop the fight. You don't have to.</p>
-          <p class="ns-lede">When a friend says their first hi of the stream, Now Showing rolls out the red carpet for you. You keep your hands on the controls.</p>
-          <ul class="facts">
-            <li>A welcome in chat, in your voice, and a card on stream with their latest clip playing, if they have one.</li>
-            <li>36 looks, one for every kind of stream: velvet cinema, cozy teatime, candlelit horror, pixel quest, pit lane and more, plus one in your own Twitch chat colour.</li>
-            <li>Anything written fresh for a friend is run past your channel's own AutoMod before it posts, and your lists say who always gets a premiere and who never does.</li>
-            <li>Free. No plan, no trial. One browser source in OBS and you're set.</li>
-          </ul>
-          <p class="ns-ai">The welcome and the card's title are written fresh for each friend by AI. You can turn that off and write your own lines instead. <a href="/made-with-ai/">How it's made →</a></p>
-          <div class="actions">
-            <a class="pill" href="https://now-showing.fly.dev/">Log in with Twitch</a>
-            <span class="note">Free · Twitch</span>
+      <div class="shelf" id="streamers" aria-labelledby="d-stream">
+        {%- comment -%} Now Showing and the chat games used to be sections of their own. Their old links (/#now-showing, /#games, /#chat-game-request) land here, at this door's top. {%- endcomment %}
+        <div class="shelf-head"><span id="now-showing"></span><span id="games"></span><span id="chat-game-request"></span><p class="eyebrow">For streamers</p><h2 id="d-stream">For your Twitch stream</h2></div>
+        <article class="tile feature rotting">
+          <a class="f-art contain" href="/now-showing/"><img src="/assets/img/now-showing/premiere.webp" alt="A premiere card on stream, in the Cinema look: “The Frog Whisperer Goes Live”, starring Mira, a clip playing in its window and her picture in the corner" width="806" height="657"></a>
+          <div class="body">
+            <h3>Now Showing</h3>
+            <p class="what">When a friend says hi in chat, they get a welcome in your voice and a premiere card on stream. You keep your hands on the controls.</p>
+            <ul class="badges"><li>Twitch</li><li>Free</li><li>36 looks</li><li>One browser source</li></ul>
+            <div class="actions"><a class="pill" href="/now-showing/#how">See how it works</a></div>
           </div>
-        </div>
-      </div>
-      <div class="ns-looks">
-        <div class="parade-head">
-          <p class="eyebrow" style="margin:0">The looks</p>
-          <p><b>6</b> of the 36</p>
-        </div>
-        <ul>
-          <li><img src="/assets/img/now-showing/themes/cozy.webp" alt="" width="490" height="397" loading="lazy"><span class="who">Cozy</span></li>
-          <li><img src="/assets/img/now-showing/themes/spooky.webp" alt="" width="530" height="398" loading="lazy"><span class="who">Spooky</span></li>
-          <li><img src="/assets/img/now-showing/themes/pixelquest.webp" alt="" width="513" height="415" loading="lazy"><span class="who">Pixel Quest</span></li>
-          <li><img src="/assets/img/now-showing/themes/overdrive.webp" alt="" width="637" height="381" loading="lazy"><span class="who">Overdrive</span></li>
-          <li><img src="/assets/img/now-showing/themes/kawaii.webp" alt="" width="535" height="400" loading="lazy"><span class="who">Kawaii</span></li>
-          <li><img src="/assets/img/now-showing/themes/tavern.webp" alt="" width="476" height="397" loading="lazy"><span class="who">Tavern</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="games">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Built for streamers</p>
-        <h2>Give your stream something only your channel has.</h2>
-        <p class="intro">For streamers whose regulars already have inside jokes, and want a game built around them.</p>
-      </div>
-      <div class="bento">
-        <article class="tile game big spot">
-          <img src="/assets/img/cat-cafe.webp" alt="A cozy cat cafe full of cats and visitors" width="1200" height="750" loading="lazy">
-          <div class="body"><span class="kind">lure · care · adopt</span><h3>Cat Cafe</h3><p>Viewers lure and care for wandering cats during the stream. At the end, the winner adopts one for keeps.</p></div>
         </article>
-        <article class="tile game mid spot">
-          <img src="/assets/img/duck-pond.webp" alt="A sunny pond with ducks swimming" width="1200" height="750" loading="lazy">
-          <div class="body"><span class="kind">!bread · 162 looks</span><h3>Duckie Pond</h3><p>Chat adopts ducks with <code>!bread</code>. Ducks stay between streams and nap while the channel is offline.</p></div>
-        </article>
-        <article class="tile game spot">
-          <img src="/assets/img/cookie-cafe.webp" alt="Twelve illustrated cookies" width="1200" height="750" loading="lazy">
-          <div class="body"><span class="kind">120 cookies · 4 rarities</span><h3>Cookie Cafe</h3><p>Chat bakes and collects cookies, kept forever in a CookieDex.</p></div>
-        </article>
-        <article class="tile game spot">
-          <img src="/assets/img/fox-den.webp" alt="Fox kits playing in a park" width="1200" height="750" loading="lazy">
-          <div class="body"><span class="kind">seasonal digs</span><h3>Fox Den</h3><p>Every chatter gets a fox kit that digs for seasonal finds.</p></div>
-        </article>
-        <article class="tile game spot">
-          <img src="/assets/img/wizards-grimoire.webp" alt="An on-stream book card titled The Bear Who Carried Shells" width="1200" height="750" loading="lazy">
-          <div class="body"><span class="kind">channel-point redeem</span><h3>Wizard's Grimoire</h3><p>A redeem opens a book on stream with a real entry from history, science or words.</p></div>
-        </article>
-      </div>
-      <div class="tile form-tile rotting cg-ask" id="chat-game-request">
-        <h3>Want something for your channel?</h3>
-        <p class="intro">I build chat games, shoutout tools, overlays, redeems and Discord bots, one channel at a time, around the people who watch it. Tell me about your channel and what you have in mind.</p>
-        <form id="cg-form" novalidate data-access-key="{{ site.web3forms_access_key }}">
-          <label for="cg-email">Email
-            <input id="cg-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-          </label>
-          <label for="cg-channel">Twitch channel
-            <input id="cg-channel" name="channel" type="text" required placeholder="Your channel name or twitch.tv link">
-          </label>
-          <label for="cg-idea">What do you have in mind? <span class="opt">optional</span>
-            <textarea id="cg-idea" name="idea" placeholder="Not sure yet is fine."></textarea>
-          </label>
-          {% include honeypot.html %}
-          <div class="form-foot">
-            <button class="pill" type="submit" id="cg-send">Send request</button>
-            <small>These games' code and most of their art are made with AI. <a href="/made-with-ai/">How it's made →</a> Your email is only used to answer this request.</small>
+        <article class="tile row-card rotting">
+          <img class="thumb" src="/assets/img/cat-cafe.webp" alt="A cozy cat cafe full of cats and visitors" width="1200" height="750">
+          <div>
+            <h3>Chat games</h3>
+            <p class="what">A game built around your regulars and their inside jokes, one channel at a time.</p>
+            <ul class="badges"><li>Twitch</li><li>Made for one channel</li></ul>
+            <div class="actions"><a class="more" href="/chat-games/">See the games</a><a class="more" href="/chat-games/#chat-game-request">Ask for a game</a></div>
           </div>
-        </form>
-        <div class="result ok" id="cg-ok" hidden role="status"><b>Request received</b>I'll write back to <span id="cg-addr"></span>.</div>
-        <div class="result bad" id="cg-bad" hidden role="alert"><b>Request didn't send</b><span id="cg-bad-msg"></span></div>
+        </article>
       </div>
     </div>
   </section>
@@ -218,7 +79,7 @@ dorf_description: "A dark-fantasy hero battler for Android. Summon heroes, build
         <p class="eyebrow">News</p>
         <h2>From the workshop</h2>
       </div>
-      {% include news-log.html limit=3 %}
+      {% include latest-news.html %}
       <div class="log-foot"><a href="/news/">All news →</a><a href="/feed.xml">RSS feed</a></div>
     </div>
   </section>

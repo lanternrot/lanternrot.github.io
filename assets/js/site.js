@@ -15,6 +15,18 @@ function initNav() {
   addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
 }
 
+// The phone menu is a <details>, which opens and closes without script. Escape closes it and
+// puts focus back on the Menu button.
+function initMenu() {
+  const menu = document.querySelector(".nav .menu-phone");
+  if (!menu) return;
+  addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !menu.open) return;
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  });
+}
+
 // ROT glitch: a full one on hover and shortly after load, and a short twitch on its own
 // every 6-14 seconds so the logo stays a little alive.
 function initWordmark() {
@@ -78,6 +90,7 @@ function wireRequestForm({ formId, prefix, label, submit, answers }) {
   const badMessage = document.getElementById(`${prefix}-bad-msg`);
   const send = document.getElementById(`${prefix}-send`);
   const fields = form.elements;
+  const sendLabel = send.textContent;
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
@@ -96,7 +109,7 @@ function wireRequestForm({ formId, prefix, label, submit, answers }) {
       });
     } finally {
       send.disabled = false;
-      send.textContent = "Send request";
+      send.textContent = sendLabel;
     }
     if (result.ok) {
       document.getElementById(`${prefix}-addr`).textContent = fields.email.value;
@@ -116,12 +129,7 @@ function initBetaForm() {
     prefix: "b",
     label: "Beta request",
     submit: submitBeta,
-    answers: fields => ({
-      phone: fields.phone.value,
-      where: fields.where.value,
-      news: fields.news.checked,
-      now: new Date()
-    })
+    answers: fields => ({ phone: fields.phone.value })
   });
 }
 
@@ -252,6 +260,7 @@ function initBattleClip() {
 }
 
 initNav();
+initMenu();
 initWordmark();
 initLantern();
 initSpotlight();

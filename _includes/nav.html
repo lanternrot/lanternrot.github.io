@@ -1,12 +1,21 @@
 <header class="nav" id="top">
   <div class="wrap">
     <a class="home" href="{% if page.url == '/' %}#top{% else %}/{% endif %}"><img src="/assets/img/icon.svg" alt="" width="30" height="30"><span>LANTERN <b>ROT</b></span></a>
-    <nav class="links" aria-label="Sections">
-      <a href="/#dorf">Dorf</a>
-      <a href="/#now-showing" class="hide-sm">Stream Tools</a>
-      <a href="/#games" class="hide-sm">Chat games</a>
-      <a href="/#news">News</a>
+    <nav class="links" aria-label="Lantern Rot">
+      {%- comment -%}
+      The same menu twice, one showing at a time. On a computer it is plain links. On a phone it sits behind the Menu button,
+      a <details> that opens and closes without scripts (site.js adds Escape). The list isn't inside a <details> on a computer,
+      so browsers that keep a closed <details> hidden still show it.
+      {%- endcomment %}
+      <div class="menu-list menu-desktop">
+        {% include menu-list.html %}
+      </div>
+      <details class="menu-phone">
+        <summary>Menu</summary>
+        <div class="menu-list">
+          {% include menu-list.html %}
+        </div>
+      </details>
     </nav>
-    <a class="pill" href="/#beta">Join the beta</a>
   </div>
 </header>

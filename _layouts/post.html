@@ -1,6 +1,18 @@
 ---
 layout: default
 ---
+{%- comment -%}
+Every post names one project from _data/projects.yml. When it doesn't, this asks for an include named after the post,
+which doesn't exist, and the build stops saying so ("Could not locate the included file 'The_post_Untitled_names_...'").
+GitHub Pages runs Jekyll 3.9 in safe mode with no plugins of our own, and a missing include is an error it can't swallow.
+{%- endcomment -%}
+{%- assign project_named = page.project | default: "none" %}
+{%- assign known_project = site.data.projects | where: "name", project_named | first %}
+{%- unless known_project %}
+{%- assign named = project_named | replace: " ", "_" %}
+{%- assign called = page.title | replace: " ", "_" %}
+{% include The_post_{{ called }}_names_the_project_{{ named }}_which_is_not_in__data_projects.yml %}
+{%- endunless %}
 <main>
   <article class="post">
     <div class="wrap">
@@ -20,9 +32,18 @@ layout: default
       <header class="post-head">
         <div class="post-meta">
           <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y-%m-%d" }}</time>
-          <span class="k{% if page.kind == 'Studio' %} studio{% endif %}">{{ page.kind }}</span>
+          <span class="k{% if page.project == 'Studio' %} studio{% endif %}">{{ page.project }}</span>
         </div>
         <h1>{{ page.title | escape }}</h1>
+        {%- if page.project == 'Dorf' %}
+        <div class="dorf-box tile">
+          <p><b>Dorf</b> is a free dark-fantasy hero battler for Android. Nothing to buy, ever.</p>
+          {%- if page.summary %}
+          <p class="dorf-box-summary">{{ page.summary | escape }}</p>
+          {%- endif %}
+          <p class="dorf-box-links"><a href="/dorf/">What it is</a> <a href="/dorf/#beta">Request a spot</a></p>
+        </div>
+        {%- endif %}
       </header>
       <div class="prose{% if page.image %} rich{% endif %}">
         {{ content }}

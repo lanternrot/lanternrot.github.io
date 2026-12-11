@@ -1,8 +1,8 @@
 {%- comment -%}
   Site-wide JSON-LD: the studio (Organization) and the site (WebSite) on every
-  page, plus Dorf (VideoGame) on the homepage only, where its copy lives.
+  page, plus Dorf (VideoGame) on the Dorf page only, where its copy lives.
   Entities point at each other by @id. Facts come from _config.yml, _data/profiles.yml
-  and the Dorf description in index.html front matter; keep them in step with those.
+  and the Dorf description in _config.yml; keep them in step with those.
 {%- endcomment -%}
 {%- assign org_id = site.url | append: "/#organization" -%}
 {%- assign profile_urls = site.data.profiles | map: "url" -%}
@@ -26,15 +26,15 @@
       "url": {{ site.url | jsonify }},
       "publisher": { "@id": {{ org_id | jsonify }} }
     }
-    {%- if page.url == "/" -%}
+    {%- if page.url == "/dorf/" -%}
     ,
     {
       "@type": "VideoGame",
-      "@id": {{ site.url | append: "/#dorf" | jsonify }},
+      "@id": {{ site.url | append: "/dorf/" | jsonify }},
       "name": "Dorf",
       "alternateName": "Domains of Relentless Fighting",
-      "description": {{ page.dorf_description | jsonify }},
-      "url": {{ site.url | append: "/#dorf" | jsonify }},
+      "description": {{ site.dorf_description | jsonify }},
+      "url": {{ site.url | append: "/dorf/" | jsonify }},
       "image": {{ "/assets/img/dorf-logo.webp" | absolute_url | jsonify }},
       "applicationCategory": "Game",
       "operatingSystem": "Android",

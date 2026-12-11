@@ -1,6 +1,6 @@
 ---
 title: "Lantern Rot opens its doors"
-kind: Studio
+project: Studio
 summary: "lanternrot.com goes live with Dorf and five Twitch chat games."
 ---
 lanternrot.com is live. Lantern Rot is an independent game and software studio, and for now the site holds two things.

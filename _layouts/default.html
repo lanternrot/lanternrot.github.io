@@ -35,7 +35,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@600;700;800&family=Lexend:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap">
+  {%- if page.display_font %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ page.display_font | replace: ' ', '+' }}:wght@{{ page.display_weight }}&display=swap">
+  {%- endif %}
   <link rel="stylesheet" href="/assets/css/site.css">
+  {%- if page.url == "/" %}
+  {% include old-links.html %}
+  {%- endif %}
 </head>
 <body>
 {% include nav.html %}

@@ -1,0 +1,12 @@
+# The menu, in order: groups of links, a group's label showing beside it on a computer.
+# _includes/menu-list.html draws it twice (a computer's list and the phone's Menu), so the items live only here.
+- label: Games
+  items:
+    - { name: Bar the Door, href: /bar-the-door/ }
+    - { name: Dorf, href: /dorf/ }
+- label: For streamers
+  items:
+    - { name: Now Showing, href: /now-showing/ }
+    - { name: Chat games, href: /chat-games/ }
+- items:
+    - { name: News, href: /news/ }

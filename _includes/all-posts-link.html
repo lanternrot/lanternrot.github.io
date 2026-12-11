@@ -1,0 +1,8 @@
+{%- comment -%}
+A project page's link to its own posts, when it has some. Pass project="Dorf" (a name from _data/projects.yml).
+{%- endcomment -%}
+{%- assign count = site.posts | where: "project", include.project | size -%}
+{%- if count > 0 -%}
+{%- assign entry = site.data.projects | where: "name", include.project | first -%}
+<a href="/news/{{ entry.slug }}/">All {{ count }} {{ include.project }} posts →</a>
+{%- endif -%}

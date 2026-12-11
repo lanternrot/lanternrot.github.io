@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{%- comment -%}
+The News page and one page per project (news/<slug>/), which differ only in the project they name in front matter.
+Choosing a project is a link to its page, so it works without scripts.
+{%- endcomment -%}
+{%- assign shown = site.posts %}
+{%- if page.project %}{% assign shown = site.posts | where: "project", page.project %}{% endif %}
+<main>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">News</p>
+        <h1>From the workshop</h1>
+        <p class="intro">Releases and news from every Lantern Rot project, newest first.</p>
+      </div>
+      {% include news-choices.html %}
+      {% include news-log.html art=true posts=shown %}
+      <div class="log-foot"><a href="/">← Home</a><a href="/feed.xml">RSS feed</a></div>
+    </div>
+  </section>
+</main>
