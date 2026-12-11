@@ -97,6 +97,14 @@ function scenario(browser) {
       assert.ok((await dorfBox().innerText()).replace(/\s+/g, " ").includes(text));
     },
 
+    async expectThePostsDorfBoxHasNoSummary() {
+      assert.equal(await dorfBox().locator(".dorf-box-summary").count(), 0);
+    },
+
+    async expectThePostHasNoDorfBox() {
+      assert.equal(await dorfBox().count(), 0);
+    },
+
     async expectWhatItIsOpensTheDorfPage() {
       await followFromTheDorfBox("What it is", "/dorf/", "");
     },
