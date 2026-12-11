@@ -15,6 +15,18 @@ function initNav() {
   addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
 }
 
+// The phone menu is a <details>, which opens and closes without script. Escape closes it and
+// puts focus back on the Menu button.
+function initMenu() {
+  const menu = document.querySelector(".nav .menu");
+  if (!menu) return;
+  addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !menu.open) return;
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  });
+}
+
 // ROT glitch: a full one on hover and shortly after load, and a short twitch on its own
 // every 6-14 seconds so the logo stays a little alive.
 function initWordmark() {
@@ -248,6 +260,7 @@ function initBattleClip() {
 }
 
 initNav();
+initMenu();
 initWordmark();
 initLantern();
 initSpotlight();

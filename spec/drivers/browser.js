@@ -15,7 +15,7 @@ export function launchBrowser() {
  */
 export async function openPage(browser, origin, world, url) {
   // Reduced motion: a visitor who asked for it gets a link's scroll in one jump, so there is no animation to wait out.
-  const context = await browser.newContext({ javaScriptEnabled: world.scripts, reducedMotion: "reduce" });
+  const context = await browser.newContext({ javaScriptEnabled: world.scripts, reducedMotion: "reduce", viewport: world.viewport });
   context.setDefaultTimeout(5000);
   const page = await context.newPage();
   const warnings = [];

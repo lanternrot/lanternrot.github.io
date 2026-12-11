@@ -45,6 +45,8 @@ h3 { margin: 0; font: 600 1.08rem/1.3 var(--body); }
 .nav .home span { font: 700 0.78rem/1 var(--display); letter-spacing: 0.08em; }
 .nav .home span b { color: var(--mint); font-weight: 700; }
 .nav .links { display: flex; align-items: center; gap: 22px; }
+.nav .menu-list { display: flex; align-items: center; gap: 22px; }
+.nav .menu > summary { display: none; }
 .nav .grp { display: flex; align-items: center; gap: 18px; }
 .nav .lbl { font: 500 .62rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .nav .sep { width: 1px; height: 20px; background: var(--line); }
@@ -579,9 +581,23 @@ footer .small { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(-
 @media (max-width: 760px) {
   .nav .home span { display: none; }
 }
+/* On a computer the menu's list is always showing, though its <details> is closed. */
+@media (min-width: 621px) {
+  .nav .menu::details-content { content-visibility: visible; }
+}
 @media (max-width: 620px) {
-  .nav .links a.hide-sm { display: none; }
   .nav .wrap, .nav .links, .nav .grp { gap: 16px; }
+  .nav .menu > summary {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; cursor: pointer; list-style: none;
+    border: 1px solid var(--line); color: var(--text); font: 500 .8rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  }
+  .nav .menu > summary::-webkit-details-marker { display: none; }
+  .nav .menu[open] > summary { border-color: var(--mint); }
+  .nav .menu-list {
+    position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: flex-start; gap: 0;
+    padding: 8px 16px 16px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .nav .grp { flex-direction: column; align-items: flex-start; gap: 0; }
   .bento { grid-template-columns: 1fr; }
   .row-card { grid-template-columns: 1fr; }
   .row-card .thumb { width: 100%; height: 140px; }

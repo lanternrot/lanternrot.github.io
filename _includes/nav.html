@@ -2,19 +2,25 @@
   <div class="wrap">
     <a class="home" href="{% if page.url == '/' %}#top{% else %}/{% endif %}"><img src="/assets/img/icon.svg" alt="" width="30" height="30"><span>LANTERN <b>ROT</b></span></a>
     <nav class="links" aria-label="Lantern Rot">
-      <div class="grp">
-        <span class="lbl">Games</span>
-        <a href="/bar-the-door/" class="hide-sm">Bar the Door</a>
-        <a href="/dorf/">Dorf</a>
-      </div>
-      <span class="sep" aria-hidden="true"></span>
-      <div class="grp">
-        <span class="lbl">For streamers</span>
-        <a href="/now-showing/" class="hide-sm">Now Showing</a>
-        <a href="/chat-games/" class="hide-sm">Chat games</a>
-      </div>
-      <span class="sep" aria-hidden="true"></span>
-      <a href="/news/">News</a>
+      {%- comment -%} On a phone the list sits behind the Menu button. A <details> opens and closes without scripts; site.js adds Escape. {%- endcomment %}
+      <details class="menu">
+        <summary>Menu</summary>
+        <div class="menu-list">
+          <div class="grp">
+            <span class="lbl">Games</span>
+            {% include nav-link.html href="/bar-the-door/" label="Bar the Door" %}
+            {% include nav-link.html href="/dorf/" label="Dorf" %}
+          </div>
+          <span class="sep" aria-hidden="true"></span>
+          <div class="grp">
+            <span class="lbl">For streamers</span>
+            {% include nav-link.html href="/now-showing/" label="Now Showing" %}
+            {% include nav-link.html href="/chat-games/" label="Chat games" %}
+          </div>
+          <span class="sep" aria-hidden="true"></span>
+          {% include nav-link.html href="/news/" label="News" %}
+        </div>
+      </details>
     </nav>
   </div>
 </header>

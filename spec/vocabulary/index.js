@@ -3,6 +3,19 @@ import test, { after, before } from "node:test";
 import { OTHER_SITE, launchBrowser, openPage } from "../drivers/browser.js";
 import { buildSite, serve } from "../drivers/site.js";
 
+/** The pages the examples name, and where they are. */
+const PAGES = {
+  "the home page": "/",
+  "the Bar the Door page": "/bar-the-door/",
+  "the Dorf page": "/dorf/",
+  "the Now Showing page": "/now-showing/",
+  "the Chat games page": "/chat-games/",
+  "the News page": "/news/",
+};
+
+/** A computer's window, and a phone's. Without either, the browser's own default window. */
+const WINDOWS = { computer: { width: 1280, height: 800 }, phone: { width: 390, height: 844 } };
+
 const MONTHS = { Nov: "11", Dec: "12" };
 
 function slugOf(title) {
@@ -62,6 +75,10 @@ function scenario(browser) {
   const requestForm = () => visit.page.locator("#beta-form, #cg-form");
   const requestSaid = () => visit.page.locator(".result.ok");
   const requestFailed = () => visit.page.locator(".result.bad");
+  const menu = () => visit.page.getByRole("navigation", { name: "Lantern Rot" });
+  const menuList = () => menu().locator(".menu-list");
+  const menuButton = () => menu().locator("summary");
+  const markedInTheMenu = () => menu().locator('[aria-current="page"]').allInnerTexts().then(names => names.map(oneLine));
   const newsChoices = () => visit.page.locator('nav[aria-label="News by project"] a');
 
   const serveTheSite = async () => { site = await serve(buildSite(posts)); };
@@ -69,8 +86,8 @@ function scenario(browser) {
     await serveTheSite();
     visit = await openPage(browser, site.origin, world, site.origin + path);
   }
-  const openTheDorfPage = () => open("/dorf/");
-  const openTheNewsPage = () => open("/news/");
+  const openTheDorfPage = () => open(PAGES["the Dorf page"]);
+  const openTheNewsPage = () => open(PAGES["the News page"]);
 
   /** The page has stopped moving: loaded, and any redirect that was coming has come. */
   const settled = () => visit.page.waitForLoadState("networkidle");
@@ -94,6 +111,16 @@ function scenario(browser) {
     await form.getByRole("button", { name: sendLabel }).click();
     // The button is disabled while a request is out, so enabled again means the form has settled.
     await visit.page.waitForFunction(() => ![...document.querySelectorAll("form button[type=submit]")].some(button => button.disabled));
+  }
+
+  /** A keyboard visitor tabs to the Menu button and presses Enter; anyone else clicks it. */
+  async function pressTheMenuButton() {
+    if (!world.keyboardOnly) return menuButton().click();
+    for (let tabs = 0; tabs < 20; tabs++) {
+      if (await menuButton().evaluate(button => button === document.activeElement)) break;
+      await visit.page.keyboard.press("Tab");
+    }
+    await visit.page.keyboard.press("Enter");
   }
 
   const checkNothingWasSent = () => assert.equal(visit.requests.length, 0);
@@ -156,11 +183,45 @@ function scenario(browser) {
       await settled();
     },
     theyGoBack: () => visit.page.goBack(),
-    aVisitorOpensTheHomePage: () => open("/"),
+    aVisitorOpensTheHomePage: () => open(PAGES["the home page"]),
     aVisitorOpensTheNewsPage: openTheNewsPage,
     aVisitorIsOnTheNewsPage: openTheNewsPage,
-    aVisitorIsOnTheChatGamesPage: () => open("/chat-games/"),
-    aVisitorOpensTheBarTheDoorPage: () => open("/bar-the-door/"),
+    aVisitorIsOnTheChatGamesPage: () => open(PAGES["the Chat games page"]),
+    aVisitorOpensTheBarTheDoorPage: () => open(PAGES["the Bar the Door page"]),
+    aVisitorIsOn: page => open(PAGES[page]),
+    theVisitorIsOnAComputer: () => { world.viewport = WINDOWS.computer; },
+    theVisitorIsOnAPhone: () => { world.viewport = WINDOWS.phone; },
+    theVisitorUsesOnlyTheKeyboard: () => { world.keyboardOnly = true; },
+    async theyChooseInTheMenu(item) {
+      await menu().getByRole("link", { name: item, exact: true }).click();
+      await settled();
+    },
+    async expectTheyAreOn(page) {
+      await settled();
+      assert.equal(whereTheyAre().path, PAGES[page]);
+    },
+    async expectTheMenuMarks(item) {
+      assert.deepEqual(await markedInTheMenu(), [item]);
+    },
+    async expectTheMenuMarksNothing() {
+      assert.deepEqual(await markedInTheMenu(), []);
+    },
+    async expectItMarksNothingElse() {
+      assert.equal((await markedInTheMenu()).length, 1);
+    },
+    theyOpenTheMenu: pressTheMenuButton,
+    theyPressTheMenuButton: pressTheMenuButton,
+    theyPressEscape: () => visit.page.keyboard.press("Escape"),
+    async expectTheMenuLists(items) {
+      const lines = (await menuList().innerText()).split("\n").map(line => line.trim()).filter(Boolean);
+      assert.deepEqual(lines, items);
+    },
+    async expectTheMenuListIsHidden() {
+      assert.equal(await menuList().isVisible(), false, "the menu's list is showing");
+    },
+    async expectTheyAreOnTheMenuButton() {
+      assert.ok(await menuButton().evaluate(button => button === document.activeElement), "focus isn't on the Menu button");
+    },
     noBarTheDoorPosts: () => assert.ok(!posts.some(post => post.project === "Bar the Door")),
     async theyChoose(choice) {
       await visit.page.getByRole("navigation", { name: "News by project" }).getByRole("link", { name: choice, exact: true }).click();
