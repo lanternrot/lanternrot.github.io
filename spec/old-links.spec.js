@@ -51,3 +51,23 @@ example("L1.4 An old link to the beta, with scripts off", async s => {
   await s.expectTheyAreOnTheHomePageAtItsDorfPart();
   await s.expectTheHomePagesDorfPartLinksToTheDorfPagesBetaRequest();
 });
+
+// L1.5 Other links to the home page stay put
+//   Given a visitor has a link to lanternrot.com/#news
+//   When they open it
+//   Then they're on the home page, at the news
+example("L1.5 Other links to the home page stay put", async s => {
+  s.aVisitorHasALinkTo("lanternrot.com/#news");
+  await s.theyOpenIt();
+  await s.expectTheyAreOnTheHomePageAtTheNews();
+});
+
+// L1.6 The home page on its own stays put
+//   Given a visitor has a link to lanternrot.com
+//   When they open it
+//   Then they're on the home page
+example("L1.6 The home page on its own stays put", async s => {
+  s.aVisitorHasALinkTo("lanternrot.com");
+  await s.theyOpenIt();
+  await s.expectTheyAreOnTheHomePage();
+});

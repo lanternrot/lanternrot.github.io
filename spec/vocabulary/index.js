@@ -55,16 +55,17 @@ function scenario(browser) {
   }
   const openTheDorfPage = () => open("/dorf/");
 
-  /** The page has stopped moving: loaded, and any redirect or scroll that was coming has come. */
+  /** The page has stopped moving: loaded, and any redirect that was coming has come. */
   const settled = () => visit.page.waitForLoadState("networkidle");
   const whereTheyAre = () => {
     const { pathname, hash } = new URL(visit.page.url());
     return { path: pathname, hash };
   };
-  /** True when the part of the page named by `selector` is what the top of the window shows. */
+  /** True when the part of the page named by `selector` is what the top of the window shows, or as near as the end of the page lets it be. */
   const isAtTheTopOfTheWindow = selector => visit.page.locator(selector).evaluate(part => {
     const { top, bottom } = part.getBoundingClientRect();
-    return top <= 100 && bottom > 100;
+    const atTheEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    return (top <= 100 && bottom > 100) || (atTheEnd && top >= 0 && top < innerHeight);
   });
 
   async function checkTheyAreOnTheDorfPageAtItsTop() {
@@ -108,6 +109,17 @@ function scenario(browser) {
       await settled();
       assert.equal(whereTheyAre().path, "/");
       assert.ok(await isAtTheTopOfTheWindow("#dorf"), "the home page's Dorf part isn't what the window shows");
+    },
+
+    async expectTheyAreOnTheHomePageAtTheNews() {
+      await settled();
+      assert.equal(whereTheyAre().path, "/");
+      assert.ok(await isAtTheTopOfTheWindow("#news"), "the news isn't what the window shows");
+    },
+
+    async expectTheyAreOnTheHomePage() {
+      await settled();
+      assert.deepEqual(whereTheyAre(), { path: "/", hash: "" });
     },
 
     async expectTheHomePagesDorfPartLinksToTheDorfPage() {

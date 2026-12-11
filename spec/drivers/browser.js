@@ -13,7 +13,8 @@ export function launchBrowser() {
  * and the form service (`world.formService`: "takes" requests, recording them in `requests`, or "silent").
  */
 export async function openPage(browser, origin, world, path) {
-  const context = await browser.newContext({ javaScriptEnabled: world.scripts });
+  // Reduced motion: a visitor who asked for it gets a link's scroll in one jump, so there is no animation to wait out.
+  const context = await browser.newContext({ javaScriptEnabled: world.scripts, reducedMotion: "reduce" });
   context.setDefaultTimeout(5000);
   const page = await context.newPage();
   const warnings = [];
