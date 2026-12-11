@@ -254,6 +254,9 @@ code { font: 400 .86em var(--mono); color: var(--amber); }
 .log .t { display: block; font: 600 1.08rem/1.35 var(--body); }
 .log .s { display: block; margin-top: 4px; color: var(--muted); font-size: .94rem; }
 .log .go { color: var(--muted); font-family: var(--mono); }
+.log.with-art a { grid-template-columns: 120px 90px 1fr 200px; align-items: start; }
+.log .banner { grid-column: 4; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); }
+.log.with-art .go { display: none; }
 .log-foot { display: flex; gap: 0 22px; margin-top: 20px; font: 400 .8rem/1 var(--mono); }
 .log-foot a { display: inline-flex; align-items: center; min-height: 44px; }
 
@@ -569,6 +572,8 @@ footer .small { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(-
   .log a { grid-template-columns: 1fr auto; gap: 4px 12px; }
   .log time { grid-column: 1; } .log .k { grid-column: 2; justify-self: end; }
   .log .body { grid-column: 1 / -1; } .log .go { display: none; }
+  .log .banner, .log.with-art a .banner { grid-column: 1 / -1; }
+  .log.with-art a { grid-template-columns: 1fr auto; }
 }
 @media (max-width: 880px) {
   .nav .lbl, .nav .sep { display: none; }
