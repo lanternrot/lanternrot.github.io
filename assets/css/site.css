@@ -135,7 +135,7 @@ section { padding-block: 88px; border-bottom: 1px solid var(--line); }
 .new { padding: 5px 6px; background: var(--mint); color: #1A1306; font: 500 .6rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .what { margin: 0; color: var(--muted); font-size: .95rem; }
 .shelf .actions { margin-top: 10px; gap: 4px 16px; }
-.pill.soon { cursor: default; }
+.actions .soon { margin: 0; font: 600 .95rem/1.3 var(--body); color: var(--p-accent, var(--amber)); }
 .row-card { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px; }
 .row-card .thumb { width: 132px; height: 92px; object-fit: cover; object-position: center 30%; border: 1px solid var(--line); }
 
