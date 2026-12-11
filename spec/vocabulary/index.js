@@ -9,13 +9,17 @@ function slugOf(title) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-function aPost({ title, kind, version, published }) {
+/** A post as Jekyll will find it. Without a `summary` it has none; `published` defaults to a day of its own. */
+function aPost({ title, kind, version, published = "Dec 1", summary }) {
   const [month, day] = published.split(" ");
-  const date = `2025-${MONTHS[month]}-${day.padStart(2, "0")}`;
+  const [year, monthNumber, dayNumber] = ["2025", MONTHS[month], day.padStart(2, "0")];
+  const date = `${year}-${monthNumber}-${dayNumber}`;
   const lines = [`title: ${JSON.stringify(title)}`, `kind: ${kind}`];
   if (version) lines.push(`version: ${version}`);
-  lines.push(`summary: ${JSON.stringify(title)}`, `date: ${date} 12:00:00 -0500`);
-  return { title, file: `${date}-${slugOf(title)}.md`, text: `---\n${lines.join("\n")}\n---\n${title}\n` };
+  if (summary) lines.push(`summary: ${JSON.stringify(summary)}`);
+  lines.push(`date: ${date} 12:00:00 -0500`);
+  const slug = slugOf(title);
+  return { title, url: `/news/${year}/${monthNumber}/${dayNumber}/${slug}/`, file: `${date}-${slug}.md`, text: `---\n${lines.join("\n")}\n---\n${title}\n` };
 }
 
 let browser;
@@ -48,6 +52,15 @@ function scenario(browser) {
     site = await serve(buildSite(posts));
     visit = await openPage(browser, site.origin, world, path);
   }
+  const dorfBox = () => visit.page.locator(".dorf-box");
+
+  /** Follows a link in the Dorf box, checks where it lands, and comes back for the next. */
+  async function followFromTheDorfBox(name, path, hash) {
+    await dorfBox().getByRole("link", { name }).click();
+    const landed = new URL(visit.page.url());
+    assert.deepEqual([landed.pathname, landed.hash], [path, hash]);
+    await visit.page.goBack();
+  }
   const openTheDorfPage = () => open("/dorf/");
 
   return {
@@ -74,6 +87,22 @@ function scenario(browser) {
 
     async expectTheDorfPagesVersionNoteReads(text) {
       assert.equal((await versionNote().innerText()).replace(/\s+/g, " ").trim(), text);
+    },
+
+    async aVisitorOpensThePost(title) {
+      await open(posts.find(post => post.title === title).url);
+    },
+
+    async expectThePostsDorfBoxSays(text) {
+      assert.ok((await dorfBox().innerText()).replace(/\s+/g, " ").includes(text));
+    },
+
+    async expectWhatItIsOpensTheDorfPage() {
+      await followFromTheDorfBox("What it is", "/dorf/", "");
+    },
+
+    async expectRequestASpotOpensTheDorfPageAtItsBetaRequest() {
+      await followFromTheDorfBox("Request a spot", "/dorf/", "#beta");
     },
 
     async expectTheBetaRequestAsksOnlyFor(asks) {

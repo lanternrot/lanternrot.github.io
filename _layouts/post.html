@@ -23,6 +23,15 @@ layout: default
           <span class="k{% if page.kind == 'Studio' %} studio{% endif %}">{{ page.kind }}</span>
         </div>
         <h1>{{ page.title | escape }}</h1>
+        {%- if page.kind == 'Dorf' %}
+        <div class="dorf-box tile">
+          <p><b>Dorf</b> is a free dark-fantasy hero battler for Android. Nothing to buy, ever.</p>
+          {%- if page.summary %}
+          <p class="dorf-box-summary">{{ page.summary | escape }}</p>
+          {%- endif %}
+          <p class="dorf-box-links"><a href="/dorf/">What it is</a> <a href="/dorf/#beta">Request a spot</a></p>
+        </div>
+        {%- endif %}
       </header>
       <div class="prose{% if page.image %} rich{% endif %}">
         {{ content }}
