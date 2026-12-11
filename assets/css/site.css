@@ -53,7 +53,7 @@ h3 { margin: 0; font: 600 1.08rem/1.3 var(--body); }
 .pill {
   display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
   background: var(--amber); color: #1A1306; text-decoration: none;
-  font: 600 0.86rem/1 var(--body); border: 0; cursor: pointer;
+  font: 600 0.86rem/1 var(--body); border: 0; cursor: pointer; min-height: 44px;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
 }
 .pill:hover { color: #1A1306; background: #FFC86E; }
@@ -139,13 +139,12 @@ section { padding-block: 88px; border-bottom: 1px solid var(--line); }
 .row-card { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px; }
 .row-card .thumb { width: 132px; height: 92px; object-fit: cover; object-position: center 30%; border: 1px solid var(--line); }
 
-/* Chips of facts, a "more" link, and 44px pills: shared by the shelves on the home page and the product pages. */
+/* Chips of facts and a "more" link: shared by the shelves on the home page and the product pages. */
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
 .badges li { padding: 7px 9px; border: 1px solid var(--p-line, var(--line)); font: 400 .7rem/1 var(--mono); }
 .shelf .badges { margin-top: 8px; }
 .more { display: inline-flex; align-items: center; min-height: 44px; font: 600 .9rem/1.2 var(--body); text-decoration: none; }
 .more::after { content: "\00a0\2192"; color: var(--amber); }
-.shelf .pill, .product-page .pill, .form-foot .pill { min-height: 44px; padding-inline: 18px; }
 
 /* ---------- lists and actions ---------- */
 .facts { margin: 18px 0 0; padding: 0; list-style: none; }
@@ -437,11 +436,7 @@ footer .small { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(-
 .dorf-page .facts li { border-top-color: var(--p-line); }
 .dorf-page .facts li::before { background: var(--p-accent); }
 .dorf-page .facts li b { color: var(--text); }
-.dorf-page .more { display: inline-flex; align-items: center; min-height: 44px; font: 600 .9rem/1.2 var(--body); text-decoration: none; }
-.dorf-page .more::after { content: "\00a0\2192"; color: var(--amber); }
 .dorf-page figcaption { margin-top: 10px; font: 400 .74rem/1.45 var(--mono); color: var(--muted); text-align: center; }
-.dorf-page .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
-.dorf-page .badges li { padding: 6px 10px; border: 1px solid var(--p-line); background: var(--bg-deep); font: 400 .72rem/1.3 var(--mono); }
 .dorf-page .note { margin: 14px 0 0; font: 400 .74rem/1.5 var(--mono); color: var(--muted); }
 
 .dorf-hero { position: relative; overflow: hidden; }
