@@ -35,9 +35,14 @@ what the site says.
 
 - `hero-box.spec.js`: the hero box points at the newest news (Story N).
 - `dorf-note.spec.js`: Dorf's version, now on the Dorf page (Story D).
-- `old-links.spec.js`: old links to Dorf and the beta land on the Dorf page (Story L).
+- `old-links.spec.js`: old links to Dorf and the beta land on the Dorf page, and the others stay on the home page (Story L).
 - `beta-request.spec.js`: the beta request asks for an email and an Android phone (Story B).
 - `dorf-box.spec.js`: the Dorf box on Dorf posts (Story W).
+- `post-project.spec.js`: every post names its project, or the build stops (Story P).
+- `menu.spec.js`: the menu leads to, and marks, the page you're on, and on a phone sits behind a Menu button (Story M).
+- `latest-news.spec.js`: the home page's latest news, one post from each of the three most recent projects (Story H).
+- `news-by-project.spec.js`: the News page's choices by project, and the links to them (Story F).
+- `chat-game-request.spec.js`: the chat game request on the Chat games page (Story C).
 - `vocabulary/`: the domain actions the examples are written in.
 - `drivers/`: how the vocabulary reaches the system. `site.js` builds and
   serves the real site, `browser.js` drives it in Chromium and fakes what we

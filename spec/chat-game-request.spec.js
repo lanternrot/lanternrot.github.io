@@ -9,7 +9,7 @@ import { example } from "./vocabulary/index.js";
 //   Then the chat game request asks only for an email, a Twitch channel and what they have in mind
 // approved 2026-12-11
 example("C1.1 What it asks", async s => {
-  await s.aVisitorIsOnTheChatGamesPage();
+  await s.aVisitorIsOn("the Chat games page");
   await s.expectTheChatGameRequestAsksOnlyFor(["email", "Twitch channel", "what they have in mind"]);
 });
 
@@ -21,7 +21,7 @@ example("C1.1 What it asks", async s => {
 //   And the page says Patrick will write back to mira@example.com
 // approved 2026-12-11
 example("C1.2 A request carries the email, the channel and the idea", async s => {
-  await s.aVisitorIsOnTheChatGamesPage();
+  await s.aVisitorIsOn("the Chat games page");
   s.theFormServiceTakesRequests();
   await s.theyAskForAChatGame({ email: "mira@example.com", channel: "mirastreams", idea: "a frog pond" });
   s.expectPatrickGetsAChatGameRequest({ from: "mira@example.com", forChannel: "mirastreams", saying: "a frog pond" });
@@ -35,7 +35,7 @@ example("C1.2 A request carries the email, the channel and the idea", async s =>
 //   Then Patrick gets a chat game request from mira@example.com for mirastreams
 // approved 2026-12-11
 example("C1.3 The idea is optional", async s => {
-  await s.aVisitorIsOnTheChatGamesPage();
+  await s.aVisitorIsOn("the Chat games page");
   s.theFormServiceTakesRequests();
   await s.theyAskForAChatGame({ email: "mira@example.com", channel: "mirastreams" });
   s.expectPatrickGetsAChatGameRequest({ from: "mira@example.com", forChannel: "mirastreams" });
@@ -48,7 +48,7 @@ example("C1.3 The idea is optional", async s => {
 //   And the form asks for the channel
 // approved 2026-12-11
 example("C1.4 No channel, nothing sent", async s => {
-  await s.aVisitorIsOnTheChatGamesPage();
+  await s.aVisitorIsOn("the Chat games page");
   await s.theyAskForAChatGame({ email: "mira@example.com" });
   s.expectPatrickGetsNoChatGameRequest();
   await s.expectTheFormAsksForThe("Twitch channel");
@@ -61,7 +61,7 @@ example("C1.4 No channel, nothing sent", async s => {
 //   And the form asks for the email
 // approved 2026-12-11
 example("C1.5 No email, nothing sent", async s => {
-  await s.aVisitorIsOnTheChatGamesPage();
+  await s.aVisitorIsOn("the Chat games page");
   await s.theyAskForAChatGame({ channel: "mirastreams" });
   s.expectPatrickGetsNoChatGameRequest();
   await s.expectTheFormAsksForThe("Email");
@@ -76,7 +76,7 @@ example("C1.5 No email, nothing sent", async s => {
 //   And the form still holds mira@example.com, "mirastreams" and "a frog pond"
 // approved 2026-12-11
 example("C1.6 The form service doesn't answer", async s => {
-  await s.aVisitorIsOnTheChatGamesPage();
+  await s.aVisitorIsOn("the Chat games page");
   s.theFormServiceDoesntAnswer();
   await s.theyAskForAChatGame({ email: "mira@example.com", channel: "mirastreams", idea: "a frog pond" });
   s.expectPatrickGetsNoChatGameRequest();

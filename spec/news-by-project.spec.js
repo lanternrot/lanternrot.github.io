@@ -19,7 +19,7 @@ example("F1.1 The choices and their counts", async s => {
   s.aDorfPost({ title: "Dorf 5.6.0: Coal Night", published: "Dec 4" });
   s.aChatGamesPost({ title: "The Fox Den opens", published: "Dec 2" });
   s.aStudioPost({ title: "Lantern Rot opens its doors", published: "Nov 1" });
-  await s.aVisitorOpensTheNewsPage();
+  await s.aVisitorIsOn("the News page");
   await s.expectTheNewsChoicesRead(["All 5", "Bar the Door 1", "Dorf 2", "Chat games 1", "Studio 1"]);
 });
 
@@ -35,7 +35,7 @@ example("F1.2 Choosing a project", async s => {
   s.aDorfPost({ title: "Dorf 5.7.0: Fellgarth", published: "Dec 8" });
   s.aDorfPost({ title: "Dorf 5.6.0: Coal Night", published: "Dec 4" });
   s.aStudioPost({ title: "Lantern Rot opens its doors", published: "Nov 1" });
-  await s.aVisitorIsOnTheNewsPage();
+  await s.aVisitorIsOn("the News page");
   await s.theyChoose("Dorf 2");
   await s.expectTheNewsPageLists(["Dorf 5.7.0: Fellgarth", "Dorf 5.6.0: Coal Night"]);
   await s.expectIsMarkedAsChosen("Dorf 2");
@@ -51,7 +51,7 @@ example("F1.2 Choosing a project", async s => {
 example("F1.3 Back to all", async s => {
   s.aDorfPost({ title: "Dorf 5.7.0: Fellgarth", published: "Dec 8" });
   s.aStudioPost({ title: "Lantern Rot opens its doors", published: "Nov 1" });
-  await s.aVisitorIsOnTheNewsPage();
+  await s.aVisitorIsOn("the News page");
   await s.theyChoose("Dorf 1");
   await s.theyChoose("All 2");
   await s.expectTheNewsPageLists(["Dorf 5.7.0: Fellgarth", "Lantern Rot opens its doors"]);
@@ -67,7 +67,7 @@ example("F1.3 Back to all", async s => {
 example("F1.4 From a project's page", async s => {
   s.aDorfPost({ title: "Dorf 5.7.0: Fellgarth", published: "Dec 8" });
   s.aStudioPost({ title: "Lantern Rot opens its doors", published: "Nov 1" });
-  await s.aVisitorIsOnTheDorfPage();
+  await s.aVisitorIsOn("the Dorf page");
   await s.theyFollowTheLinkToAllPostsOf("Dorf");
   await s.expectTheNewsPageLists(["Dorf 5.7.0: Fellgarth"]);
   await s.expectIsMarkedAsChosen("Dorf 1");
@@ -84,7 +84,7 @@ example("F1.5 Choosing a project with scripts off", async s => {
   s.aDorfPost({ title: "Dorf 5.7.0: Fellgarth", published: "Dec 8" });
   s.aStudioPost({ title: "Lantern Rot opens its doors", published: "Nov 1" });
   s.theVisitorRunsNoScripts();
-  await s.aVisitorIsOnTheNewsPage();
+  await s.aVisitorIsOn("the News page");
   await s.theyChoose("Dorf 1");
   await s.expectTheNewsPageLists(["Dorf 5.7.0: Fellgarth"]);
 });
@@ -99,7 +99,7 @@ example("F1.5 Choosing a project with scripts off", async s => {
 example("F1.6 A project with no posts yet", async s => {
   s.aDorfPost({ title: "Dorf 5.7.0: Fellgarth", published: "Dec 8" });
   s.noBarTheDoorPosts();
-  await s.aVisitorOpensTheBarTheDoorPage();
+  await s.aVisitorIsOn("the Bar the Door page");
   await s.expectItHasNoLinkToPostsOf("Bar the Door");
   await s.expectTheNewsPageHasNoChoiceFor("Bar the Door");
 });

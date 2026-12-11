@@ -20,7 +20,7 @@ for (const [item, page] of [
 ]) {
   example(`M1.1 The menu leads to each page: ${item}`, async s => {
     s.theVisitorIsOnAComputer();
-    await s.aVisitorIsOnTheNewsPage();
+    await s.aVisitorIsOn("the News page");
     await s.theyChooseInTheMenu(item);
     await s.expectTheyAreOn(page);
   });

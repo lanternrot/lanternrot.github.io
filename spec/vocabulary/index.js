@@ -87,7 +87,6 @@ function scenario(browser) {
     visit = await openPage(browser, site.origin, world, site.origin + path);
   }
   const openTheDorfPage = () => open(PAGES["the Dorf page"]);
-  const openTheNewsPage = () => open(PAGES["the News page"]);
 
   /** The page has stopped moving: loaded, and any redirect that was coming has come. */
   const settled = () => visit.page.waitForLoadState("networkidle");
@@ -184,10 +183,6 @@ function scenario(browser) {
     },
     theyGoBack: () => visit.page.goBack(),
     aVisitorOpensTheHomePage: () => open(PAGES["the home page"]),
-    aVisitorOpensTheNewsPage: openTheNewsPage,
-    aVisitorIsOnTheNewsPage: openTheNewsPage,
-    aVisitorIsOnTheChatGamesPage: () => open(PAGES["the Chat games page"]),
-    aVisitorOpensTheBarTheDoorPage: () => open(PAGES["the Bar the Door page"]),
     aVisitorIsOn: page => open(PAGES[page]),
     theVisitorIsOnAComputer: () => { world.viewport = WINDOWS.computer; },
     theVisitorIsOnAPhone: () => { world.viewport = WINDOWS.phone; },
@@ -285,7 +280,7 @@ function scenario(browser) {
     },
 
     async expectTheHeroBoxReads(text) {
-      assert.equal((await heroBox().innerText()).replace(/\s+/g, " ").trim().replace(/ →$/, ""), text);
+      assert.equal(oneLine(await heroBox().innerText()).replace(/ →$/, ""), text);
     },
 
     async expectTheNewsChoicesRead(choices) {
@@ -320,7 +315,7 @@ function scenario(browser) {
     },
 
     async expectTheDorfPagesVersionNoteReads(text) {
-      assert.equal((await versionNote().innerText()).replace(/\s+/g, " ").trim(), text);
+      assert.equal(oneLine(await versionNote().innerText()), text);
     },
 
     async aVisitorOpensThePost(title) {
