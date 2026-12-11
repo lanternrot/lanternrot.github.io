@@ -1,12 +1,20 @@
 <header class="nav" id="top">
   <div class="wrap">
     <a class="home" href="{% if page.url == '/' %}#top{% else %}/{% endif %}"><img src="/assets/img/icon.svg" alt="" width="30" height="30"><span>LANTERN <b>ROT</b></span></a>
-    <nav class="links" aria-label="Sections">
-      <a href="/dorf/">Dorf</a>
-      <a href="/#now-showing" class="hide-sm">Stream Tools</a>
-      <a href="/#games" class="hide-sm">Chat games</a>
-      <a href="/#news">News</a>
+    <nav class="links" aria-label="Lantern Rot">
+      <div class="grp">
+        <span class="lbl">Games</span>
+        <a href="/bar-the-door/" class="hide-sm">Bar the Door</a>
+        <a href="/dorf/">Dorf</a>
+      </div>
+      <span class="sep" aria-hidden="true"></span>
+      <div class="grp">
+        <span class="lbl">For streamers</span>
+        <a href="/now-showing/" class="hide-sm">Now Showing</a>
+        <a href="/chat-games/" class="hide-sm">Chat games</a>
+      </div>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="/news/">News</a>
     </nav>
-    <a class="pill" href="/dorf/#beta">Join the beta</a>
   </div>
 </header>

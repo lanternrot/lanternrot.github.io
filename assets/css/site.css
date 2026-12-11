@@ -44,8 +44,11 @@ h3 { margin: 0; font: 600 1.08rem/1.3 var(--body); }
 .nav .home img { width: 30px; height: 30px; }
 .nav .home span { font: 700 0.78rem/1 var(--display); letter-spacing: 0.08em; }
 .nav .home span b { color: var(--mint); font-weight: 700; }
-.nav .links { display: flex; gap: 22px; }
-.nav .links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+.nav .links { display: flex; align-items: center; gap: 22px; }
+.nav .grp { display: flex; align-items: center; gap: 18px; }
+.nav .lbl { font: 500 .62rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.nav .sep { width: 1px; height: 20px; background: var(--line); }
+.nav .links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; font-size: 0.92rem; }
 .nav .links a:hover { color: var(--text); }
 .pill {
   display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
@@ -538,13 +541,15 @@ footer .small { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(-
   .log time { grid-column: 1; } .log .k { grid-column: 2; justify-self: end; }
   .log .body { grid-column: 1 / -1; } .log .go { display: none; }
 }
+@media (max-width: 880px) {
+  .nav .lbl, .nav .sep { display: none; }
+}
 @media (max-width: 760px) {
   .nav .home span { display: none; }
 }
 @media (max-width: 620px) {
   .nav .links a.hide-sm { display: none; }
-  .nav .wrap { gap: 16px; }
-  .nav .links { gap: 16px; }
+  .nav .wrap, .nav .links, .nav .grp { gap: 16px; }
   .bento { grid-template-columns: 1fr; }
   .game.big { grid-column: span 1; }
   .track li { width: 120px; }
