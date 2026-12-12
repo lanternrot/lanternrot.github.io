@@ -1,4 +1,9 @@
 {
+  "/assets/img/bar-the-door/mari.webp": {
+    "width": 1200,
+    "height": 675,
+    "kind": "painted"
+  },
   "/assets/img/news/4.10.0/arm_severed.webp": {
     "width": 48,
     "height": 48,
@@ -1310,6 +1315,11 @@
   "/assets/img/news/now-showing/looks.webp": {
     "width": 1400,
     "height": 580,
+    "kind": "painted"
+  },
+  "/assets/img/now-showing/premiere.webp": {
+    "width": 806,
+    "height": 657,
     "kind": "painted"
   }
 }
