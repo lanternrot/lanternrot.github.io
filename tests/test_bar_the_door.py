@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ITCH = "https://example.itch.io/bar-the-door"
 PRICE = "Pay what you want, $6.99 suggested"
-DISCORD = "https://discord.gg/NxhQHGUPWp"
+DISCORD = "https://discord.gg/KeJKe2kZ7N"
 
 
 def build(extra_config=None):

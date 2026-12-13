@@ -114,7 +114,7 @@ class TestJsonLd(BuiltSite):
                 "Studio": [
                     ("/news/", "News"),
                     ("/made-with-ai/", "How it's made"),
-                    ("https://discord.gg/NxhQHGUPWp", "Discord"),
+                    ("https://discord.gg/KeJKe2kZ7N", "Discord"),
                 ],
             },
         )
