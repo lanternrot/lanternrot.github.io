@@ -34,4 +34,4 @@ It's free, it comes in 36 looks, and it takes one browser source in OBS. [See No
 - **[Chat games](/chat-games/)** shows the games built for particular streamers' channels, and how to ask for one of your own.
 - **[News](/news/)** can now be read one project at a time.
 
-If something on the new site looks off, tell us on [our Discord](https://discord.gg/NxhQHGUPWp).
+If something on the new site looks off, tell us on [our Discord](https://discord.gg/KeJKe2kZ7N).

@@ -54,4 +54,4 @@ That's it. It runs on its own while you're live. Every rule and command is on th
 
 ## Early days
 
-Now Showing is brand new, and it's starting with a small first audience. If something looks off, tell us on [our Discord](https://discord.gg/NxhQHGUPWp).
+Now Showing is brand new, and it's starting with a small first audience. If something looks off, tell us on [our Discord](https://discord.gg/KeJKe2kZ7N).
