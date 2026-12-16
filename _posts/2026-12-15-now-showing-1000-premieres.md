@@ -6,15 +6,15 @@ date: 2026-12-15 23:00:00 -0500
 ---
 This week, Now Showing rolled out its 1,000th premiere.
 
-It opened on November 30 for a small first audience. Since then, six streamers have put it on their channels, and their friends, raiders and regulars have walked into chat to a welcome and a card of their own more than a thousand times.
+It opened on November 30 for a small first audience. Since then, more streamers have put it on their channels, and their friends, raiders and regulars have walked into chat to a welcome and a card of their own more than a thousand times.
 
 ## Thank you
 
-We built Now Showing so that every friend who walks in gets something made just for them. Watching that happen a thousand times in two weeks is the best news it has had.
+We built Now Showing so that streamers could easily give every friend who walks in something made just for them. Watching that happen a thousand times in two weeks is exciting and humbling.
 
-To the six streamers who took a chance on it: thank you. You put something brand new in front of your community and trusted it to say the right thing to the people you care about most. That trust means a lot.
+To all the streamers who took a chance on it: thank you. You put something brand new in front of your community and trusted it to say the right thing to the people you care about most. That trust means a lot.
 
-To your chats: thank you for saying hi. Most premieres start there, with someone's first hello of the stream.
+To your chats: thank you for saying hi! Most premieres start there, with someone's first hello of the stream.
 
 To everyone typing `!so`: you handed out 278 premieres by hand. Thank you for keeping the lights on.
 
