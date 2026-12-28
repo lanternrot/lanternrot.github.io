@@ -1307,6 +1307,26 @@
     "height": 980,
     "kind": "painted"
   },
+  "/assets/img/news/5.8.0/banner.webp": {
+    "width": 1400,
+    "height": 760,
+    "kind": "painted"
+  },
+  "/assets/img/news/5.8.0/isidore.webp": {
+    "width": 720,
+    "height": 980,
+    "kind": "painted"
+  },
+  "/assets/img/news/5.8.0/loop_isidore.webp": {
+    "width": 160,
+    "height": 136,
+    "kind": "pixel"
+  },
+  "/assets/img/news/5.8.0/skill_page.webp": {
+    "width": 792,
+    "height": 1240,
+    "kind": "painted"
+  },
   "/assets/img/news/now-showing/banner.webp": {
     "width": 1400,
     "height": 700,
