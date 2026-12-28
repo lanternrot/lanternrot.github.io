@@ -1,0 +1,13 @@
+{
+  "version": "5.8.0",
+  "release": "51d50bf22",
+  "previous": "04f306481",
+  "budget_kb": 12000,
+  "_note": "Sources only. Art composed, never clean (Patrick, 2026-11-16): news_art.py checks these shipped, then 5.8.0-compose.py builds the post's pictures from them and removes the clean copies. The skill page picture is a screenshot of the 5.8.0 build, kept in tools/news/5.8.0-panel.png.",
+  "art": [
+    { "name": "src_isidore_tale", "src": "src/assets/heroes/tales/isidore_rest.avif", "kind": "painted", "expect": [842, 1600], "max_width": 842 },
+    { "name": "src_isidore_attack", "src": "src/assets/heroes/tales/attack/isidore_rest.avif", "kind": "painted", "expect": [1200, 1200], "max_width": 1200 },
+    { "name": "src_isidore_idle", "src": "src/assets/heroes/sprites/isidore_rest_idle.png", "kind": "painted", "expect": [1024, 128] },
+    { "name": "src_isidore_pose", "src": "src/assets/heroes/poses/isidore_rest_attack.png", "kind": "pixel", "expect": [128, 128] }
+  ]
+}
